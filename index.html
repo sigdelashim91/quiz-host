@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Host</title>
+<meta name="description" content="Run a host-led quiz competition: genres, standard, audio-visual and rapid fire rounds, timers, and a separate audience screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#18204A; --ink-2:#4F5885; --line:#DCE1EF; --line-strong:#C3CAE0;
+  --paper:#F1F3F9; --navy:#1B2A6B; --signal:#FFC93C;
+  --good:#1E9E66; --bad:#D6343B; --focus:#2847C9;
+  --display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --text:'Atkinson Hyperlegible',ui-sans-serif,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--text);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.is-aud{background:#1B2A6B;overflow:hidden}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:12px 24px;background:var(--navy);color:#fff}
+.topbar :focus-visible{outline-color:var(--signal)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.25rem}
+.brand svg{width:26px;height:26px}
+.tabs{display:flex;gap:20px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0 5px;color:#C5CDF2;font-weight:700;cursor:pointer}
+.tabs button[aria-current=page]{color:#fff;border-bottom-color:var(--signal)}
+.tabs .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-left:6px;vertical-align:.1em}
+.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.aud-status{display:inline-flex;align-items:center;gap:8px;color:#C5CDF2;font-size:.92rem}
+.aud-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7480B5}
+.aud-status.on{color:#fff}
+.aud-status.on::before{background:#3DDC97}
+
+/* ---------- buttons & inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--ink-2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-primary:hover{background:#24378A;border-color:#24378A}
+.btn-signal{background:var(--signal);border-color:var(--signal);color:var(--navy)}
+.btn-signal:hover{background:#FFD566;border-color:#FFD566}
+.btn-quiet{background:transparent;border-color:transparent;color:var(--ink-2);padding-inline:10px}
+.btn-quiet:hover{background:rgba(27,42,107,.07);border-color:transparent}
+.btn-ghost-light{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost-light:hover{border-color:#fff}
+.btn-danger-text{color:var(--bad)}
+.btn-good{background:var(--good);border-color:var(--good);color:#fff}
+.btn-good:hover{background:#178A58;border-color:#178A58}
+.btn-bad{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn-bad:hover{background:#FDF0F0;border-color:var(--bad)}
+.btn-good[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--good)}
+.btn-bad[aria-pressed=true]{background:var(--bad);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--bad)}
+.btn-lg{min-height:52px;padding:12px 26px;font-size:1.1rem}
+.link{background:none;border:0;padding:0;color:var(--focus);font-weight:700;text-decoration:underline;cursor:pointer}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:#fff}
+input[type=file]{max-width:100%}
+textarea{resize:vertical;min-height:84px}
+.field{display:grid;gap:6px;align-content:start}
+.field>span{font-weight:700}
+.field small{color:var(--ink-2)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--navy);flex:none}
+
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 72px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px}
+.page-h{font-size:clamp(2rem,1.4rem + 2vw,2.75rem);font-weight:800}
+
+/* ---------- question bank ---------- */
+.bank{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+.side-h{font-family:var(--text);font-size:1rem;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.genre-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}
+.genre-btn{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;font-weight:700}
+.genre-btn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
+.genre-btn:hover{background:rgba(27,42,107,.07)}
+.genre-btn.on{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.gname{flex:1;min-width:0;overflow-wrap:anywhere}
+.gcount{color:var(--ink-2);font-weight:400;font-variant-numeric:tabular-nums}
+.add-genre{display:flex;gap:6px;margin-bottom:18px}
+.add-genre input{min-width:0}
+.bank-tools{display:grid;justify-items:start;gap:2px;padding-top:12px;border-top:1px solid var(--line)}
+.bank-tools .btn{padding-inline:6px}
+.genre-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:22px;border-bottom:4px solid var(--g)}
+.genre-head h1{font-size:clamp(2rem,1.4rem + 2vw,2.75rem);font-weight:800;overflow-wrap:anywhere}
+.genre-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.swatch{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line-strong);cursor:pointer;margin-right:6px}
+.swatch input{position:absolute;inset:-10px;width:56px;height:56px;border:0;padding:0;cursor:pointer}
+.qform{padding:22px 24px;display:grid;gap:16px;margin-bottom:28px}
+.form-h{font-size:1.35rem}
+.seg{display:flex;flex-wrap:wrap}
+.seg legend{width:100%}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:8px 16px;border:1px solid var(--line-strong);margin-left:-1px;cursor:pointer;font-weight:700;background:#fff}
+.seg label:first-of-type span{border-radius:8px 0 0 8px;margin-left:0}
+.seg label:last-of-type span{border-radius:0 8px 8px 0}
+.seg input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy);position:relative;z-index:1}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px;position:relative;z-index:2}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px}
+.form-error{color:var(--bad);font-weight:700}
+.form-error:empty{display:none}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.qlist-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.qlist-head h2{font-size:1.2rem}
+.filters{display:flex;gap:4px;flex-wrap:wrap}
+.filters button{border:0;background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--ink-2);font-weight:700}
+.filters button:hover{background:rgba(27,42,107,.07)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rows{list-style:none;margin:0;padding:0}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 24px;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}
+.qtext{font-weight:700;max-width:72ch;overflow-wrap:anywhere}
+.qans{color:var(--ink-2);overflow-wrap:anywhere}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.qactions{grid-column:2;grid-row:1 / span 3;display:flex;align-items:flex-start;gap:2px}
+.tag{font-size:.8rem;padding:2px 9px;border-radius:999px;background:var(--paper);color:var(--ink-2);font-weight:700}
+.tag-rapid{background:#FFF1C9;color:#6B4E00}
+.tag-av{background:#E3E9FF;color:#2847C9}
+.tag-used{background:transparent;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.tag-correct{background:#DDF5EA;color:#126643}
+.tag-wrong{background:#FCE3E4;color:#9E1F25}
+.tag-passed{background:#FFF1C9;color:#6B4E00}
+.empty{padding:28px 24px;color:var(--ink-2)}
+
+/* ---------- round setup ---------- */
+.setup{max-width:900px;margin:0 auto}
+.setup .page-h{margin-bottom:26px}
+.setup form{display:grid;gap:26px}
+.setup legend{font-size:1.05rem}
+.round-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.round-opt{position:relative;display:grid;gap:4px;align-content:start;padding:16px 18px;background:#fff;border:1px solid var(--line-strong);border-radius:12px;cursor:pointer}
+.round-opt input{position:absolute;opacity:0}
+.round-opt:hover{border-color:var(--ink-2)}
+.round-opt:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.round-opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.ro-name{font-family:var(--display);font-weight:700;font-size:1.2rem}
+.ro-desc{color:var(--ink-2)}
+.ro-time{font-weight:700;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;cursor:pointer;font-weight:700}
+.chip input{position:absolute;opacity:0}
+.chip-dot{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--g)}
+.chip:has(input:checked){border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.chip:has(input:checked) .chip-dot{background:var(--g)}
+.chip:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.chip-n{font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chip.zero{opacity:.55}
+.chip-tools{display:flex;gap:4px;margin-top:8px}
+.setup-row{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.checks{display:grid;gap:10px}
+.rules{padding:14px 18px;border-left:4px solid var(--signal);background:#fff;border-radius:0 10px 10px 0}
+.setup-go{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.avail{color:var(--ink-2)}
+
+/* ---------- live (host) ---------- */
+.live{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.live-main{background:#fff;border:1px solid var(--line);border-top:6px solid var(--g,var(--navy));border-radius:14px;padding:24px 28px}
+.live-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;color:var(--ink-2);font-weight:700}
+.live-genre{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
+.live-q{font-size:clamp(1.4rem,1rem + 1.3vw,2rem);line-height:1.3;font-weight:700;margin:16px 0 20px;max-width:42ch;overflow-wrap:anywhere}
+.live-media:empty{display:none}
+.live-media{margin-bottom:12px}
+.live-media img,.live-media video{max-width:100%;max-height:300px;border-radius:10px;display:block;background:var(--paper)}
+.live-media audio{width:100%}
+.media-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.media-ctl:empty{display:none}
+.note{color:var(--ink-2);font-size:.95rem}
+.answer-box{position:relative;border:2px dashed var(--line-strong);border-radius:12px;padding:12px 18px;min-height:88px;margin:8px 0 20px}
+.ans-label{font-size:.9rem;color:var(--ink-2);font-weight:700}
+.ans-text{font-family:var(--display);font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}
+.answer-box:not(.open):not(.peeking) .ans-text{visibility:hidden}
+.answer-box.open,.answer-box.peeking{border-style:solid;border-color:var(--ink)}
+.answer-box.is-revealed{background:#FFF6D6;border-color:var(--signal)}
+.peek{position:absolute;inset:0;width:100%;border:0;border-radius:10px;background:repeating-linear-gradient(-45deg,#F3F5FA 0 12px,#E9EDF7 12px 24px);font-weight:700;color:var(--ink-2);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.answer-box.peeking .peek{opacity:0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls .grow{flex:1}
+.status{margin-top:14px;color:var(--ink-2);min-height:1.5em}
+.status strong{color:var(--ink)}
+.live-side{display:grid;gap:16px;position:sticky;top:16px}
+.host-ring{width:190px;justify-self:center}
+.timer-ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.scorebox{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--navy);color:#fff;border-radius:12px}
+.scorebox span{overflow-wrap:anywhere}
+.scorebox strong{font-family:var(--display);font-size:2.2rem;font-variant-numeric:tabular-nums;line-height:1}
+.track{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.track li{width:16px;height:16px;border-radius:4px;background:var(--line)}
+.track .now{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
+.track .t-correct{background:var(--good)}
+.track .t-wrong{background:var(--bad)}
+.track .t-passed{background:var(--signal)}
+.track .t-none{background:#9AA3C4}
+.keys summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}
+.keys dd{margin:0}
+kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff;font-size:.85rem}
+.intro-card,.sum-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 36px}
+.intro-title{font-size:clamp(2.2rem,1.4rem + 3vw,3.4rem);font-weight:800}
+.intro-sub{font-size:1.15rem;color:var(--ink-2);margin-top:8px}
+.intro-rules{margin:20px 0;padding-left:1.2em;display:grid;gap:4px}
+.intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.aud-hint{margin-top:18px;padding:12px 16px;background:var(--paper);border-radius:10px}
+.sum-score{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px}
+.sum-score strong{font-family:var(--display);font-size:4.5rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.sum-rows{margin-top:20px;border-top:1px solid var(--line)}
+.sum-rows .qrow{padding-inline:0}
+
+/* ---------- timer ring (shared) ---------- */
+.ring{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:inline-size;--ring-fill:var(--navy);--ring-track:var(--line);--ring-low:var(--bad)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring-track{stroke:var(--ring-track)}
+.ring-fill{stroke:var(--ring-fill);stroke-linecap:round;transition:stroke .2s}
+.ring.low .ring-fill{stroke:var(--ring-low)}
+.ring.done .ring-fill{opacity:0}
+.ring-num{position:relative;font-family:var(--display);font-weight:800;font-size:32cqi;line-height:1;font-variant-numeric:tabular-nums}
+.ring-cap{position:relative;font-weight:700;font-size:8cqi;color:var(--ink-2);margin-top:2cqi}
+.ring.low .ring-num,.ring.done .ring-num{color:var(--ring-low)}
+
+/* ---------- dialog & toast ---------- */
+.dlg{border:0;border-radius:16px;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 32px);color:var(--ink);box-shadow:0 24px 64px rgba(15,26,74,.35)}
+.dlg::backdrop{background:rgba(15,26,74,.55)}
+.dlg form{display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.dlg-head{padding:20px 24px;border-bottom:1px solid var(--line)}
+.dlg-body{padding:0 24px;overflow:auto}
+.dlg section{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.dlg section:last-child{border-bottom:0}
+.dlg h3{font-size:1.1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.help{margin:-6px 0 0 28px;color:var(--ink-2);font-size:.93rem}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100vw - 32px);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fatal{max-width:640px;margin:60px auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}
+
+/* ---------- audience screen ---------- */
+.aud{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;font-family:var(--text);
+  --a-fg:#F7F8FC;--a-muted:#B3BDEB;--a-accent:#FFC93C;--a-accent-ink:#1B2A6B;--a-danger:#FF6B6E;--a-good:#1E9E66;--a-track:rgba(255,255,255,.14);
+  color:var(--a-fg);background:radial-gradient(ellipse 75% 65% at 36% 44%,#2B3D8F 0%,#1B2A6B 58%,#101A4A 100%)}
+.aud[data-theme=classroom]{--a-fg:#16204A;--a-muted:#55608A;--a-accent:#2847C9;--a-accent-ink:#fff;--a-danger:#C62F36;--a-good:#16865A;--a-track:rgba(22,32,74,.12);
+  background:radial-gradient(ellipse 75% 65% at 36% 44%,#FFFFFF 0%,#F2F5FB 58%,#DCE3F4 100%)}
+.aud-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:2.4vh 4vw;font-family:var(--display);font-weight:700;font-size:clamp(1rem,.6rem + 1vw,1.6rem);color:var(--a-muted)}
+.aud-score{color:var(--a-fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.aud-score strong{color:var(--a-accent);margin-left:.35em}
+.aud-stage{padding:0 4vw 6vh;display:grid;align-items:center;min-height:0}
+.a-q{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,22vw,340px);gap:4vw;align-items:center}
+.a-meta{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:700;font-size:clamp(1rem,.6rem + 1vw,1.5rem);color:var(--a-muted);margin-bottom:2.6vh}
+.a-genre{display:inline-flex;gap:12px;align-items:center;color:var(--a-fg)}
+.a-genre .dot{width:.75em;height:.75em}
+.a-text{font-size:clamp(2rem,1rem + 3.4vw,4.6rem);line-height:1.12;font-weight:700;max-width:24ch;text-wrap:balance;overflow-wrap:anywhere}
+.a-text.long{font-size:clamp(1.6rem,.8rem + 2.4vw,3.2rem);max-width:34ch}
+.a-media:empty{display:none}
+.a-media{margin-top:3.5vh}
+.a-media img,.a-media video{max-height:40vh;max-width:100%;border-radius:14px;display:block}
+.a-ring{--ring-fill:var(--a-accent);--ring-track:var(--a-track);--ring-low:var(--a-danger)}
+.a-ring .ring-num{color:var(--a-fg)}
+.a-ring .ring-cap{color:var(--a-muted)}
+.a-ring.low .ring-num,.a-ring.done .ring-num{color:var(--a-danger)}
+.aud-answer{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2vw 3vw;flex-wrap:wrap;padding:3.4vh 4vw;background:var(--a-accent);color:var(--a-accent-ink);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.aud-answer.show{transform:none}
+.aa-label{font-weight:700;font-size:clamp(1rem,.6rem + 1vw,1.5rem);flex:none}
+.aa-label.correct,.aa-label.wrong{color:#fff;background:var(--a-good);padding:.2em .75em;border-radius:999px}
+.aa-label.wrong{background:var(--a-danger)}
+.aa-text{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1rem + 3vw,4.2rem);line-height:1.05;overflow-wrap:anywhere}
+.a-big{font-size:clamp(3rem,1.4rem + 6vw,8rem);font-weight:800;line-height:.95;letter-spacing:-.02em;max-width:14ch;overflow-wrap:anywhere}
+.a-sub{font-size:clamp(1.2rem,.8rem + 1.2vw,2rem);color:var(--a-muted);margin-top:2.4vh}
+.a-tip{margin-top:7vh;color:var(--a-muted);font-size:clamp(1rem,.8rem+.4vw,1.2rem)}
+.a-rules{list-style:none;padding:0;margin:4.5vh 0 0;display:grid;gap:1.4vh;font-size:clamp(1.1rem,.7rem + 1vw,1.8rem)}
+.a-rules li::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--a-accent);margin-right:.7em;vertical-align:.1em}
+.a-score{display:flex;align-items:baseline;gap:.4em;margin-top:2vh}
+.a-score strong{font-family:var(--display);font-size:clamp(6rem,3rem + 12vw,16rem);font-weight:800;line-height:.9;color:var(--a-accent);font-variant-numeric:tabular-nums}
+.a-score span{font-size:clamp(1.4rem,.8rem + 1.6vw,2.6rem);font-weight:700}
+.a-audio{display:inline-flex;align-items:center;gap:18px;padding:18px 28px;border-radius:999px;background:var(--a-track);font-weight:700;font-size:clamp(1.1rem,.8rem+.8vw,1.6rem)}
+.eq{display:inline-flex;gap:5px;align-items:flex-end;height:30px}
+.eq i{width:6px;height:30%;background:var(--a-accent);border-radius:2px}
+.a-audio.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
+.a-audio.playing .eq i:nth-child(2){animation-delay:-.3s}
+.a-audio.playing .eq i:nth-child(3){animation-delay:-.55s}
+.a-audio.playing .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{to{height:100%}}
+.aud-lost{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--a-danger);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;max-width:calc(100vw - 32px);text-align:center}
+.a-need{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 30px;border:0;border-radius:14px;background:var(--a-fg);color:var(--navy);font-weight:700;font-size:1.3rem;cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .bank,.live{grid-template-columns:1fr}
+  .live-side{position:static}
+  .round-opts{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:20px 16px 56px}
+  .topbar{padding:10px 16px}
+  .top-actions{margin-left:0}
+  .setup-row,.two,.grid3{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .qrow{grid-template-columns:1fr}
+  .qactions{grid-column:1;grid-row:auto}
+  .live-main,.intro-card,.sum-card{padding:20px 18px}
+  .qform{padding:18px}
+  .qlist-head{padding:14px 18px}
+  .qrow{padding:14px 18px}
+  .a-q{grid-template-columns:1fr}
+  .a-ring{width:130px;order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HOST CONSOLE ================= -->
+<div id="host" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/></svg>
+      <span id="brandTitle"></span>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-action="tab" data-tab="run">Run quiz</button>
+      <button type="button" data-action="tab" data-tab="bank">Question bank</button>
+    </nav>
+    <div class="top-actions">
+      <span class="aud-status" id="audStatus">Audience screen not open</span>
+      <button type="button" class="btn btn-signal" data-action="open-audience" id="audBtn">Open audience screen</button>
+      <button type="button" class="btn btn-ghost-light" data-action="open-settings">Settings</button>
+    </div>
+  </header>
+  <main class="wrap" id="view"></main>
+
+  <dialog id="settingsDlg" class="dlg" aria-labelledby="setH">
+    <form id="settingsForm" novalidate>
+      <div class="dlg-head"><h2 id="setH">Settings</h2></div>
+      <div class="dlg-body">
+        <section>
+          <h3>Quiz</h3>
+          <label class="field"><span>Quiz title</span><input name="title" maxlength="60"></label>
+          <label class="field"><span>Audience screen look</span>
+            <select name="theme">
+              <option value="stage">Stage: dark blue, best in a dim hall</option>
+              <option value="classroom">Classroom: light, best in a bright room</option>
+            </select>
+          </label>
+        </section>
+        <section>
+          <h3>Timer</h3>
+          <div class="grid3">
+            <label class="field"><span>Standard round</span><input type="number" name="timeStandard" min="5" max="600" inputmode="numeric"><small>Seconds per question</small></label>
+            <label class="field"><span>Audio-visual round</span><input type="number" name="timeAV" min="5" max="600" inputmode="numeric"><small>Seconds per question</small></label>
+            <label class="field"><span>Rapid fire round</span><input type="number" name="timeRapid" min="10" max="1200" inputmode="numeric"><small>Seconds for the whole round</small></label>
+          </div>
+          <label class="check"><input type="checkbox" name="autoStart"><span>Start the timer as soon as a question appears</span></label>
+          <p class="help">A question can also have its own time, set when you add it.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <label class="check"><input type="checkbox" name="allowPass"><span>Allow passing</span></label>
+          <p class="help">On: a Pass button skips the question for no points. Off: a question can't be skipped. Its answer has to be marked or revealed before the next one.</p>
+          <label class="check"><input type="checkbox" name="hostShowAnswer"><span>Always show answers on the host console</span></label>
+          <p class="help">Leave this off if the audience can see the host console. You can still hold A to see an answer.</p>
+        </section>
+        <section>
+          <h3>Points</h3>
+          <div class="grid4">
+            <label class="field"><span>Standard</span><input type="number" name="ptsStandard" min="0" max="1000" inputmode="numeric"></label>
+            <label class="field"><span>Audio-visual</span><input type="number" name="ptsAV" min="0" max="1000" inputmode="numeric"></label>
+            <label class="field"><span>Rapid fire</span><input type="number" name="ptsRapid" min="0" max="1000" inputmode="numeric"></label>
+            <label class="field"><span>Taken off when wrong</span><input type="number" name="deduct" min="0" max="1000" inputmode="numeric"></label>
+          </div>
+        </section>
+        <section>
+          <h3>Sound</h3>
+          <label class="check"><input type="checkbox" name="sound"><span>Play countdown ticks, the buzzer and answer sounds</span></label>
+        </section>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-quiet" data-action="close-settings">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- ================= AUDIENCE SCREEN ================= -->
+<div id="audience" class="aud" hidden>
+  <header class="aud-top"><span id="aTitle"></span><span class="aud-score" id="aScore"></span></header>
+  <main class="aud-stage" id="aStage"></main>
+  <div class="aud-answer" id="aAnswer" aria-live="polite"><span class="aa-label" id="aaLabel">Answer</span><span class="aa-text" id="aaText"></span></div>
+  <p class="aud-lost" id="audLost" hidden></p>
+</div>
+
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APP='quizhost';
+const IS_AUD=location.hash==='#audience';
+window.addEventListener('hashchange',()=>location.reload());
+
+const ROUNDS={
+  standard:{label:'Standard round',short:'Standard',desc:'One question at a time, each with its own timer.'},
+  av:{label:'Audio-visual round',short:'Audio-visual',desc:'Each question comes with a picture, sound clip or video.'},
+  rapid:{label:'Rapid fire round',short:'Rapid fire',desc:'One clock for the whole round. Answer as many as you can.'}
+};
+const PALETTE=['#3D6DF2','#12A39A','#8A5CF6','#B7632B','#2E9D4F','#C2417A','#E0761C','#0E8FC7','#D14B4B','#6B7A20','#5B5FC7','#A0522D'];
+const DEFAULTS={title:'Quiz competition',theme:'stage',timeStandard:30,timeAV:45,timeRapid:60,autoStart:true,allowPass:false,hostShowAnswer:false,ptsStandard:10,ptsAV:10,ptsRapid:5,deduct:0,sound:true};
+const Settings={d:{...DEFAULTS},
+  load(){try{Object.assign(this.d,JSON.parse(localStorage.getItem(APP+'.settings')||'{}'))}catch(e){}},
+  save(){try{localStorage.setItem(APP+'.settings',JSON.stringify(this.d))}catch(e){}}
+};
+const roundTime=r=>r==='rapid'?Settings.d.timeRapid:r==='av'?Settings.d.timeAV:Settings.d.timeStandard;
+const roundPts=r=>r==='rapid'?Settings.d.ptsRapid:r==='av'?Settings.d.ptsAV:Settings.d.ptsStandard;
+const fmtClock=sec=>{sec=Math.max(0,Math.ceil(sec));return sec<60?String(sec):Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
+const fmtLong=sec=>sec<60?`${sec} seconds`:(sec%60?`${Math.floor(sec/60)} min ${sec%60} s`:`${sec/60} minute${sec===60?'':'s'}`);
+const mediaKind=t=>!t?null:t.startsWith('image/')?'image':t.startsWith('audio/')?'audio':t.startsWith('video/')?'video':null;
+const KIND_LABEL={image:'Picture',audio:'Sound clip',video:'Video'};
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rulesText(round){
+  const d=Settings.d;
+  const t=round==='rapid'?`${fmtLong(d.timeRapid)} on the clock for the whole round.`:`${fmtLong(roundTime(round))} for each question.`;
+  const pts=`${plural(roundPts(round),'point')} for each correct answer${d.deduct?`, minus ${d.deduct} for a wrong one`:''}.`;
+  const pass=d.allowPass?'Passing is allowed.':'No passing: every question gets an answer.';
+  return [t,pts,pass];
+}
+
+/* ================= timer ring ================= */
+const RING_C=2*Math.PI*54;
+function ringHTML(id,cls=''){
+  return `<div class="ring ${cls}" id="${id}" role="timer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="54"/><circle class="ring-fill" cx="60" cy="60" r="54" stroke-dasharray="${RING_C}" stroke-dashoffset="0"/></svg><span class="ring-num">0</span><span class="ring-cap">seconds</span></div>`;
+}
+function paintRing(el,t){
+  if(!el||!t) return;
+  const left=t.running?Math.max(0,(t.endsAt-Date.now())/1000):t.remaining;
+  const frac=t.duration>0?Math.min(1,left/t.duration):0;
+  el.querySelector('.ring-fill').style.strokeDashoffset=String(RING_C*(1-frac));
+  const n=el.querySelector('.ring-num'), txt=fmtClock(left);
+  if(n.textContent!==txt) n.textContent=txt;
+  const cap=el.querySelector('.ring-cap');
+  const c=t.expired?"Time's up":(!t.running&&t.duration>0?(left>=t.duration?'Ready':'Paused'):(left>=60?'minutes':'seconds'));
+  if(cap.textContent!==c) cap.textContent=c;
+  el.classList.toggle('low',t.duration>0&&left>0&&left<=5);
+  el.classList.toggle('done',!!t.expired);
+}
+
+/* ================= sound ================= */
+const Sound={ctx:null,
+  ensure(){
+    if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+    if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(freq,dur,type='sine',vol=.2,when=0){
+    if(!Settings.d.sound) return;
+    const c=this.ensure(); if(!c) return;
+    const t=c.currentTime+when, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.02);
+  },
+  tick(){this.tone(1046,.07,'square',.06)},
+  buzz(){this.tone(150,.75,'sawtooth',.22)},
+  good(){this.tone(784,.16,'triangle',.25);this.tone(1175,.28,'triangle',.25,.13)},
+  bad(){this.tone(220,.32,'square',.12)}
+};
+
+/* ================= storage ================= */
+const DB={db:null,
+  open(){return new Promise((res,rej)=>{
+    const r=indexedDB.open(APP,1);
+    r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('genres',{keyPath:'id'});d.createObjectStore('questions',{keyPath:'id'})};
+    r.onsuccess=()=>{this.db=r.result;res()};
+    r.onerror=()=>rej(r.error);
+  })},
+  run(store,mode,fn){return new Promise((res,rej)=>{
+    const tx=this.db.transaction(store,mode), r=fn(tx.objectStore(store));
+    tx.oncomplete=()=>res(r&&r.result); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error);
+  })},
+  all(s){return this.run(s,'readonly',st=>st.getAll())},
+  put(s,v){return this.run(s,'readwrite',st=>st.put(v))},
+  del(s,id){return this.run(s,'readwrite',st=>st.delete(id))},
+  putMany(s,arr){return this.run(s,'readwrite',st=>{arr.forEach(v=>st.put(v))})},
+  delMany(s,ids){return this.run(s,'readwrite',st=>{ids.forEach(id=>st.delete(id))})}
+};
+const App={genres:[],questions:[],
+  g(id){return this.genres.find(x=>x.id===id)},
+  q(id){return this.questions.find(x=>x.id===id)},
+  inGenre(gid){return this.questions.filter(q=>q.genreId===gid)}
+};
+const eligible=(q,round,includeUsed)=>q.round===round&&(includeUsed||!q.used)&&(round!=='av'||!!q.media);
+
+async function seed(){
+  const names=['Math','Science','General knowledge','History','Geography','Literature','Sports','Technology','Art and music','Current affairs'];
+  const genres=names.map((name,i)=>({id:uid(),name,color:PALETTE[i],order:i}));
+  const gid=n=>genres.find(g=>g.name===n).id;
+  const Q=[]; let n=0;
+  const add=(g,round,text,answer,extra={})=>Q.push({id:uid(),genreId:gid(g),round,text,answer,media:null,mediaType:null,mediaName:null,time:null,used:false,created:Date.now()+(n++),...extra});
+  const svg=(s,name)=>({media:new Blob([s],{type:'image/svg+xml'}),mediaType:'image/svg+xml',mediaName:name});
+  add('Math','standard','What is the smallest prime number?','2');
+  add('Math','standard','What is 15% of 200?','30');
+  add('Math','standard','The interior angles of a triangle add up to how many degrees?','180');
+  add('Math','rapid','7 times 8?','56');
+  add('Math','rapid','Square root of 144?','12');
+  add('Math','rapid','100 divided by 4?','25');
+  add('Math','rapid','The next prime number after 13?','17');
+  add('Math','rapid','How many sides does an octagon have?','8');
+  add('Math','rapid','2 to the power of 5?','32');
+  add('Math','av','How many sides does this shape have?','6 (it is a hexagon)',svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><polygon points="200,40 295,95 295,205 200,260 105,205 105,95" fill="#FFC93C" stroke="#1B2A6B" stroke-width="8" stroke-linejoin="round"/></svg>','hexagon.svg'));
+  add('Science','standard','Which gas do plants take in from the air to make food?','Carbon dioxide');
+  add('Science','standard','What is the chemical symbol for gold?','Au');
+  add('Science','standard','Which planet is known as the Red Planet?','Mars');
+  add('Science','rapid','H2O is the formula for what?','Water');
+  add('Science','rapid','The star closest to Earth?','The Sun');
+  add('Science','rapid','The unit of force?','Newton');
+  add('Science','rapid','How many bones are in the adult human body?','206');
+  add('Science','rapid','Which part of the cell holds the DNA?','The nucleus');
+  add('Science','av','Count the electrons in this atom. Which element is it?','Lithium (3 electrons)',svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><g fill="none" stroke="#9AA6D6" stroke-width="4"><circle cx="200" cy="150" r="55"/><circle cx="200" cy="150" r="110"/></g><circle cx="200" cy="150" r="22" fill="#E5484D"/><g fill="#1B2A6B"><circle cx="145" cy="150" r="11"/><circle cx="255" cy="150" r="11"/><circle cx="200" cy="40" r="11"/></g></svg>','atom.svg'));
+  add('General knowledge','standard','How many continents are there?','7');
+  add('History','standard','In which year did World War II end?','1945');
+  add('Geography','standard','What is the capital of Australia?','Canberra');
+  add('Geography','av','Which country uses this flag?','Japan',svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300"><rect width="450" height="300" fill="#fff"/><rect x="1" y="1" width="448" height="298" fill="none" stroke="#C3CAE0" stroke-width="2"/><circle cx="225" cy="150" r="90" fill="#BC002D"/></svg>','flag.svg'));
+  add('Literature','standard','Who wrote Romeo and Juliet?','William Shakespeare');
+  add('Sports','standard','How many players does a football (soccer) team have on the pitch?','11');
+  add('Technology','standard','What does CPU stand for?','Central processing unit');
+  add('Art and music','standard','Who painted the Mona Lisa?','Leonardo da Vinci');
+  await DB.putMany('genres',genres);
+  await DB.putMany('questions',Q);
+}
+
+/* ================= toast ================= */
+let toastT;
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000)}
+
+/* ================= timer ================= */
+const Timer={t:{duration:0,remaining:0,endsAt:null,running:false,expired:false},last:null,
+  set(sec){this.t={duration:sec,remaining:sec,endsAt:null,running:false,expired:false}},
+  left(){return this.t.running?Math.max(0,(this.t.endsAt-Date.now())/1000):this.t.remaining},
+  start(){if(this.t.running||this.t.remaining<=0)return;this.t.running=true;this.t.expired=false;this.t.endsAt=Date.now()+this.t.remaining*1000;this.last=Math.ceil(this.t.remaining)},
+  pause(){if(!this.t.running)return;this.t.remaining=this.left();this.t.running=false;this.t.endsAt=null},
+  add(sec){const l=this.left()+sec;if(this.t.running)this.t.endsAt+=sec*1000;else this.t.remaining=l;this.t.duration=Math.max(this.t.duration,l);this.t.expired=false},
+  state(){return {...this.t,remaining:this.left()}},
+  tick(){
+    if(!this.t.running) return;
+    const l=this.left(), w=Math.ceil(l);
+    if(w!==this.last){this.last=w;if(w>0&&w<=5)Sound.tick()}
+    if(l<=0){this.t.running=false;this.t.remaining=0;this.t.endsAt=null;this.t.expired=true;Sound.buzz();Live.onTimeUp()}
+  }
+};
+
+/* ================= live round ================= */
+function refresh(){if(H.tab==='run')H.renderRun();H.updateTabs();push()}
+const Live={s:null,
+  start(o){
+    this.s={round:o.round,genreIds:o.genreIds,ids:o.ids,idx:-1,phase:'intro',revealed:false,results:{},contestant:o.contestant,timeUp:false,busy:false,flash:null,asked:0};
+    Timer.set(0); H.dropMedia(); H.setTab('run'); push();
+  },
+  cur(){const s=this.s;return s&&s.idx>=0?App.q(s.ids[s.idx]):null},
+  score(){
+    const s=this.s; if(!s) return 0; let t=0;
+    for(const r of Object.values(s.results)){if(r==='correct')t+=roundPts(s.round);else if(r==='wrong')t-=Settings.d.deduct}
+    return t;
+  },
+  begin(){
+    const s=this.s; if(!s||s.phase!=='intro') return;
+    if(s.round==='rapid'){Timer.set(Settings.d.timeRapid);if(Settings.d.autoStart)Timer.start()}
+    this.show(0);
+  },
+  show(i){
+    const s=this.s; s.idx=i; s.revealed=false; s.timeUp=false; s.flash=null; s.phase='question';
+    const q=this.cur();
+    if(q&&!q.used){q.used=true;DB.put('questions',q).catch(()=>{})}
+    if(s.round!=='rapid'){Timer.set(q.time||roundTime(s.round));if(Settings.d.autoStart)Timer.start()}
+    refresh();
+  },
+  go(i){
+    const s=this.s;
+    if(i>=s.ids.length||(s.round==='rapid'&&s.timeUp)) this.finish(); else this.show(i);
+  },
+  reveal(){
+    const s=this.s; if(!s||s.phase!=='question'||s.revealed) return;
+    s.revealed=true; if(s.round!=='rapid') Timer.pause(); refresh();
+  },
+  mark(r){
+    const s=this.s; if(!s||s.phase!=='question'||s.busy) return;
+    const q=this.cur();
+    if(s.round==='rapid'){
+      if(s.results[q.id]) return;
+      s.results[q.id]=r; s.revealed=true; s.flash=r; s.busy=true;
+      r==='correct'?Sound.good():Sound.bad(); refresh();
+      setTimeout(()=>{if(this.s!==s)return;s.busy=false;if(s.phase==='question')this.go(s.idx+1)},1100);
+    }else{
+      s.results[q.id]=r; s.revealed=true; Timer.pause();
+      r==='correct'?Sound.good():Sound.bad(); refresh();
+    }
+  },
+  pass(){
+    const s=this.s; if(!s||s.phase!=='question'||s.busy) return;
+    if(!Settings.d.allowPass){toast('Passing is turned off. Turn it on in Settings to allow it.');return}
+    const q=this.cur();
+    if(s.results[q.id]||s.revealed){this.next();return}
+    s.results[q.id]='passed'; this.go(s.idx+1);
+  },
+  next(){
+    const s=this.s; if(!s) return;
+    if(s.phase==='intro') return this.begin();
+    if(s.phase!=='question'||s.busy) return;
+    const q=this.cur();
+    if(s.round==='rapid'){
+      if(!s.results[q.id]){toast(Settings.d.allowPass?'Mark the answer correct or wrong, or pass.':'Mark the answer correct or wrong first. Passing is off.');return}
+    }else if(!s.revealed){
+      toast(Settings.d.allowPass?'Reveal the answer or pass before moving on.':'Reveal the answer before moving on. Passing is off.');return;
+    }
+    this.go(s.idx+1);
+  },
+  onTimeUp(){
+    const s=this.s; if(!s||s.phase!=='question') return;
+    s.timeUp=true; refresh();
+    if(s.round==='rapid') setTimeout(()=>{if(this.s===s&&s.phase==='question'&&!s.busy)this.finish()},s.busy?1200:500);
+  },
+  timerToggle(){
+    const s=this.s; if(!s||s.phase!=='question') return;
+    if(Timer.t.running) Timer.pause();
+    else{if(Timer.left()<=0){toast('Time is up. Add time or restart the timer.');return}Timer.start()}
+    refresh();
+  },
+  timerAdd(){
+    const s=this.s; if(!s||s.phase!=='question') return;
+    const was=Timer.t.expired; Timer.add(10); s.timeUp=false; if(was) Timer.start(); refresh();
+  },
+  timerReset(){
+    const s=this.s; if(!s||s.phase!=='question') return;
+    Timer.set(s.round==='rapid'?Settings.d.timeRapid:(this.cur().time||roundTime(s.round))); Timer.start(); s.timeUp=false; refresh();
+  },
+  finish(){
+    const s=this.s; if(!s) return;
+    Timer.pause(); s.busy=false;
+    let asked=s.idx+1;
+    if(s.round==='rapid'&&s.idx>=0&&!s.results[s.ids[s.idx]]) asked=s.idx;
+    s.asked=Math.max(0,asked); s.phase='summary'; H.dropMedia(); refresh();
+  },
+  endEarly(){if(this.s&&confirm('End this round now? The score so far will be shown.'))this.finish()},
+  close(){this.s=null;Timer.set(0);H.dropMedia();refresh()},
+  summary(){
+    const s=this.s; let c=0,w=0,p=0;
+    s.ids.slice(0,s.asked).forEach(id=>{const r=s.results[id];if(r==='correct')c++;else if(r==='wrong')w++;else if(r==='passed')p++});
+    return {asked:s.asked,correct:c,wrong:w,passed:p,none:s.asked-c-w-p,score:this.score()};
+  }
+};
+
+/* ================= audience sync ================= */
+function audState(){
+  const d=Settings.d, base={app:APP,type:'state',title:d.title,theme:d.theme}, s=Live.s;
+  if(!s) return {...base,phase:'idle'};
+  const st={...base,phase:s.phase,round:s.round,roundLabel:ROUNDS[s.round].label,
+    genres:s.genreIds.map(id=>App.g(id)?.name).filter(Boolean),contestant:s.contestant,
+    score:Live.score(),total:s.ids.length,rules:rulesText(s.round),timer:Timer.state()};
+  if(s.phase==='question'){
+    const q=Live.cur(), g=App.g(q.genreId);
+    Object.assign(st,{qid:q.id,index:s.idx+1,text:q.text,genre:g?.name||'',color:g?.color||'#888888',
+      media:q.media?{blob:q.media,kind:mediaKind(q.mediaType)}:null,
+      revealed:s.revealed,answer:s.revealed?q.answer:null,mark:s.results[q.id]||null,timeUp:s.timeUp});
+  }
+  if(s.phase==='summary') st.summary=Live.summary();
+  return st;
+}
+function push(){if(!H.aud||H.aud.closed)return;try{H.aud.postMessage(audState(),'*')}catch(e){}}
+
+/* ================= host console ================= */
+const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard',
+  aud:null,lastHello:0,connected:false,mediaQid:null,mediaNode:null,mediaURL:null,
+  setup:{round:'standard',genreIds:null,contestant:'',count:'',shuffle:true,includeUsed:false},
+
+  init(){
+    $('#host').hidden=false; this.applyTitle();
+    document.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a&&$('#host').contains(a))this.act(a.dataset.action,a)});
+    document.addEventListener('submit',e=>this.onSubmit(e));
+    document.addEventListener('input',e=>this.onInput(e));
+    document.addEventListener('change',e=>this.onChange(e));
+    document.addEventListener('keydown',e=>this.onKey(e));
+    document.addEventListener('keyup',e=>{if(e.key&&e.key.toLowerCase()==='a')this.peek(false)});
+    document.addEventListener('pointerdown',e=>{
+      Sound.ensure();
+      const p=e.target.closest('[data-peek]');
+      if(p){e.preventDefault();this.peek(true);try{p.setPointerCapture(e.pointerId)}catch(x){}}
+    });
+    ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>this.peek(false)));
+    window.addEventListener('blur',()=>this.peek(false));
+    window.addEventListener('message',e=>this.onMsg(e));
+    window.addEventListener('beforeunload',e=>{if(Live.s&&Live.s.phase!=='summary'){e.preventDefault();e.returnValue=''}});
+    setInterval(()=>Timer.tick(),100);
+    setInterval(()=>this.checkAud(),1000);
+    const loop=()=>{if(Live.s&&Live.s.phase==='question')paintRing($('#hostRing'),Timer.state());requestAnimationFrame(loop)};
+    loop();
+    this.setTab(this.tab);
+  },
+  applyTitle(){$('#brandTitle').textContent=Settings.d.title;document.title=Settings.d.title+' | Host console'},
+  setTab(t){this.tab=t;this.updateTabs();if(t==='bank')this.renderBank();else this.renderRun();window.scrollTo(0,0)},
+  updateTabs(){
+    $$('.tabs button').forEach(b=>{
+      const on=b.dataset.tab===this.tab;
+      b.setAttribute('aria-current',on?'page':'false');
+      if(b.dataset.tab==='run') b.innerHTML='Run quiz'+(Live.s&&Live.s.phase!=='summary'?'<span class="live-dot" title="A round is in progress"></span>':'');
+    });
+  },
+
+  /* ---- audience window ---- */
+  openAud(){
+    if(this.connected){try{this.aud.focus()}catch(e){}toast('The audience screen is already open. Drag it onto the projector and press F for full screen.');return}
+    const w=window.open(location.href.split('#')[0]+'#audience','quizhost-audience','popup=yes,width=1280,height=760');
+    if(!w){toast('The browser blocked the audience window. Allow pop-ups for this page, then try again.');return}
+    this.aud=w;
+  },
+  onMsg(e){
+    const m=e.data; if(!m||m.app!==APP) return;
+    if(m.type==='hello'){this.aud=e.source;this.lastHello=Date.now();this.checkAud();push()}
+    else if(m.type==='key') this.key(m.key);
+  },
+  checkAud(){
+    const c=!!(this.aud&&!this.aud.closed&&Date.now()-this.lastHello<5000);
+    if(c===this.connected) return;
+    this.connected=c;
+    const st=$('#audStatus'); st.textContent=c?'Audience screen connected':'Audience screen not open'; st.classList.toggle('on',c);
+    $('#audBtn').textContent=c?'Show audience screen':'Open audience screen';
+    if(this.tab==='run'&&Live.s) this.renderRun();
+  },
+  sendMedia(cmd){
+    if(this.connected){try{this.aud.postMessage({app:APP,type:'media',cmd},'*')}catch(e){}}
+    else if(this.mediaNode&&this.mediaNode.play){
+      if(cmd==='pause') this.mediaNode.pause();
+      else{if(cmd==='restart')this.mediaNode.currentTime=0;this.mediaNode.play().catch(()=>{})}
+    }
+  },
+  dropMedia(){
+    if(this.mediaNode&&this.mediaNode.pause) this.mediaNode.pause();
+    if(this.mediaURL) URL.revokeObjectURL(this.mediaURL);
+    this.mediaNode=null; this.mediaURL=null; this.mediaQid=null;
+  },
+  peek(on){const b=$('#answerBox');if(b)b.classList.toggle('peeking',on)},
+
+  /* ---- keyboard ---- */
+  onKey(e){
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if($('#settingsDlg').open||!Live.s||this.tab!=='run') return;
+    const k=e.key===' '?' ':(e.key||'').toLowerCase();
+    if(k==='a'){if(!e.repeat)this.peek(true);return}
+    if([' ','r','n','c','w','p'].includes(k)){e.preventDefault();if(!e.repeat)this.key(k)}
+  },
+  key(k){
+    if(!Live.s) return;
+    ({' ':()=>Live.timerToggle(),r:()=>Live.reveal(),n:()=>Live.next(),c:()=>Live.mark('correct'),w:()=>Live.mark('wrong'),p:()=>Live.pass()}[k]||(()=>{}))();
+  },
+
+  /* ---- actions ---- */
+  async act(a,el){
+    switch(a){
+      case 'tab': this.setTab(el.dataset.tab); break;
+      case 'open-audience': this.openAud(); break;
+      case 'open-settings': openSettings(); break;
+      case 'close-settings': $('#settingsDlg').close(); break;
+      case 'pick-genre': this.genreId=el.dataset.id; this.editingId=null; this.filter='all'; this.renderBank(); break;
+      case 'rename-genre': await this.renameGenre(); break;
+      case 'delete-genre': await this.deleteGenre(); break;
+      case 'filter': this.filter=el.dataset.f; this.renderQList(); break;
+      case 'edit-q': this.fillForm(App.q(el.dataset.id)); $('#qForm').scrollIntoView({block:'start'}); $('#qForm textarea').focus(); break;
+      case 'del-q': await this.deleteQuestion(el.dataset.id); break;
+      case 'cancel-edit': this.fillForm(null); break;
+      case 'export': await exportBank(); break;
+      case 'import': $('#importFile').click(); break;
+      case 'reset-used': await this.resetUsed(); break;
+      case 'all-genres': $$('#setupForm input[name=genre]').forEach(i=>i.checked=true); this.readSetup(); break;
+      case 'no-genres': $$('#setupForm input[name=genre]').forEach(i=>i.checked=false); this.readSetup(); break;
+      case 'begin': Live.begin(); break;
+      case 'reveal': Live.reveal(); break;
+      case 'correct': Live.mark('correct'); break;
+      case 'wrong': Live.mark('wrong'); break;
+      case 'pass': Live.pass(); break;
+      case 'next': Live.next(); break;
+      case 'timer-toggle': Live.timerToggle(); break;
+      case 'timer-add': Live.timerAdd(); break;
+      case 'timer-reset': Live.timerReset(); break;
+      case 'end-round': Live.endEarly(); break;
+      case 'cancel-round': if(confirm('Cancel this round? Nothing will be scored.')) Live.close(); break;
+      case 'new-round': Live.close(); break;
+      case 'media-play': this.sendMedia('play'); break;
+      case 'media-pause': this.sendMedia('pause'); break;
+      case 'media-restart': this.sendMedia('restart'); break;
+    }
+  },
+  async onSubmit(e){
+    const f=e.target;
+    if(f.id==='addGenreForm'){e.preventDefault();await this.addGenre(f)}
+    else if(f.id==='qForm'){e.preventDefault();await this.saveQuestion(f)}
+    else if(f.id==='setupForm'){e.preventDefault();this.startRound()}
+    else if(f.id==='settingsForm'){e.preventDefault();saveSettings(f)}
+  },
+  onInput(e){
+    const f=e.target.form;
+    if(f&&f.id==='setupForm') this.readSetup();
+    if(f&&f.id==='qForm'&&e.target.name==='round') this.syncForm();
+    if(e.target.id==='genreColor'){const g=App.g(this.genreId);if(g){g.color=e.target.value;$('.genre-page').style.setProperty('--g',g.color);this.renderGenreList()}}
+  },
+  async onChange(e){
+    if(e.target.id==='genreColor'){const g=App.g(this.genreId);if(g)await DB.put('genres',g)}
+    if(e.target.id==='importFile'&&e.target.files[0]){await importBank(e.target.files[0]);e.target.value=''}
+  },
+
+  /* ---- bank ---- */
+  renderBank(){
+    const v=$('#view');
+    if(!App.genres.length){
+      v.innerHTML=`<div class="panel" style="max-width:560px;padding:28px"><h1 class="form-h">Start with a genre</h1><p style="margin:8px 0 16px;color:var(--ink-2)">Questions live inside genres, such as Math or Science. Add one to begin.</p>${this.addGenreHTML()}</div>`;
+      return;
+    }
+    if(!App.g(this.genreId)) this.genreId=App.genres[0].id;
+    const g=App.g(this.genreId);
+    v.innerHTML=`<div class="bank">
+      <aside aria-label="Genres">
+        <h2 class="side-h">Genres</h2>
+        <ul class="genre-list" id="genreList"></ul>
+        ${this.addGenreHTML()}
+        <div class="bank-tools">
+          <button type="button" class="btn btn-quiet" data-action="export">Export all questions</button>
+          <button type="button" class="btn btn-quiet" data-action="import">Import questions</button>
+          <button type="button" class="btn btn-quiet" data-action="reset-used">Mark all questions as unused</button>
+        </div>
+      </aside>
+      <section class="genre-page" style="--g:${g.color}">
+        <header class="genre-head">
+          <h1>${esc(g.name)}</h1>
+          <div class="genre-tools">
+            <label class="swatch" title="Genre colour"><input type="color" id="genreColor" value="${g.color}"><span class="sr">Genre colour</span></label>
+            <button type="button" class="btn btn-quiet" data-action="rename-genre">Rename</button>
+            <button type="button" class="btn btn-quiet btn-danger-text" data-action="delete-genre">Delete genre</button>
+          </div>
+        </header>
+        <form id="qForm" class="panel qform" novalidate>
+          <h2 class="form-h" id="formTitle"></h2>
+          <fieldset class="seg"><legend>Round</legend>
+            ${Object.entries(ROUNDS).map(([k,r])=>`<label><input type="radio" name="round" value="${k}"><span>${r.short}</span></label>`).join('')}
+          </fieldset>
+          <label class="field"><span>Question</span><textarea name="text" rows="3" maxlength="600"></textarea></label>
+          <div class="two">
+            <label class="field"><span>Answer</span><input name="answer" maxlength="200" autocomplete="off"><small>Only you see this until you reveal it.</small></label>
+            <label class="field" id="timeField"><span>Time for this question</span><input type="number" name="time" min="5" max="600" inputmode="numeric"><small id="timeHelp"></small></label>
+          </div>
+          <div class="field" id="mediaField"><span>Picture, sound clip or video</span><input type="file" name="media" accept="image/*,audio/*,video/*"><small id="mediaNow"></small></div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Add question</button>
+            <button type="button" class="btn btn-quiet" data-action="cancel-edit" id="cancelEdit" hidden>Cancel editing</button>
+          </div>
+        </form>
+        <div class="panel">
+          <div class="qlist-head"><h2 id="qlistTitle"></h2><div class="filters" id="filters"></div></div>
+          <ol class="rows" id="qList"></ol>
+        </div>
+      </section>
+    </div>`;
+    this.renderGenreList(); this.fillForm(null); this.renderQList();
+  },
+  addGenreHTML(){return `<form id="addGenreForm" class="add-genre"><label class="sr" for="newGenre">New genre name</label><input id="newGenre" name="name" placeholder="New genre, e.g. Economics" maxlength="40" autocomplete="off"><button class="btn" type="submit">Add</button></form>`},
+  renderGenreList(){
+    const ul=$('#genreList'); if(!ul) return;
+    ul.innerHTML=App.genres.map(g=>`<li><button type="button" class="genre-btn ${g.id===this.genreId?'on':''}" data-action="pick-genre" data-id="${g.id}" style="--g:${g.color}" ${g.id===this.genreId?'aria-current="true"':''}><span class="gname">${esc(g.name)}</span><span class="gcount">${App.inGenre(g.id).length}</span></button></li>`).join('');
+  },
+  fillForm(q){
+    const f=$('#qForm'); if(!f) return;
+    const g=App.g(this.genreId);
+    this.editingId=q?q.id:null;
+    f.reset();
+    f.round.value=q?q.round:this.lastRound;
+    f.text.value=q?q.text:''; f.answer.value=q?q.answer:''; f.time.value=q&&q.time?q.time:'';
+    $('#formTitle').textContent=q?`Edit question in ${g.name}`:`New question for ${g.name}`;
+    $('#saveBtn').textContent=q?'Save changes':'Add question';
+    $('#cancelEdit').hidden=!q; $('#formError').textContent='';
+    this.syncForm();
+  },
+  syncForm(){
+    const f=$('#qForm'); const r=f.round.value;
+    $('#mediaField').hidden=r!=='av';
+    $('#timeField').hidden=r==='rapid';
+    f.time.placeholder=`${roundTime(r)}`;
+    $('#timeHelp').textContent=`Seconds. Leave empty to use the default of ${roundTime(r)}.`;
+    const old=this.editingId?App.q(this.editingId):null;
+    $('#mediaNow').textContent=old&&old.media?`Current file: ${old.mediaName||KIND_LABEL[mediaKind(old.mediaType)]}. Choose a new file to replace it.`:'Required for audio-visual questions.';
+  },
+  async saveQuestion(f){
+    const round=f.round.value, text=f.text.value.trim(), answer=f.answer.value.trim(), file=f.media.files[0];
+    const time=f.time.value===''?null:Math.round(+f.time.value);
+    const old=this.editingId?App.q(this.editingId):null;
+    let err='';
+    if(!text) err='Write the question first.';
+    else if(!answer) err='Add the answer, so you can reveal it later.';
+    else if(round==='av'&&!file&&!(old&&old.media)) err='Audio-visual questions need a picture, sound clip or video.';
+    else if(round==='av'&&file&&!mediaKind(file.type)) err="That file can't be shown. Choose a picture, sound or video file.";
+    else if(round!=='rapid'&&time!=null&&!(time>=5&&time<=600)) err='The time must be between 5 and 600 seconds.';
+    if(err){$('#formError').textContent=err;return}
+    if(old&&Live.s&&Live.s.phase!=='summary'&&Live.s.ids.includes(old.id)){$('#formError').textContent='This question is in the round that is running. Finish the round first.';return}
+    const q=old?{...old}:{id:uid(),genreId:this.genreId,used:false,created:Date.now()};
+    Object.assign(q,{round,text,answer,time:round==='rapid'?null:time});
+    if(round==='av'){if(file){q.media=file;q.mediaType=file.type;q.mediaName=file.name}}
+    else{q.media=null;q.mediaType=null;q.mediaName=null}
+    try{await DB.put('questions',q)}catch(e){$('#formError').textContent='The question could not be saved. The browser may be out of storage space.';return}
+    const i=App.questions.findIndex(x=>x.id===q.id); if(i>=0)App.questions[i]=q; else App.questions.push(q);
+    this.lastRound=round;
+    toast(old?'Question updated.':`Question added to ${App.g(this.genreId).name}.`);
+    this.fillForm(null); this.renderQList(); this.renderGenreList();
+    $('#qForm textarea').focus();
+  },
+  renderQList(){
+    const g=App.g(this.genreId); if(!g||!$('#qList')) return;
+    const all=App.inGenre(g.id).sort((a,b)=>a.created-b.created);
+    const cnt=k=>k==='all'?all.length:all.filter(q=>q.round===k).length;
+    $('#qlistTitle').textContent=`Questions in ${g.name}`;
+    $('#filters').innerHTML=[['all','All'],...Object.entries(ROUNDS).map(([k,r])=>[k,r.short])].map(([k,l])=>`<button type="button" data-action="filter" data-f="${k}" aria-pressed="${this.filter===k}">${l} ${cnt(k)}</button>`).join('');
+    const list=this.filter==='all'?all:all.filter(q=>q.round===this.filter);
+    $('#qList').innerHTML=list.length?list.map(q=>{
+      const k=mediaKind(q.mediaType);
+      return `<li class="qrow">
+        <p class="qtext">${esc(q.text)}</p>
+        <p class="qans">Answer: ${esc(q.answer)}</p>
+        <div class="qmeta"><span class="tag tag-${q.round}">${ROUNDS[q.round].short}</span>${k?`<span class="tag">${KIND_LABEL[k]}</span>`:''}${q.time?`<span class="tag">${q.time} s</span>`:''}${q.used?'<span class="tag tag-used">Used</span>':''}</div>
+        <div class="qactions"><button type="button" class="btn btn-quiet" data-action="edit-q" data-id="${q.id}">Edit</button><button type="button" class="btn btn-quiet btn-danger-text" data-action="del-q" data-id="${q.id}">Delete</button></div>
+      </li>`}).join(''):`<li class="empty">${all.length?`No ${ROUNDS[this.filter].short.toLowerCase()} questions in ${esc(g.name)} yet.`:'No questions yet. Add the first one with the form above.'}</li>`;
+  },
+  async addGenre(f){
+    const name=f.name.value.trim().slice(0,40);
+    if(!name){toast('Type a name for the genre.');return}
+    if(App.genres.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast(`There is already a genre called ${name}.`);return}
+    const used=new Set(App.genres.map(g=>g.color));
+    const color=PALETTE.find(c=>!used.has(c))||PALETTE[App.genres.length%PALETTE.length];
+    const g={id:uid(),name,color,order:Math.max(-1,...App.genres.map(x=>x.order))+1};
+    await DB.put('genres',g); App.genres.push(g); this.genreId=g.id; this.setup.genreIds=null;
+    this.renderBank(); toast(`Added ${name}. Add its questions below.`);
+  },
+  async renameGenre(){
+    const g=App.g(this.genreId); if(!g) return;
+    const n=prompt('New name for this genre',g.name); if(n==null) return;
+    const name=n.trim().slice(0,40); if(!name) return;
+    if(App.genres.some(x=>x!==g&&x.name.toLowerCase()===name.toLowerCase())){toast('Another genre already has that name.');return}
+    g.name=name; await DB.put('genres',g); this.renderBank();
+  },
+  async deleteGenre(){
+    const g=App.g(this.genreId); if(!g) return;
+    if(Live.s&&Live.s.phase!=='summary'){toast('Finish the round that is running first.');return}
+    const qs=App.inGenre(g.id);
+    if(!confirm(`Delete ${g.name} and its ${plural(qs.length,'question')}? This cannot be undone.`)) return;
+    await DB.delMany('questions',qs.map(q=>q.id)); await DB.del('genres',g.id);
+    App.questions=App.questions.filter(q=>q.genreId!==g.id); App.genres=App.genres.filter(x=>x.id!==g.id);
+    this.genreId=null; this.setup.genreIds=null; this.renderBank(); toast(`Deleted ${g.name}.`);
+  },
+  async deleteQuestion(id){
+    if(Live.s&&Live.s.phase!=='summary'&&Live.s.ids.includes(id)){toast('This question is in the round that is running. Finish the round first.');return}
+    if(!confirm('Delete this question? This cannot be undone.')) return;
+    await DB.del('questions',id); App.questions=App.questions.filter(q=>q.id!==id);
+    if(this.editingId===id) this.fillForm(null);
+    this.renderQList(); this.renderGenreList(); toast('Question deleted.');
+  },
+  async resetUsed(){
+    const used=App.questions.filter(q=>q.used);
+    if(!used.length){toast('No questions have been used yet.');return}
+    if(!confirm(`Mark ${plural(used.length,'question')} as unused, so they can be asked again?`)) return;
+    used.forEach(q=>q.used=false); await DB.putMany('questions',used); this.renderQList(); toast('All questions are unused again.');
+  },
+
+  /* ---- run tab ---- */
+  renderRun(){Live.s?this.renderLive():this.renderSetup()},
+  renderSetup(){
+    const st=this.setup;
+    if(!st.genreIds){
+      const first=App.genres.find(g=>App.questions.some(q=>q.genreId===g.id&&eligible(q,st.round,st.includeUsed)));
+      st.genreIds=new Set(first?[first.id]:[]);
+    }
+    $('#view').innerHTML=`<div class="setup">
+      <h1 class="page-h">Set up a round</h1>
+      <form id="setupForm" novalidate>
+        <fieldset><legend>Round</legend><div class="round-opts">
+          ${Object.entries(ROUNDS).map(([k,r])=>`<label class="round-opt"><input type="radio" name="round" value="${k}" ${st.round===k?'checked':''}><span class="ro-name">${r.label}</span><span class="ro-desc">${r.desc}</span><span class="ro-time">${k==='rapid'?fmtLong(roundTime(k))+' in total':fmtLong(roundTime(k))+' per question'}</span></label>`).join('')}
+        </div></fieldset>
+        <fieldset><legend>Genres</legend>
+          <div class="chips">${App.genres.map(g=>`<label class="chip" style="--g:${g.color}" data-chip="${g.id}"><input type="checkbox" name="genre" value="${g.id}" ${st.genreIds.has(g.id)?'checked':''}><span class="chip-dot"></span><span>${esc(g.name)}</span><span class="chip-n"></span></label>`).join('')||'<p class="avail">No genres yet. Add one in the question bank.</p>'}</div>
+          <div class="chip-tools"><button type="button" class="btn btn-quiet" data-action="all-genres">Select all</button><button type="button" class="btn btn-quiet" data-action="no-genres">Clear</button></div>
+        </fieldset>
+        <div class="setup-row">
+          <label class="field"><span>Contestant or team</span><input name="contestant" value="${esc(st.contestant)}" maxlength="40" placeholder="For example, Team Everest" autocomplete="off"></label>
+          <label class="field"><span>Number of questions</span><input name="count" type="number" min="1" value="${esc(st.count)}" placeholder="All ready" inputmode="numeric"></label>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="shuffle" ${st.shuffle?'checked':''}><span>Shuffle the question order</span></label>
+          <label class="check"><input type="checkbox" name="includeUsed" ${st.includeUsed?'checked':''}><span>Include questions already asked in earlier rounds</span></label>
+        </div>
+        <p class="rules" id="rulesLine"></p>
+        <div class="setup-go"><button class="btn btn-signal btn-lg" type="submit" id="startBtn">Start round</button><p class="avail" id="availLine"></p></div>
+      </form></div>`;
+    this.updateSetup();
+  },
+  readSetup(){
+    const f=$('#setupForm'); if(!f) return; const st=this.setup;
+    st.round=f.round.value; st.genreIds=new Set($$('input[name=genre]:checked',f).map(i=>i.value));
+    st.contestant=f.contestant.value; st.count=f.count.value; st.shuffle=f.shuffle.checked; st.includeUsed=f.includeUsed.checked;
+    this.updateSetup();
+  },
+  pool(){const st=this.setup;return App.questions.filter(q=>st.genreIds.has(q.genreId)&&eligible(q,st.round,st.includeUsed))},
+  updateSetup(){
+    const st=this.setup;
+    App.genres.forEach(g=>{
+      const n=App.questions.filter(q=>q.genreId===g.id&&eligible(q,st.round,st.includeUsed)).length;
+      const chip=$(`[data-chip="${g.id}"]`); if(!chip) return;
+      chip.querySelector('.chip-n').textContent=n; chip.classList.toggle('zero',n===0);
+    });
+    const total=this.pool().length, want=parseInt(st.count,10), eff=want>0?Math.min(want,total):total;
+    $('#rulesLine').innerHTML=`${rulesText(st.round).map(esc).join(' ')} ${Settings.d.autoStart?'The timer starts by itself.':'You start the timer yourself.'} <button type="button" class="link" data-action="open-settings">Change in Settings</button>`;
+    const line=$('#availLine');
+    if(!st.genreIds.size) line.textContent='Choose at least one genre.';
+    else if(!total) line.textContent=`No ${st.includeUsed?'':'unused '}${ROUNDS[st.round].short.toLowerCase()} questions in the chosen genres. Add some in the question bank${st.includeUsed?'':', or include questions already asked'}.`;
+    else line.textContent=`${plural(eff,'question')} ready${want>total?` (only ${total} available)`:''}.`;
+    $('#startBtn').disabled=!eff;
+  },
+  startRound(){
+    const st=this.setup; let pool=this.pool();
+    if(!pool.length) return;
+    pool.sort((a,b)=>a.created-b.created); if(st.shuffle) shuffle(pool);
+    const n=parseInt(st.count,10); if(n>0) pool=pool.slice(0,n);
+    const order=App.genres.map(g=>g.id).filter(id=>st.genreIds.has(id));
+    Live.start({round:st.round,genreIds:order,ids:pool.map(q=>q.id),contestant:st.contestant.trim()});
+  },
+  audHintHTML(){return this.connected?'':`<p class="aud-hint">The audience screen is not open. <button type="button" class="link" data-action="open-audience">Open it</button>, move it to the projector and press F for full screen. You can also run the round from this screen alone.</p>`},
+
+  renderLive(){
+    const s=Live.s, d=Settings.d, v=$('#view');
+    if(s.phase==='intro'){
+      v.innerHTML=`<div class="intro-card">
+        <h1 class="intro-title">${ROUNDS[s.round].label}</h1>
+        <p class="intro-sub">${esc(s.genreIds.map(id=>App.g(id)?.name).filter(Boolean).join(', '))}${s.contestant?`. Playing: ${esc(s.contestant)}`:''}</p>
+        <ul class="intro-rules">${rulesText(s.round).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+        <p>${plural(s.ids.length,'question')} ready. The audience screen shows this round's title until you start.</p>
+        <div class="intro-actions"><button type="button" class="btn btn-signal btn-lg" data-action="begin">${s.round==='rapid'?'Start the clock':'Show question 1'}</button><button type="button" class="btn btn-quiet" data-action="cancel-round">Cancel round</button></div>
+        ${this.audHintHTML()}
+      </div>`;
+      return;
+    }
+    if(s.phase==='summary'){
+      const sm=Live.summary();
+      const rows=s.ids.slice(0,sm.asked).map(id=>{const q=App.q(id),r=s.results[id]||'none';return q?`<li class="qrow"><p class="qtext">${esc(q.text)}</p><p class="qans">Answer: ${esc(q.answer)}</p><div class="qmeta"><span class="tag tag-${r}">${{correct:'Correct',wrong:'Wrong',passed:'Passed',none:'Not marked'}[r]}</span></div></li>`:''}).join('');
+      v.innerHTML=`<div class="sum-card">
+        <h1 class="intro-title">${ROUNDS[s.round].label} finished</h1>
+        <div class="sum-score"><strong>${sm.score}</strong><span>points${s.contestant?` for ${esc(s.contestant)}`:''}</span></div>
+        <p>${sm.correct} correct, ${sm.wrong} wrong${sm.passed?`, ${sm.passed} passed`:''}${sm.none?`, ${sm.none} not marked`:''}, from ${plural(sm.asked,'question')} asked.</p>
+        ${rows?`<ol class="rows sum-rows">${rows}</ol>`:''}
+        <div class="intro-actions"><button type="button" class="btn btn-signal btn-lg" data-action="new-round">Set up the next round</button></div>
+      </div>`;
+      return;
+    }
+    const q=Live.cur(), g=App.g(q.genreId), res=s.results[q.id], rapid=s.round==='rapid';
+    const showAns=d.hostShowAnswer||s.revealed, last=s.idx===s.ids.length-1;
+    const kind=mediaKind(q.mediaType);
+    let controls;
+    if(rapid){
+      const dis=s.busy||!!res?'disabled':'';
+      controls=`<button type="button" class="btn btn-good btn-lg" data-action="correct" ${dis}>Correct</button>
+        <button type="button" class="btn btn-bad btn-lg" data-action="wrong" ${dis}>Wrong</button>
+        ${d.allowPass?`<button type="button" class="btn btn-lg" data-action="pass" ${dis}>Pass</button>`:''}`;
+    }else{
+      controls=`<button type="button" class="btn btn-signal btn-lg" data-action="reveal" ${s.revealed?'disabled':''}>Reveal answer</button>
+        <button type="button" class="btn btn-good" data-action="correct" aria-pressed="${res==='correct'}">Correct</button>
+        <button type="button" class="btn btn-bad" data-action="wrong" aria-pressed="${res==='wrong'}">Wrong</button>
+        ${d.allowPass&&!s.revealed?'<button type="button" class="btn" data-action="pass">Pass</button>':''}
+        <span class="grow"></span>
+        <button type="button" class="btn btn-primary btn-lg" data-action="next" ${s.revealed?'':'disabled'}>${last?'Finish round':'Next question'}</button>`;
+    }
+    let status;
+    if(rapid) status=s.timeUp?"<strong>Time's up.</strong> The round is ending.":(s.flash?`Marked ${s.flash}. Next question coming up.`:`The clock keeps running. Mark each answer to move on${d.allowPass?', or pass':''}.`);
+    else if(s.revealed) status=res?`Marked <strong>${res}</strong>. ${last?'Finish the round when you are ready.':'Move on when you are ready.'}`:'The answer is on the audience screen. Mark it correct or wrong, or move on.';
+    else if(s.timeUp) status=`<strong>Time's up.</strong> Mark the answer or reveal it.`;
+    else status=d.allowPass?'Mark the answer to reveal it, or pass.':'Passing is off. Mark or reveal the answer before the next question.';
+    const ansLabel=s.revealed?'Answer, now on the audience screen':'Answer, only on this screen';
+    v.innerHTML=`<div class="live">
+      <section class="live-main" style="--g:${g?.color||'#1B2A6B'}">
+        <div class="live-head"><span class="live-genre"><span class="dot"></span>${esc(g?.name||'')}, ${ROUNDS[s.round].short.toLowerCase()}</span><span>Question ${s.idx+1} of ${s.ids.length}</span></div>
+        <p class="live-q">${esc(q.text)}</p>
+        <div class="live-media" id="liveMedia"></div>
+        <div class="media-ctl" id="mediaCtl"></div>
+        <div class="answer-box ${showAns?'open':''} ${s.revealed?'is-revealed':''}" id="answerBox">
+          <div class="ans-label">${ansLabel}</div>
+          <div class="ans-text">${esc(q.answer)}</div>
+          ${showAns?'':'<button type="button" class="peek" data-peek>Press and hold here, or hold A, to see the answer</button>'}
+        </div>
+        <div class="controls">${controls}</div>
+        <p class="status">${status}</p>
+      </section>
+      <aside class="live-side" aria-label="Timer and score">
+        ${ringHTML('hostRing','host-ring')}
+        <div class="timer-ctl">
+          <button type="button" class="btn" data-action="timer-toggle">${Timer.t.running?'Pause':'Start'} ${rapid?'clock':'timer'}</button>
+          <button type="button" class="btn" data-action="timer-add">Add 10 s</button>
+          <button type="button" class="btn btn-quiet" data-action="timer-reset">Restart</button>
+        </div>
+        <div class="scorebox"><span>${s.contestant?esc(s.contestant):'Score'}</span><strong>${Live.score()}</strong></div>
+        <ol class="track" aria-label="Progress through the round">${s.ids.map((id,i)=>{const r=s.results[id];return `<li class="${r?'t-'+r:(i<s.idx?'t-none':'')} ${i===s.idx?'now':''}" title="Question ${i+1}${r?': '+r:''}"></li>`}).join('')}</ol>
+        <details class="keys"><summary>Keyboard shortcuts</summary><dl>
+          <dt><kbd>R</kbd></dt><dd>Reveal answer</dd>
+          <dt><kbd>C</kbd> <kbd>W</kbd></dt><dd>Mark correct or wrong</dd>
+          <dt><kbd>N</kbd></dt><dd>Next question</dd>
+          ${d.allowPass?'<dt><kbd>P</kbd></dt><dd>Pass</dd>':''}
+          <dt><kbd>Space</kbd></dt><dd>Pause or start the timer</dd>
+          <dt><kbd>A</kbd></dt><dd>Hold to see the answer</dd>
+        </dl><p class="note" style="margin-top:8px">These keys also work on the audience screen, except A.</p></details>
+        <button type="button" class="btn btn-quiet btn-danger-text" data-action="end-round">End round early</button>
+      </aside>
+    </div>`;
+    this.mountMedia(q,kind);
+    paintRing($('#hostRing'),Timer.state());
+  },
+  mountMedia(q,kind){
+    const box=$('#liveMedia'), ctl=$('#mediaCtl');
+    if(!q.media){this.dropMedia();return}
+    if(this.mediaQid!==q.id||!this.mediaNode){
+      this.dropMedia();
+      this.mediaURL=URL.createObjectURL(q.media); this.mediaQid=q.id;
+      const el=document.createElement(kind==='image'?'img':kind==='audio'?'audio':'video');
+      el.src=this.mediaURL;
+      if(kind==='image') el.alt='Picture for this question';
+      else{el.controls=true;el.preload='auto';el.playsInline=true}
+      this.mediaNode=el;
+    }
+    if(kind!=='image') this.mediaNode.muted=this.connected;
+    box.append(this.mediaNode);
+    if(kind==='image') ctl.innerHTML='';
+    else if(this.connected) ctl.innerHTML=`<button type="button" class="btn btn-primary" data-action="media-play">Play on audience screen</button><button type="button" class="btn" data-action="media-pause">Pause</button><button type="button" class="btn btn-quiet" data-action="media-restart">Play from the start</button><p class="note" style="width:100%">The preview here is muted. Sound plays from the audience screen.</p>`;
+    else ctl.innerHTML=`<p class="note">The audience screen is not open, so the clip plays from the player above.</p>`;
+  }
+};
+
+/* ================= settings ================= */
+function openSettings(){
+  const f=$('#settingsForm');
+  for(const [k,v] of Object.entries(Settings.d)){const el=f.elements[k];if(!el)continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v}
+  $('#settingsDlg').showModal();
+}
+function saveSettings(f){
+  const n=(k,min,max)=>{const v=Math.round(parseFloat(f.elements[k].value));return Number.isFinite(v)?Math.min(max,Math.max(min,v)):DEFAULTS[k]};
+  const c=k=>f.elements[k].checked;
+  Object.assign(Settings.d,{
+    title:f.elements.title.value.trim()||DEFAULTS.title, theme:f.elements.theme.value==='classroom'?'classroom':'stage',
+    timeStandard:n('timeStandard',5,600), timeAV:n('timeAV',5,600), timeRapid:n('timeRapid',10,1200),
+    autoStart:c('autoStart'), allowPass:c('allowPass'), hostShowAnswer:c('hostShowAnswer'),
+    ptsStandard:n('ptsStandard',0,1000), ptsAV:n('ptsAV',0,1000), ptsRapid:n('ptsRapid',0,1000), deduct:n('deduct',0,1000),
+    sound:c('sound')
+  });
+  Settings.save(); $('#settingsDlg').close(); H.applyTitle();
+  if(H.tab==='run') H.renderRun(); else if($('#qForm')) H.syncForm();
+  push(); toast('Settings saved. New timer lengths apply from the next question.');
+}
+
+/* ================= import / export ================= */
+const blobToData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+function dataToBlob(d){
+  const i=d.indexOf(','), head=d.slice(0,i), type=(head.match(/^data:([^;,]+)/)||[])[1]||'';
+  const bin=atob(d.slice(i+1)), u=new Uint8Array(bin.length);
+  for(let j=0;j<bin.length;j++) u[j]=bin.charCodeAt(j);
+  return new Blob([u],{type});
+}
+async function exportBank(){
+  const qs=[];
+  for(const q of App.questions) qs.push({...q,media:q.media?await blobToData(q.media):null});
+  const data={app:APP,version:1,exported:new Date().toISOString(),genres:App.genres,questions:qs};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const a=document.createElement('a'); a.href=url; a.download=`quiz-questions-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),3000);
+  toast(`Exported ${plural(qs.length,'question')}.`);
+}
+async function importBank(file){
+  let data;
+  try{data=JSON.parse(await file.text())}catch(e){toast("That file isn't a question export.");return}
+  if(!data||data.app!==APP||!Array.isArray(data.questions)){toast("That file isn't a question export from this quiz.");return}
+  const map={}, newG=[];
+  for(const g of data.genres||[]){
+    const name=String(g.name||'').trim().slice(0,40); if(!name) continue;
+    let ex=App.genres.find(x=>x.name.toLowerCase()===name.toLowerCase())||newG.find(x=>x.name.toLowerCase()===name.toLowerCase());
+    if(!ex){ex={id:uid(),name,color:/^#[0-9a-f]{6}$/i.test(g.color)?g.color:PALETTE[(App.genres.length+newG.length)%PALETTE.length],order:App.genres.length+newG.length};newG.push(ex)}
+    map[g.id]=ex.id;
+  }
+  const newQ=[];
+  for(const q of data.questions){
+    const gid=map[q.genreId]; if(!gid||!q.text||!q.answer||!ROUNDS[q.round]) continue;
+    let media=null;
+    if(typeof q.media==='string'&&q.media.startsWith('data:')){try{media=dataToBlob(q.media)}catch(e){}}
+    if(q.round==='av'&&!media) continue;
+    newQ.push({id:uid(),genreId:gid,round:q.round,text:String(q.text).slice(0,600),answer:String(q.answer).slice(0,200),media,
+      mediaType:media?(q.mediaType||media.type):null,mediaName:media?String(q.mediaName||'media'):null,
+      time:Number.isFinite(q.time)?q.time:null,used:false,created:Date.now()+newQ.length});
+  }
+  await DB.putMany('genres',newG); await DB.putMany('questions',newQ);
+  App.genres.push(...newG); App.questions.push(...newQ); H.setup.genreIds=null;
+  H.renderBank(); toast(`Imported ${plural(newQ.length,'question')}${newG.length?` and ${plural(newG.length,'new genre')}`:''}.`);
+}
+
+/* ================= audience screen ================= */
+const A={st:null,lastAt:0,qid:null,el:null,url:null,activated:false,retry:null,
+  init(){
+    const root=$('#audience'); root.hidden=false; document.body.classList.add('is-aud');
+    document.title='Audience screen';
+    this.render({phase:'idle',title:Settings.d.title,theme:Settings.d.theme});
+    window.addEventListener('message',e=>this.onMsg(e));
+    this.hello(); setInterval(()=>this.hello(),2000); setInterval(()=>this.watch(),1000);
+    document.addEventListener('keydown',e=>this.onKey(e));
+    document.addEventListener('pointerdown',()=>{
+      this.activated=true;
+      const t=$('#aTip'); if(t) t.textContent='Press F for full screen.';
+      const n=$('#aNeed'); if(n) n.remove();
+      if(this.retry){const r=this.retry;this.retry=null;this.media(r)}
+    });
+    document.addEventListener('dblclick',()=>this.fs());
+    const loop=()=>{if(this.st&&this.st.phase==='question')paintRing($('#aRing'),this.st.timer);requestAnimationFrame(loop)};
+    loop();
+  },
+  hello(){const o=window.opener;if(o&&!o.closed){try{o.postMessage({app:APP,type:'hello'},'*')}catch(e){}}},
+  watch(){
+    const lost=$('#audLost');
+    if(!window.opener){lost.hidden=false;lost.textContent='This screen is not linked to a host console. Open it with the Open audience screen button.';return}
+    const gone=window.opener.closed||(this.lastAt&&Date.now()-this.lastAt>6000);
+    lost.hidden=!gone; if(gone) lost.textContent='Lost contact with the host console. Keep it open in the other window.';
+  },
+  onMsg(e){
+    const m=e.data; if(!m||m.app!==APP) return;
+    if(m.type==='state'){this.lastAt=Date.now();this.render(m)}
+    else if(m.type==='media') this.media(m.cmd);
+  },
+  onKey(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    const k=e.key===' '?' ':(e.key||'').toLowerCase();
+    if(k==='f'){this.fs();return}
+    if([' ','r','n','c','w','p'].includes(k)){
+      e.preventDefault();
+      if(!e.repeat&&window.opener){try{window.opener.postMessage({app:APP,type:'key',key:k},'*')}catch(x){}}
+    }
+  },
+  fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})},
+  render(m){
+    this.st=m;
+    const root=$('#audience'); root.dataset.theme=m.theme==='classroom'?'classroom':'stage';
+    $('#aTitle').textContent=m.title||'';
+    $('#aScore').innerHTML=(m.phase==='question'||m.phase==='intro')?`${esc(m.contestant||'Score')}<strong>${m.score}</strong>`:'';
+    const stage=$('#aStage'), band=$('#aAnswer');
+    if(m.phase!=='question'){this.qid=null;this.clearMedia();band.classList.remove('show')}
+    if(m.phase==='idle'){
+      stage.innerHTML=`<div><h1 class="a-big">${esc(m.title)}</h1><p class="a-sub">${window.opener?'Waiting for the host to start a round.':'Open this screen from the host console.'}</p><p class="a-tip" id="aTip">${this.activated?'Press F for full screen.':'Click this screen once so sound and video can play. Press F for full screen.'}</p></div>`;
+      return;
+    }
+    if(m.phase==='intro'){
+      stage.innerHTML=`<div><h1 class="a-big">${esc(m.roundLabel)}</h1><p class="a-sub">${esc(m.genres.join(', '))}${m.contestant?`<br>${esc(m.contestant)}`:''}</p><ul class="a-rules">${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+      return;
+    }
+    if(m.phase==='summary'){
+      const s=m.summary;
+      stage.innerHTML=`<div><p class="a-sub" style="margin:0">${esc(m.roundLabel)} finished${m.contestant?`, ${esc(m.contestant)}`:''}</p><div class="a-score"><strong>${s.score}</strong><span>points</span></div><p class="a-sub">${s.correct} correct from ${plural(s.asked,'question')}</p></div>`;
+      return;
+    }
+    if(this.qid!==m.qid){
+      this.qid=m.qid; band.classList.remove('show');
+      stage.innerHTML=`<div class="a-q"><div><div class="a-meta" style="--g:${esc(m.color)}"><span class="a-genre"><span class="dot"></span>${esc(m.genre)}</span><span>Question ${m.index} of ${m.total}</span></div><p class="a-text ${m.text.length>140?'long':''}">${esc(m.text)}</p><div class="a-media" id="aMedia"></div></div>${ringHTML('aRing','a-ring')}</div>`;
+      this.setMedia(m.media);
+    }
+    const show=m.revealed&&m.answer!=null;
+    if(show){
+      $('#aaText').textContent=m.answer;
+      const lab=$('#aaLabel');
+      lab.textContent=m.mark==='correct'?'Correct':m.mark==='wrong'?'Wrong':'Answer';
+      lab.className='aa-label'+(m.mark==='correct'||m.mark==='wrong'?' '+m.mark:'');
+    }
+    band.classList.toggle('show',show);
+  },
+  clearMedia(){if(this.el&&this.el.pause)this.el.pause();if(this.url)URL.revokeObjectURL(this.url);this.el=null;this.url=null},
+  setMedia(media){
+    this.clearMedia();
+    const box=$('#aMedia'); if(!media||!box) return;
+    this.url=URL.createObjectURL(media.blob);
+    if(media.kind==='image'){const i=document.createElement('img');i.src=this.url;i.alt='';box.append(i);return}
+    if(media.kind==='video'){const v=document.createElement('video');v.src=this.url;v.preload='auto';v.playsInline=true;box.append(v);this.el=v;return}
+    const a=new Audio(this.url); a.preload='auto'; this.el=a;
+    box.innerHTML='<div class="a-audio" id="aAudio"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="aAudioState">Listen to the clip</span></div>';
+    const upd=t=>{const w=$('#aAudio');if(!w)return;w.classList.toggle('playing',!a.paused&&!a.ended);$('#aAudioState').textContent=t};
+    a.onplay=()=>upd('Playing'); a.onpause=()=>upd(a.ended?'Finished':'Paused'); a.onended=()=>upd('Finished');
+  },
+  media(cmd){
+    const el=this.el; if(!el) return;
+    const go=()=>el.play().catch(()=>{this.retry='play';this.needClick()});
+    if(cmd==='play') go();
+    else if(cmd==='pause') el.pause();
+    else if(cmd==='restart'){el.currentTime=0;go()}
+  },
+  needClick(){
+    if($('#aNeed')) return;
+    const b=document.createElement('button'); b.id='aNeed'; b.className='a-need'; b.type='button';
+    b.textContent='Click to allow sound and video on this screen';
+    $('#audience').append(b);
+  }
+};
+
+/* ================= boot ================= */
+(async function boot(){
+  Settings.load();
+  if(IS_AUD){A.init();return}
+  try{
+    await DB.open();
+    let g=await DB.all('genres');
+    if(!g.length){await seed();g=await DB.all('genres')}
+    App.genres=g.sort((a,b)=>a.order-b.order);
+    App.questions=await DB.all('questions');
+  }catch(e){
+    $('#host').hidden=false;
+    $('#view').innerHTML='<div class="fatal"><h1 class="form-h">This browser cannot store questions here</h1><p style="margin-top:8px">Quiz Host saves questions in the browser. Private or incognito windows sometimes block that. Open the page in a normal window of Chrome, Edge or Firefox.</p></div>';
+    return;
+  }
+  H.init();
+})();
+</script>
+</body>
+</html>
