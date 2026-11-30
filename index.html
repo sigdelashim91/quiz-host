@@ -164,59 +164,21 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .setup-go{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .avail{color:var(--ink-2)}
 
-/* ---------- live (host) ---------- */
-.live{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-.live-main{background:#fff;border:1px solid var(--line);border-top:6px solid var(--g,var(--navy));border-radius:14px;padding:24px 28px}
-.live-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;color:var(--ink-2);font-weight:700}
-.live-genre{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
-.live-q{font-size:clamp(1.4rem,1rem + 1.3vw,2rem);line-height:1.3;font-weight:700;margin:16px 0 20px;max-width:42ch;overflow-wrap:anywhere}
-.live-media:empty{display:none}
-.live-media{margin-bottom:12px}
-.live-media img,.live-media video{max-width:100%;max-height:300px;border-radius:10px;display:block;background:var(--paper)}
-.live-media audio{width:100%}
-.media-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.media-ctl:empty{display:none}
-.note{color:var(--ink-2);font-size:.95rem}
-.answer-box{position:relative;border:2px dashed var(--line-strong);border-radius:12px;padding:12px 18px;min-height:88px;margin:8px 0 20px}
-.ans-label{font-size:.9rem;color:var(--ink-2);font-weight:700}
-.ans-text{font-family:var(--display);font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}
-.answer-box:not(.open):not(.peeking) .ans-text{visibility:hidden}
-.answer-box.open,.answer-box.peeking{border-style:solid;border-color:var(--ink)}
-.answer-box.is-revealed{background:#FFF6D6;border-color:var(--signal)}
-.peek{position:absolute;inset:0;width:100%;border:0;border-radius:10px;background:repeating-linear-gradient(-45deg,#F3F5FA 0 12px,#E9EDF7 12px 24px);font-weight:700;color:var(--ink-2);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-.answer-box.peeking .peek{opacity:0}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.controls .grow{flex:1}
-.status{margin-top:14px;color:var(--ink-2);min-height:1.5em}
-.status strong{color:var(--ink)}
-.live-side{display:grid;gap:16px;position:sticky;top:16px}
-.host-ring{width:190px;justify-self:center}
-.timer-ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.scorebox{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--navy);color:#fff;border-radius:12px}
-.scorebox span{overflow-wrap:anywhere}
-.scorebox strong{font-family:var(--display);font-size:2.2rem;font-variant-numeric:tabular-nums;line-height:1}
-.track{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
-.track li{width:16px;height:16px;border-radius:4px;background:var(--line)}
-.track .now{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
-.track .t-correct{background:var(--good)}
-.track .t-wrong{background:var(--bad)}
-.track .t-passed{background:var(--signal)}
-.track .t-none{background:#9AA3C4}
-.keys summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
-.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}
-.keys dd{margin:0}
-kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff;font-size:.85rem}
-.intro-card,.sum-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 36px}
+/* ---------- live (host console card) ---------- */
+.intro-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 36px}
 .intro-title{font-size:clamp(2.2rem,1.4rem + 3vw,3.4rem);font-weight:800}
 .intro-sub{font-size:1.15rem;color:var(--ink-2);margin-top:8px}
-.intro-rules{margin:20px 0;padding-left:1.2em;display:grid;gap:4px}
 .intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.aud-hint{margin-top:18px;padding:12px 16px;background:var(--paper);border-radius:10px}
-.sum-score{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px}
-.sum-score strong{font-family:var(--display);font-size:4.5rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-.sum-rows{margin-top:20px;border-top:1px solid var(--line)}
-.sum-rows .qrow{padding-inline:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
+kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff;font-size:.85rem}
+.mc-field{display:grid;gap:8px}
+.mc-field legend small{font-weight:400;color:var(--ink-2);margin-left:6px}
+.mc-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.mc-row .opt-key{font-size:.95rem}
+.mc-correct{align-items:center;color:var(--ink-2);font-weight:700}
+.mc-correct input{margin:0}
+.qopts{color:var(--ink-2);overflow-wrap:anywhere}
+.qopts strong{color:#126643}
 
 /* ---------- timer ring (shared) ---------- */
 .ring{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:inline-size;--ring-fill:var(--navy);--ring-track:var(--line);--ring-low:var(--bad)}
@@ -247,44 +209,88 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fatal{max-width:640px;margin:60px auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}
 
-/* ---------- audience screen ---------- */
-.aud{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;font-family:var(--text);
-  --a-fg:#F7F8FC;--a-muted:#B3BDEB;--a-accent:#FFC93C;--a-accent-ink:#1B2A6B;--a-danger:#FF6B6E;--a-good:#1E9E66;--a-track:rgba(255,255,255,.14);
-  color:var(--a-fg);background:radial-gradient(ellipse 75% 65% at 36% 44%,#2B3D8F 0%,#1B2A6B 58%,#101A4A 100%)}
-.aud[data-theme=classroom]{--a-fg:#16204A;--a-muted:#55608A;--a-accent:#2847C9;--a-accent-ink:#fff;--a-danger:#C62F36;--a-good:#16865A;--a-track:rgba(22,32,74,.12);
-  background:radial-gradient(ellipse 75% 65% at 36% 44%,#FFFFFF 0%,#F2F5FB 58%,#DCE3F4 100%)}
-.aud-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:2.4vh 4vw;font-family:var(--display);font-weight:700;font-size:clamp(1rem,.6rem + 1vw,1.6rem);color:var(--a-muted)}
-.aud-score{color:var(--a-fg);font-variant-numeric:tabular-nums;white-space:nowrap}
-.aud-score strong{color:var(--a-accent);margin-left:.35em}
-.aud-stage{padding:0 4vw 6vh;display:grid;align-items:center;min-height:0}
-.a-q{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,22vw,340px);gap:4vw;align-items:center}
-.a-meta{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:700;font-size:clamp(1rem,.6rem + 1vw,1.5rem);color:var(--a-muted);margin-bottom:2.6vh}
-.a-genre{display:inline-flex;gap:12px;align-items:center;color:var(--a-fg)}
-.a-genre .dot{width:.75em;height:.75em}
-.a-text{font-size:clamp(2rem,1rem + 3.4vw,4.6rem);line-height:1.12;font-weight:700;max-width:24ch;text-wrap:balance;overflow-wrap:anywhere}
-.a-text.long{font-size:clamp(1.6rem,.8rem + 2.4vw,3.2rem);max-width:34ch}
-.a-media:empty{display:none}
-.a-media{margin-top:3.5vh}
-.a-media img,.a-media video{max-height:40vh;max-width:100%;border-radius:14px;display:block}
+/* ---------- quiz arena (projected view, shared by host and audience screen) ---------- */
+.aud{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;font-family:var(--text);
+  --a-fg:#F7F8FC;--a-muted:#B3BDEB;--a-accent:#FFC93C;--a-accent-ink:#1B2A6B;--a-danger:#E5484D;--a-good:#1E9E66;--a-track:rgba(255,255,255,.16);
+  --a-tile:rgba(255,255,255,.07);--a-tile-line:rgba(255,255,255,.2);
+  color:var(--a-fg);background:radial-gradient(ellipse 80% 70% at 40% 40%,#2B3D8F 0%,#1B2A6B 58%,#101A4A 100%)}
+.aud[data-theme=classroom]{--a-fg:#16204A;--a-muted:#55608A;--a-accent:#2847C9;--a-accent-ink:#fff;--a-danger:#C62F36;--a-good:#16865A;--a-track:rgba(22,32,74,.14);
+  --a-tile:#fff;--a-tile-line:#C9D2EA;
+  background:radial-gradient(ellipse 80% 70% at 40% 40%,#FFFFFF 0%,#F2F5FB 58%,#DCE3F4 100%)}
+body.arena-on{overflow:hidden}
+.aud.idle,.aud.idle *{cursor:none!important}
+.ar-root{display:contents}
+.ar-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 3vw;padding:2.4vh 3.5vw 0;font-weight:700;font-size:clamp(.95rem,.55rem + .9vw,1.5rem);color:var(--a-muted)}
+.ar-brand{display:grid;min-width:0}
+.ar-title{font-family:var(--display);color:var(--a-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-round{font-size:.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-progress{display:grid;justify-items:center;gap:.5vh}
+.ar-count{color:var(--a-fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ar-pips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,.4vw,8px);max-width:38vw}
+.ar-pips li{width:clamp(9px,.75vw,15px);height:clamp(9px,.75vw,15px);border-radius:50%;background:var(--a-track)}
+.ar-pips .p-correct{background:var(--a-good)}
+.ar-pips .p-wrong{background:var(--a-danger)}
+.ar-pips .p-passed{background:var(--a-accent)}
+.ar-pips .p-none{background:var(--a-muted)}
+.ar-pips .now{box-shadow:0 0 0 2px var(--a-fg)}
+.ar-score{justify-self:end;display:flex;align-items:center;gap:.6em;max-width:100%;padding:.3em .35em .3em 1em;border-radius:999px;background:var(--a-tile);border:1px solid var(--a-tile-line);color:var(--a-fg)}
+.ar-score span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-score strong{font-family:var(--display);font-size:1.3em;line-height:1.1;padding:.05em .6em;border-radius:999px;background:var(--a-accent);color:var(--a-accent-ink);font-variant-numeric:tabular-nums}
+.ar-stage{min-height:0;padding:3vh 3.5vw 4vh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:3vh}
+.aud.host .ar-stage{padding-bottom:calc(3vh + 72px)}
+.ar-q{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,13vw,220px);gap:3vw;align-items:center}
+.ar-genre{display:inline-flex;align-items:center;gap:.55em;padding:.3em .9em .3em .7em;border-radius:999px;font-weight:700;font-size:clamp(.95rem,.55rem + .8vw,1.4rem);background:var(--a-tile);box-shadow:inset 0 0 0 2px var(--g)}
+.ar-genre .dot{width:.7em;height:.7em;background:var(--g)}
+.ar-text{margin-top:1.8vh;font-size:clamp(1.6rem,.7rem + 2.7vw,4rem);line-height:1.14;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
+.ar-text.long{font-size:clamp(1.3rem,.6rem + 1.9vw,2.8rem)}
+.ar-media:empty{display:none}
+.ar-media{margin-top:2.4vh}
+.ar-media img,.ar-media video{display:block;max-width:100%;max-height:30vh;border-radius:14px}
+.ar-side{display:grid;place-items:center}
+.ar-side>*{width:100%}
 .a-ring{--ring-fill:var(--a-accent);--ring-track:var(--a-track);--ring-low:var(--a-danger)}
 .a-ring .ring-num{color:var(--a-fg)}
 .a-ring .ring-cap{color:var(--a-muted)}
 .a-ring.low .ring-num,.a-ring.done .ring-num{color:var(--a-danger)}
-.aud-answer{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2vw 3vw;flex-wrap:wrap;padding:3.4vh 4vw;background:var(--a-accent);color:var(--a-accent-ink);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.aud-answer.show{transform:none}
-.aa-label{font-weight:700;font-size:clamp(1rem,.6rem + 1vw,1.5rem);flex:none}
-.aa-label.correct,.aa-label.wrong{color:#fff;background:var(--a-good);padding:.2em .75em;border-radius:999px}
-.aa-label.wrong{background:var(--a-danger)}
-.aa-text{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1rem + 3vw,4.2rem);line-height:1.05;overflow-wrap:anywhere}
+.verdict{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:.3em;text-align:center;color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(1rem,.5rem + 1.1vw,1.9rem);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.verdict svg{width:3em;height:3em}
+.verdict.correct{background:var(--a-good)}
+.verdict.wrong{background:var(--a-danger)}
+.verdict.answer{background:var(--a-accent);color:var(--a-accent-ink)}
+.ar-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(8vh,17vh);align-content:center;gap:2.4vh 1.6vw;min-height:0}
+.opt{position:relative;display:flex;align-items:center;gap:1.1vw;min-width:0;padding:1.4vh 1.4vw;border:2px solid var(--a-tile-line);border-radius:clamp(12px,1.1vw,22px);background:var(--a-tile);color:var(--a-fg);font:inherit;font-weight:700;font-size:clamp(1.15rem,.55rem + 1.6vw,2.6rem);line-height:1.15;text-align:left;transition:background .25s,border-color .25s,opacity .3s,transform .15s}
+button.opt{cursor:pointer}
+button.opt:hover:not(:disabled){border-color:var(--a-fg);transform:translateY(-2px)}
+button.opt:disabled{cursor:default}
+.aud .opt:focus-visible{outline:4px solid var(--a-accent);outline-offset:3px}
+.opt-key{flex:none;display:inline-grid;place-items:center;width:1.85em;height:1.85em;border-radius:.4em;background:var(--k);color:#fff;font-family:var(--display);font-weight:800;line-height:1}
+.opt-txt{min-width:0;overflow-wrap:anywhere}
+.opt-tag{position:absolute;top:0;right:1.2em;transform:translateY(-55%);padding:.25em .85em;border-radius:999px;background:#fff;color:#16204A;font-family:var(--text);font-size:clamp(.75rem,.45rem + .55vw,1.1rem);font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.opt-tag.hint{background:var(--a-accent);color:var(--a-accent-ink)}
+.opt.is-hint{border-style:dashed;border-color:var(--a-accent)}
+.opt.is-correct{background:var(--a-good);border-color:var(--a-good);color:#fff;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.opt.is-correct .opt-key{background:#fff;color:var(--a-good)}
+.opt.is-wrong{background:var(--a-danger);border-color:var(--a-danger);color:#fff;animation:shake .45s}
+.opt.is-wrong .opt-key{background:#fff;color:var(--a-danger)}
+.opt.is-dim{opacity:.32}
+.ar-open{align-self:center;display:grid;justify-items:center;gap:.4em;text-align:center;padding:3vh 3vw;border:2px dashed var(--a-tile-line);border-radius:22px;color:var(--a-muted);font-weight:700;font-size:clamp(1.1rem,.6rem + 1.3vw,2.2rem)}
+.ar-open.shown{border-style:solid;border-color:var(--a-accent);background:var(--a-accent);color:var(--a-accent-ink);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.ar-open .ans{font-family:var(--display);font-weight:800;font-size:1.9em;line-height:1.05;overflow-wrap:anywhere}
+.ar-center{align-self:center;max-width:1400px}
+.ar-center:only-child{grid-row:1 / -1}
+.ar-kicker{font-weight:700;font-size:clamp(1.1rem,.7rem + 1vw,1.8rem);color:var(--a-muted);margin-bottom:2vh}
 .a-big{font-size:clamp(3rem,1.4rem + 6vw,8rem);font-weight:800;line-height:.95;letter-spacing:-.02em;max-width:14ch;overflow-wrap:anywhere}
 .a-sub{font-size:clamp(1.2rem,.8rem + 1.2vw,2rem);color:var(--a-muted);margin-top:2.4vh}
-.a-tip{margin-top:7vh;color:var(--a-muted);font-size:clamp(1rem,.8rem+.4vw,1.2rem)}
+.a-tip{margin-top:7vh;color:var(--a-muted);font-size:clamp(1rem,.8rem + .4vw,1.2rem)}
 .a-rules{list-style:none;padding:0;margin:4.5vh 0 0;display:grid;gap:1.4vh;font-size:clamp(1.1rem,.7rem + 1vw,1.8rem)}
 .a-rules li::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--a-accent);margin-right:.7em;vertical-align:.1em}
 .a-score{display:flex;align-items:baseline;gap:.4em;margin-top:2vh}
 .a-score strong{font-family:var(--display);font-size:clamp(6rem,3rem + 12vw,16rem);font-weight:800;line-height:.9;color:var(--a-accent);font-variant-numeric:tabular-nums}
 .a-score span{font-size:clamp(1.4rem,.8rem + 1.6vw,2.6rem);font-weight:700}
-.a-audio{display:inline-flex;align-items:center;gap:18px;padding:18px 28px;border-radius:999px;background:var(--a-track);font-weight:700;font-size:clamp(1.1rem,.8rem+.8vw,1.6rem)}
+.a-tally{display:flex;flex-wrap:wrap;gap:1vh 1.4vw;margin-top:3vh;font-weight:700;font-size:clamp(1.1rem,.7rem + 1vw,1.8rem)}
+.a-tally span{display:inline-flex;align-items:center;gap:.5em;padding:.3em .9em;border-radius:999px;background:var(--a-tile);border:1px solid var(--a-tile-line)}
+.a-tally i{width:.65em;height:.65em;border-radius:50%;background:var(--c)}
+.a-audio{display:inline-flex;align-items:center;gap:18px;padding:18px 28px;border-radius:999px;background:var(--a-track);font-weight:700;font-size:clamp(1.1rem,.8rem + .8vw,1.6rem)}
 .eq{display:inline-flex;gap:5px;align-items:flex-end;height:30px}
 .eq i{width:6px;height:30%;background:var(--a-accent);border-radius:2px}
 .a-audio.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
@@ -292,13 +298,37 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
 .a-audio.playing .eq i:nth-child(3){animation-delay:-.55s}
 .a-audio.playing .eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{to{height:100%}}
-.aud-lost{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--a-danger);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;max-width:calc(100vw - 32px);text-align:center}
-.a-need{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 30px;border:0;border-radius:14px;background:var(--a-fg);color:var(--navy);font-weight:700;font-size:1.3rem;cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.aud-lost{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--a-danger);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;max-width:calc(100vw - 32px);text-align:center;z-index:2}
+.a-need{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 30px;border:0;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.3rem;cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:3}
+
+/* host control bar: only on the host's arena, hides itself when the mouse rests */
+.ar-ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;background:rgba(12,18,48,.92);color:#fff;font-family:var(--text);font-size:15px;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
+.aud.idle .ar-ctl{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+.ar-ctl :focus-visible{outline-color:var(--signal)}
+.ar-ctl .btn{min-height:40px;padding:8px 13px;background:transparent;border-color:transparent;color:#fff}
+.ar-ctl .btn:hover:not(:disabled){background:rgba(255,255,255,.13)}
+.ar-ctl .btn-signal{background:var(--signal);color:var(--navy)}
+.ar-ctl .btn-signal:hover:not(:disabled){background:#FFD566}
+.ar-ctl .btn-good{background:var(--good)}
+.ar-ctl .btn-good:hover:not(:disabled){background:#178A58}
+.ar-ctl .btn-bad{background:var(--bad)}
+.ar-ctl .btn-bad:hover:not(:disabled){background:#B92A30}
+.ar-ctl .btn-danger-text{color:#FF9EA1}
+.ar-ctl .sep{width:1px;align-self:stretch;margin:4px 2px;background:rgba(255,255,255,.2)}
+.ar-hint{padding:0 8px;color:#C5CDF2;font-size:14px}
+.ar-keys{position:relative}
+.ar-keys summary{list-style:none;display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:8px;font-weight:700;cursor:pointer}
+.ar-keys summary::-webkit-details-marker{display:none}
+.ar-keys summary:hover{background:rgba(255,255,255,.13)}
+.ar-keys dl{position:absolute;right:0;bottom:calc(100% + 14px);display:grid;grid-template-columns:auto auto;gap:7px 14px;margin:0;padding:16px 18px;border-radius:12px;background:rgba(12,18,48,.96);white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ar-keys dd{margin:0}
+.ar-keys kbd{color:var(--ink)}
 
 /* ---------- responsive ---------- */
 @media (max-width:960px){
-  .bank,.live{grid-template-columns:1fr}
-  .live-side{position:static}
+  .bank{grid-template-columns:1fr}
   .round-opts{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -309,12 +339,21 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
   .grid4{grid-template-columns:1fr 1fr}
   .qrow{grid-template-columns:1fr}
   .qactions{grid-column:1;grid-row:auto}
-  .live-main,.intro-card,.sum-card{padding:20px 18px}
+  .intro-card{padding:20px 18px}
   .qform{padding:18px}
   .qlist-head{padding:14px 18px}
   .qrow{padding:14px 18px}
-  .a-q{grid-template-columns:1fr}
-  .a-ring{width:130px;order:-1}
+}
+@media (max-width:760px){
+  .aud{overflow:auto}
+  .ar-top{grid-template-columns:minmax(0,1fr) auto;padding:12px 16px 0}
+  .ar-progress{grid-column:1 / -1;grid-row:2;justify-items:start}
+  .ar-pips{max-width:100%;justify-content:flex-start}
+  .ar-stage{padding:16px 16px 24px;grid-template-rows:auto auto}
+  .aud.host .ar-stage{padding-bottom:150px}
+  .ar-q{grid-template-columns:minmax(0,1fr) 92px;gap:14px}
+  .ar-opts{grid-template-columns:1fr;grid-auto-rows:auto}
+  .opt{padding:12px 14px;gap:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -349,7 +388,7 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
         <section>
           <h3>Quiz</h3>
           <label class="field"><span>Quiz title</span><input name="title" maxlength="60"></label>
-          <label class="field"><span>Audience screen look</span>
+          <label class="field"><span>Quiz arena look</span>
             <select name="theme">
               <option value="stage">Stage: dark blue, best in a dim hall</option>
               <option value="classroom">Classroom: light, best in a bright room</option>
@@ -370,8 +409,8 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
           <h3>Rules</h3>
           <label class="check"><input type="checkbox" name="allowPass"><span>Allow passing</span></label>
           <p class="help">On: a Pass button skips the question for no points. Off: a question can't be skipped. Its answer has to be marked or revealed before the next one.</p>
-          <label class="check"><input type="checkbox" name="hostShowAnswer"><span>Always show answers on the host console</span></label>
-          <p class="help">Leave this off if the audience can see the host console. You can still hold A to see an answer.</p>
+          <label class="check"><input type="checkbox" name="hostShowAnswer"><span>Mark the correct option on the host's screen</span></label>
+          <p class="help">Leave this off when your screen is the one on the projector. When a separate audience screen is open, the correct option is always marked on your screen, and never on the audience screen.</p>
         </section>
         <section>
           <h3>Points</h3>
@@ -399,9 +438,7 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
 
 <!-- ================= AUDIENCE SCREEN ================= -->
 <div id="audience" class="aud" hidden>
-  <header class="aud-top"><span id="aTitle"></span><span class="aud-score" id="aScore"></span></header>
-  <main class="aud-stage" id="aStage"></main>
-  <div class="aud-answer" id="aAnswer" aria-live="polite"><span class="aa-label" id="aaLabel">Answer</span><span class="aa-text" id="aaText"></span></div>
+  <div class="ar-root" id="aRoot"></div>
   <p class="aud-lost" id="audLost" hidden></p>
 </div>
 
@@ -414,6 +451,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const APP='quizhost';
 const IS_AUD=location.hash==='#audience';
+const HOST_KEYS=[' ','r','n','arrowright','c','w','p','u','f','1','2','3','4'];
 window.addEventListener('hashchange',()=>location.reload());
 
 const ROUNDS={
@@ -434,6 +472,8 @@ const fmtLong=sec=>sec<60?`${sec} seconds`:(sec%60?`${Math.floor(sec/60)} min ${
 const mediaKind=t=>!t?null:t.startsWith('image/')?'image':t.startsWith('audio/')?'audio':t.startsWith('video/')?'video':null;
 const KIND_LABEL={image:'Picture',audio:'Sound clip',video:'Video'};
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const LETTERS='ABCD', KEY_COLORS=['#3D6DF2','#0F9488','#8A5CF6','#D9661A'];
+const isMC=q=>!!q&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function rulesText(round){
   const d=Settings.d;
@@ -508,42 +548,55 @@ const App={genres:[],questions:[],
 };
 const eligible=(q,round,includeUsed)=>q.round===round&&(includeUsed||!q.used)&&(round!=='av'||!!q.media);
 
+/* built-in questions: [genre, round, question, options, index of the correct option, picture] */
+const SVG_HEX='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><polygon points="200,40 295,95 295,205 200,260 105,205 105,95" fill="#FFC93C" stroke="#1B2A6B" stroke-width="8" stroke-linejoin="round"/></svg>';
+const SVG_ATOM='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><g fill="none" stroke="#9AA6D6" stroke-width="4"><circle cx="200" cy="150" r="55"/><circle cx="200" cy="150" r="110"/></g><circle cx="200" cy="150" r="22" fill="#E5484D"/><g fill="#1B2A6B"><circle cx="145" cy="150" r="11"/><circle cx="255" cy="150" r="11"/><circle cx="200" cy="40" r="11"/></g></svg>';
+const SVG_FLAG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300"><rect width="450" height="300" fill="#fff"/><rect x="1" y="1" width="448" height="298" fill="none" stroke="#C3CAE0" stroke-width="2"/><circle cx="225" cy="150" r="90" fill="#BC002D"/></svg>';
+const SEED=[
+  ['Math','standard','What is the smallest prime number?',['0','1','2','3'],2],
+  ['Math','standard','What is 15% of 200?',['15','20','30','35'],2],
+  ['Math','standard','The interior angles of a triangle add up to how many degrees?',['90','180','270','360'],1],
+  ['Math','rapid','7 times 8?',['54','56','58','64'],1],
+  ['Math','rapid','Square root of 144?',['11','12','13','14'],1],
+  ['Math','rapid','100 divided by 4?',['20','25','40','50'],1],
+  ['Math','rapid','The next prime number after 13?',['15','17','19','21'],1],
+  ['Math','rapid','How many sides does an octagon have?',['6','7','8','10'],2],
+  ['Math','rapid','2 to the power of 5?',['10','16','25','32'],3],
+  ['Math','av','How many sides does this shape have?',['5','6','7','8'],1,[SVG_HEX,'hexagon.svg']],
+  ['Science','standard','Which gas do plants take in from the air to make food?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2],
+  ['Science','standard','What is the chemical symbol for gold?',['Ag','Au','Gd','Go'],1],
+  ['Science','standard','Which planet is known as the Red Planet?',['Venus','Jupiter','Mars','Mercury'],2],
+  ['Science','rapid','H2O is the formula for what?',['Salt','Water','Oxygen','Hydrogen peroxide'],1],
+  ['Science','rapid','The star closest to Earth?',['Proxima Centauri','The Sun','Sirius','Polaris'],1],
+  ['Science','rapid','The unit of force?',['Joule','Watt','Newton','Pascal'],2],
+  ['Science','rapid','How many bones are in the adult human body?',['106','186','206','306'],2],
+  ['Science','rapid','Which part of the cell holds the DNA?',['The nucleus','The cell wall','The ribosome','The membrane'],0],
+  ['Science','av','Count the electrons in this atom. Which element is it?',['Hydrogen','Helium','Lithium','Carbon'],2,[SVG_ATOM,'atom.svg']],
+  ['General knowledge','standard','How many continents are there?',['5','6','7','8'],2],
+  ['History','standard','In which year did World War II end?',['1918','1939','1945','1950'],2],
+  ['Geography','standard','What is the capital of Australia?',['Sydney','Melbourne','Canberra','Perth'],2],
+  ['Geography','av','Which country uses this flag?',['China','Japan','South Korea','Bangladesh'],1,[SVG_FLAG,'flag.svg']],
+  ['Literature','standard','Who wrote Romeo and Juliet?',['Charles Dickens','William Shakespeare','Jane Austen','Mark Twain'],1],
+  ['Sports','standard','How many players does a football (soccer) team have on the pitch?',['9','10','11','12'],2],
+  ['Technology','standard','What does CPU stand for?',['Central processing unit','Computer personal unit','Central program utility','Core processing unit'],0],
+  ['Art and music','standard','Who painted the Mona Lisa?',['Vincent van Gogh','Pablo Picasso','Leonardo da Vinci','Michelangelo'],2]
+];
 async function seed(){
   const names=['Math','Science','General knowledge','History','Geography','Literature','Sports','Technology','Art and music','Current affairs'];
   const genres=names.map((name,i)=>({id:uid(),name,color:PALETTE[i],order:i}));
   const gid=n=>genres.find(g=>g.name===n).id;
-  const Q=[]; let n=0;
-  const add=(g,round,text,answer,extra={})=>Q.push({id:uid(),genreId:gid(g),round,text,answer,media:null,mediaType:null,mediaName:null,time:null,used:false,created:Date.now()+(n++),...extra});
-  const svg=(s,name)=>({media:new Blob([s],{type:'image/svg+xml'}),mediaType:'image/svg+xml',mediaName:name});
-  add('Math','standard','What is the smallest prime number?','2');
-  add('Math','standard','What is 15% of 200?','30');
-  add('Math','standard','The interior angles of a triangle add up to how many degrees?','180');
-  add('Math','rapid','7 times 8?','56');
-  add('Math','rapid','Square root of 144?','12');
-  add('Math','rapid','100 divided by 4?','25');
-  add('Math','rapid','The next prime number after 13?','17');
-  add('Math','rapid','How many sides does an octagon have?','8');
-  add('Math','rapid','2 to the power of 5?','32');
-  add('Math','av','How many sides does this shape have?','6 (it is a hexagon)',svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><polygon points="200,40 295,95 295,205 200,260 105,205 105,95" fill="#FFC93C" stroke="#1B2A6B" stroke-width="8" stroke-linejoin="round"/></svg>','hexagon.svg'));
-  add('Science','standard','Which gas do plants take in from the air to make food?','Carbon dioxide');
-  add('Science','standard','What is the chemical symbol for gold?','Au');
-  add('Science','standard','Which planet is known as the Red Planet?','Mars');
-  add('Science','rapid','H2O is the formula for what?','Water');
-  add('Science','rapid','The star closest to Earth?','The Sun');
-  add('Science','rapid','The unit of force?','Newton');
-  add('Science','rapid','How many bones are in the adult human body?','206');
-  add('Science','rapid','Which part of the cell holds the DNA?','The nucleus');
-  add('Science','av','Count the electrons in this atom. Which element is it?','Lithium (3 electrons)',svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><g fill="none" stroke="#9AA6D6" stroke-width="4"><circle cx="200" cy="150" r="55"/><circle cx="200" cy="150" r="110"/></g><circle cx="200" cy="150" r="22" fill="#E5484D"/><g fill="#1B2A6B"><circle cx="145" cy="150" r="11"/><circle cx="255" cy="150" r="11"/><circle cx="200" cy="40" r="11"/></g></svg>','atom.svg'));
-  add('General knowledge','standard','How many continents are there?','7');
-  add('History','standard','In which year did World War II end?','1945');
-  add('Geography','standard','What is the capital of Australia?','Canberra');
-  add('Geography','av','Which country uses this flag?','Japan',svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300"><rect width="450" height="300" fill="#fff"/><rect x="1" y="1" width="448" height="298" fill="none" stroke="#C3CAE0" stroke-width="2"/><circle cx="225" cy="150" r="90" fill="#BC002D"/></svg>','flag.svg'));
-  add('Literature','standard','Who wrote Romeo and Juliet?','William Shakespeare');
-  add('Sports','standard','How many players does a football (soccer) team have on the pitch?','11');
-  add('Technology','standard','What does CPU stand for?','Central processing unit');
-  add('Art and music','standard','Who painted the Mona Lisa?','Leonardo da Vinci');
+  const Q=SEED.map(([g,round,text,options,correct,pic],n)=>({id:uid(),genreId:gid(g),round,text,answer:options[correct],options,correct,
+    media:pic?new Blob([pic[0]],{type:'image/svg+xml'}):null,mediaType:pic?'image/svg+xml':null,mediaName:pic?pic[1]:null,
+    time:null,used:false,created:Date.now()+n}));
   await DB.putMany('genres',genres);
   await DB.putMany('questions',Q);
+}
+/* question banks saved before multiple choice existed: give the built-in questions their options */
+async function upgradeSeed(){
+  const byText=new Map(SEED.map(r=>[r[2],r]));
+  const up=App.questions.filter(q=>q.options===undefined&&byText.has(q.text));
+  up.forEach(q=>{const r=byText.get(q.text);q.options=r[3];q.correct=r[4];q.answer=r[3][r[4]]});
+  if(up.length) await DB.putMany('questions',up);
 }
 
 /* ================= toast ================= */
@@ -570,8 +623,8 @@ const Timer={t:{duration:0,remaining:0,endsAt:null,running:false,expired:false},
 function refresh(){if(H.tab==='run')H.renderRun();H.updateTabs();push()}
 const Live={s:null,
   start(o){
-    this.s={round:o.round,genreIds:o.genreIds,ids:o.ids,idx:-1,phase:'intro',revealed:false,results:{},contestant:o.contestant,timeUp:false,busy:false,flash:null,asked:0};
-    Timer.set(0); H.dropMedia(); H.setTab('run'); push();
+    this.s={round:o.round,genreIds:o.genreIds,ids:o.ids,idx:-1,phase:'intro',revealed:false,results:{},picks:{},contestant:o.contestant,timeUp:false,busy:false,asked:0};
+    Timer.set(0); H.dropMedia(); H.arenaHidden=false; H.setTab('run'); push();
   },
   cur(){const s=this.s;return s&&s.idx>=0?App.q(s.ids[s.idx]):null},
   score(){
@@ -585,7 +638,7 @@ const Live={s:null,
     this.show(0);
   },
   show(i){
-    const s=this.s; s.idx=i; s.revealed=false; s.timeUp=false; s.flash=null; s.phase='question';
+    const s=this.s; s.idx=i; s.revealed=false; s.timeUp=false; s.phase='question';
     const q=this.cur();
     if(q&&!q.used){q.used=true;DB.put('questions',q).catch(()=>{})}
     if(s.round!=='rapid'){Timer.set(q.time||roundTime(s.round));if(Settings.d.autoStart)Timer.start()}
@@ -595,22 +648,44 @@ const Live={s:null,
     const s=this.s;
     if(i>=s.ids.length||(s.round==='rapid'&&s.timeUp)) this.finish(); else this.show(i);
   },
-  reveal(){
-    const s=this.s; if(!s||s.phase!=='question'||s.revealed) return;
-    s.revealed=true; if(s.round!=='rapid') Timer.pause(); refresh();
+  /* after a mark in rapid fire, show the answer briefly, then move on by itself */
+  settle(r){
+    const s=this.s;
+    r==='correct'?Sound.good():Sound.bad();
+    if(s.round==='rapid'){
+      s.busy=true; refresh();
+      setTimeout(()=>{if(this.s!==s)return;s.busy=false;if(s.phase==='question')this.go(s.idx+1)},1700);
+    }else{Timer.pause();refresh()}
   },
+  /* the host clicks the option the players chose: it is marked and the answer is revealed at once */
+  pick(i){
+    const s=this.s; if(!s||s.phase!=='question'||s.busy) return;
+    const q=this.cur(); if(!isMC(q)||!(i>=0&&i<q.options.length)) return;
+    if(s.revealed){toast(s.round==='rapid'?'This answer is already marked.':'The answer is already showing. Press Undo to change the pick.');return}
+    const r=i===q.correct?'correct':'wrong';
+    s.picks[q.id]=i; s.results[q.id]=r; s.revealed=true;
+    this.settle(r);
+  },
+  /* correct or wrong without picking an option: open questions, or "no answer" on a multiple choice one */
   mark(r){
     const s=this.s; if(!s||s.phase!=='question'||s.busy) return;
     const q=this.cur();
-    if(s.round==='rapid'){
-      if(s.results[q.id]) return;
-      s.results[q.id]=r; s.revealed=true; s.flash=r; s.busy=true;
-      r==='correct'?Sound.good():Sound.bad(); refresh();
-      setTimeout(()=>{if(this.s!==s)return;s.busy=false;if(s.phase==='question')this.go(s.idx+1)},1100);
-    }else{
-      s.results[q.id]=r; s.revealed=true; Timer.pause();
-      r==='correct'?Sound.good():Sound.bad(); refresh();
-    }
+    if(isMC(q)){
+      if(r==='correct'){toast('Click the option the players chose, or press its number.');return}
+      if(s.revealed&&s.results[q.id]) return;
+      delete s.picks[q.id];
+    }else if(s.round==='rapid'&&s.results[q.id]) return;
+    s.results[q.id]=r; s.revealed=true;
+    this.settle(r);
+  },
+  reveal(){
+    const s=this.s; if(!s||s.phase!=='question'||s.revealed||s.busy) return;
+    if(s.round==='rapid'){this.mark('wrong');return}
+    s.revealed=true; Timer.pause(); refresh();
+  },
+  undo(){
+    const s=this.s; if(!s||s.phase!=='question'||s.busy||s.round==='rapid'||!s.revealed) return;
+    const q=this.cur(); delete s.results[q.id]; delete s.picks[q.id]; s.revealed=false; refresh();
   },
   pass(){
     const s=this.s; if(!s||s.phase!=='question'||s.busy) return;
@@ -622,19 +697,18 @@ const Live={s:null,
   next(){
     const s=this.s; if(!s) return;
     if(s.phase==='intro') return this.begin();
+    if(s.phase==='summary') return this.close();
     if(s.phase!=='question'||s.busy) return;
-    const q=this.cur();
-    if(s.round==='rapid'){
-      if(!s.results[q.id]){toast(Settings.d.allowPass?'Mark the answer correct or wrong, or pass.':'Mark the answer correct or wrong first. Passing is off.');return}
-    }else if(!s.revealed){
-      toast(Settings.d.allowPass?'Reveal the answer or pass before moving on.':'Reveal the answer before moving on. Passing is off.');return;
+    if(!s.revealed){
+      const mc=isMC(this.cur());
+      toast(mc?'Click the option the players chose, or reveal the answer, before moving on.':'Mark the answer or reveal it before moving on.');return;
     }
     this.go(s.idx+1);
   },
   onTimeUp(){
     const s=this.s; if(!s||s.phase!=='question') return;
     s.timeUp=true; refresh();
-    if(s.round==='rapid') setTimeout(()=>{if(this.s===s&&s.phase==='question'&&!s.busy)this.finish()},s.busy?1200:500);
+    if(s.round==='rapid') setTimeout(()=>{if(this.s===s&&s.phase==='question'&&!s.busy)this.finish()},s.busy?1800:600);
   },
   timerToggle(){
     const s=this.s; if(!s||s.phase!=='question') return;
@@ -658,7 +732,7 @@ const Live={s:null,
     s.asked=Math.max(0,asked); s.phase='summary'; H.dropMedia(); refresh();
   },
   endEarly(){if(this.s&&confirm('End this round now? The score so far will be shown.'))this.finish()},
-  close(){this.s=null;Timer.set(0);H.dropMedia();refresh()},
+  close(){this.s=null;Timer.set(0);H.dropMedia();H.exitFs();refresh()},
   summary(){
     const s=this.s; let c=0,w=0,p=0;
     s.ids.slice(0,s.asked).forEach(id=>{const r=s.results[id];if(r==='correct')c++;else if(r==='wrong')w++;else if(r==='passed')p++});
@@ -666,27 +740,116 @@ const Live={s:null,
   }
 };
 
-/* ================= audience sync ================= */
+/* ================= arena state (sent to the audience screen) ================= */
 function audState(){
-  const d=Settings.d, base={app:APP,type:'state',title:d.title,theme:d.theme}, s=Live.s;
+  const d=Settings.d, base={app:APP,type:'state',title:d.title,theme:d.theme,allowPass:d.allowPass}, s=Live.s;
   if(!s) return {...base,phase:'idle'};
   const st={...base,phase:s.phase,round:s.round,roundLabel:ROUNDS[s.round].label,
     genres:s.genreIds.map(id=>App.g(id)?.name).filter(Boolean),contestant:s.contestant,
     score:Live.score(),total:s.ids.length,rules:rulesText(s.round),timer:Timer.state()};
   if(s.phase==='question'){
-    const q=Live.cur(), g=App.g(q.genreId);
+    const q=Live.cur(), g=App.g(q.genreId), mc=isMC(q);
     Object.assign(st,{qid:q.id,index:s.idx+1,text:q.text,genre:g?.name||'',color:g?.color||'#888888',
       media:q.media?{blob:q.media,kind:mediaKind(q.mediaType)}:null,
-      revealed:s.revealed,answer:s.revealed?q.answer:null,mark:s.results[q.id]||null,timeUp:s.timeUp});
+      kind:mc?'mc':'open',options:mc?q.options:null,picked:s.picks[q.id]??null,
+      correct:s.revealed&&mc?q.correct:null,answer:s.revealed?q.answer:null,
+      revealed:s.revealed,mark:s.results[q.id]||null,timeUp:s.timeUp,busy:s.busy,
+      track:s.ids.map((id,i)=>s.results[id]||(i<s.idx?'none':''))});
   }
   if(s.phase==='summary') st.summary=Live.summary();
   return st;
 }
 function push(){if(!H.aud||H.aud.closed)return;try{H.aud.postMessage(audState(),'*')}catch(e){}}
 
+/* ================= arena rendering (host and audience screen share it) ================= */
+const ICON={
+  correct:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  wrong:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+  answer:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.3 4.9 5.2.6-3.9 3.6 1.1 5.2L12 15.7l-4.7 2.6 1.1-5.2-3.9-3.6 5.2-.6z" fill="currentColor"/></svg>'
+};
+function arenaTop(m){
+  const live=m.phase==='question'||m.phase==='intro'||m.phase==='summary';
+  const pips=m.track&&m.track.length<=60?`<ol class="ar-pips" aria-hidden="true">${m.track.map((r,i)=>`<li class="${r?'p-'+r:''}${i===m.index-1?' now':''}"></li>`).join('')}</ol>`:'';
+  return `<header class="ar-top">
+    <div class="ar-brand"><span class="ar-title">${esc(m.title)}</span>${live?`<span class="ar-round">${esc(m.roundLabel)}</span>`:''}</div>
+    <div class="ar-progress">${m.phase==='question'?`<span class="ar-count">Question ${m.index} of ${m.total}</span>${pips}`:''}</div>
+    ${live?`<div class="ar-score"><span>${esc(m.contestant||'Score')}</span><strong>${m.score}</strong></div>`:'<span></span>'}
+  </header>`;
+}
+function arenaStage(m,o={}){
+  if(m.phase==='idle') return `<div class="ar-center"><h1 class="a-big">${esc(m.title)}</h1><p class="a-sub">${o.waiting||'Waiting for the host to start a round.'}</p>${o.tip?`<p class="a-tip" id="aTip">${o.tip}</p>`:''}</div>`;
+  if(m.phase==='intro') return `<div class="ar-center">
+      <p class="ar-kicker">${esc(m.genres.join(', '))}</p>
+      <h1 class="a-big">${esc(m.roundLabel)}</h1>
+      ${m.contestant?`<p class="a-sub">Playing: ${esc(m.contestant)}</p>`:''}
+      <ul class="a-rules">${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}<li>${plural(m.total,'question')} in this round.</li></ul>
+    </div>`;
+  if(m.phase==='summary'){
+    const s=m.summary;
+    const t=[['correct','var(--a-good)'],['wrong','var(--a-danger)'],['passed','var(--a-accent)'],['none','var(--a-muted)']]
+      .filter(([k])=>s[k]).map(([k,c])=>`<span style="--c:${c}"><i></i>${s[k]} ${k==='none'?'not marked':k}</span>`).join('');
+    return `<div class="ar-center"><p class="ar-kicker">${esc(m.roundLabel)} finished${m.contestant?`, ${esc(m.contestant)}`:''}</p>
+      <div class="a-score"><strong>${s.score}</strong><span>points</span></div>
+      <p class="a-sub">${s.correct} correct from ${plural(s.asked,'question')}</p><div class="a-tally">${t}</div></div>`;
+  }
+  /* question */
+  const rev=m.revealed;
+  const vk=m.mark==='correct'?'correct':m.mark==='wrong'?'wrong':'answer';
+  const side=rev?`<div class="verdict ${vk}" role="status">${ICON[vk]}<span>${vk==='correct'?'Correct!':vk==='wrong'?(m.kind==='mc'&&m.picked==null?'No answer':'Wrong'):'Answer'}</span></div>`:ringHTML('arRing','a-ring');
+  let body;
+  if(m.kind==='mc'){
+    body=`<div class="ar-opts" role="list">${m.options.map((t,i)=>{
+      let cls='', tag='';
+      if(rev){
+        if(i===m.correct){cls='is-correct';tag=m.picked===i?'Their answer':'Correct answer'}
+        else if(i===m.picked){cls='is-wrong';tag='Their answer'}
+        else cls='is-dim';
+      }else if(o.hint===i){cls='is-hint';tag='<span class="sr">Correct, </span>Only on your screen'}
+      const inner=`<span class="opt-key">${LETTERS[i]}</span><span class="opt-txt">${esc(t)}</span>${tag?`<span class="opt-tag${cls==='is-hint'?' hint':''}">${tag}</span>`:''}`;
+      return o.host
+        ?`<button type="button" role="listitem" class="opt ${cls}" style="--k:${KEY_COLORS[i]}" data-action="pick" data-i="${i}" ${rev||m.busy?'disabled':''} aria-label="Option ${LETTERS[i]}: ${esc(t)}${rev?'':'. Click if the players chose this.'}">${inner}</button>`
+        :`<div role="listitem" class="opt ${cls}" style="--k:${KEY_COLORS[i]}">${inner}</div>`;
+    }).join('')}</div>`;
+  }else{
+    body=rev?`<div class="ar-open shown"><span>${vk==='wrong'?'The answer was':'The answer is'}</span><span class="ans">${esc(m.answer)}</span></div>`
+      :`<div class="ar-open"><span>Say your answer out loud</span>${o.hostAnswer!=null?`<span class="opt-tag hint" style="position:static;transform:none">Only on your screen: ${esc(o.hostAnswer)}</span>`:''}</div>`;
+  }
+  return `<div class="ar-q"><div>
+      <span class="ar-genre" style="--g:${esc(m.color)}"><span class="dot"></span>${esc(m.genre)}</span>
+      <p class="ar-text ${m.text.length>140?'long':''}">${esc(m.text)}</p>
+      <div class="ar-media" id="arMedia"></div>
+    </div><div class="ar-side">${side}</div></div>${body}`;
+}
+/* media elements live across re-renders, so a clip keeps playing while the arena redraws */
+function keepMedia(k,id,blob,kind){
+  if(k.qid!==id||!k.node){
+    dropKeep(k); k.qid=id; k.kind=kind; k.url=URL.createObjectURL(blob);
+    if(kind==='image'){k.node=document.createElement('img');k.node.alt='Picture for this question'}
+    else if(kind==='video'){k.node=document.createElement('video');k.node.preload='auto';k.node.playsInline=true}
+    else{
+      const a=new Audio(); a.preload='auto'; k.node=a;
+      const upd=()=>{const w=$('#arAudio');if(!w)return;w.classList.toggle('playing',!a.paused&&!a.ended);$('#arAudioState').textContent=audioLabel(a)};
+      a.onplay=a.onpause=a.onended=upd;
+    }
+    k.node.src=k.url;
+  }
+  return k.node;
+}
+function dropKeep(k){if(k.node&&k.node.pause)k.node.pause();if(k.url)URL.revokeObjectURL(k.url);k.node=null;k.url=null;k.qid=null;k.kind=null}
+const audioLabel=a=>a.ended?'Finished':!a.paused?'Playing':a.currentTime>0?'Paused':'Listen to the clip';
+function mountArenaMedia(k,m,muted){
+  const box=$('#arMedia');
+  if(!m.media){dropKeep(k);return}
+  const n=keepMedia(k,m.qid,m.media.blob,m.media.kind); if(!box) return;
+  if(m.media.kind==='audio'){
+    n.muted=muted;
+    box.innerHTML=`<div class="a-audio${!n.paused&&!n.ended?' playing':''}" id="arAudio"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="arAudioState">${audioLabel(n)}</span></div>`;
+  }else{if(m.media.kind==='video')n.muted=muted;box.append(n)}
+}
+
 /* ================= host console ================= */
 const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard',
-  aud:null,lastHello:0,connected:false,mediaQid:null,mediaNode:null,mediaURL:null,
+  aud:null,lastHello:0,connected:false,mk:{},arenaHidden:false,idleT:null,lastKind:'mc',
   setup:{round:'standard',genreIds:null,contestant:'',count:'',shuffle:true,includeUsed:false},
 
   init(){
@@ -696,19 +859,14 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     document.addEventListener('input',e=>this.onInput(e));
     document.addEventListener('change',e=>this.onChange(e));
     document.addEventListener('keydown',e=>this.onKey(e));
-    document.addEventListener('keyup',e=>{if(e.key&&e.key.toLowerCase()==='a')this.peek(false)});
-    document.addEventListener('pointerdown',e=>{
-      Sound.ensure();
-      const p=e.target.closest('[data-peek]');
-      if(p){e.preventDefault();this.peek(true);try{p.setPointerCapture(e.pointerId)}catch(x){}}
-    });
-    ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>this.peek(false)));
-    window.addEventListener('blur',()=>this.peek(false));
+    document.addEventListener('pointerdown',()=>Sound.ensure());
+    document.addEventListener('pointermove',()=>this.wake());
+    document.addEventListener('fullscreenchange',()=>{if(Live.s&&!this.arenaHidden&&this.tab==='run')this.renderArena()});
     window.addEventListener('message',e=>this.onMsg(e));
     window.addEventListener('beforeunload',e=>{if(Live.s&&Live.s.phase!=='summary'){e.preventDefault();e.returnValue=''}});
     setInterval(()=>Timer.tick(),100);
     setInterval(()=>this.checkAud(),1000);
-    const loop=()=>{if(Live.s&&Live.s.phase==='question')paintRing($('#hostRing'),Timer.state());requestAnimationFrame(loop)};
+    const loop=()=>{if(Live.s&&Live.s.phase==='question')paintRing($('#arRing'),Timer.state());requestAnimationFrame(loop)};
     loop();
     this.setTab(this.tab);
   },
@@ -744,30 +902,33 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
   },
   sendMedia(cmd){
     if(this.connected){try{this.aud.postMessage({app:APP,type:'media',cmd},'*')}catch(e){}}
-    else if(this.mediaNode&&this.mediaNode.play){
-      if(cmd==='pause') this.mediaNode.pause();
-      else{if(cmd==='restart')this.mediaNode.currentTime=0;this.mediaNode.play().catch(()=>{})}
-    }
+    const n=this.mk.node; if(!n||!n.play) return;
+    if(this.connected&&this.mk.kind!=='video') return;
+    if(cmd==='pause') n.pause();
+    else{if(cmd==='restart')n.currentTime=0;n.play().catch(()=>{})}
   },
-  dropMedia(){
-    if(this.mediaNode&&this.mediaNode.pause) this.mediaNode.pause();
-    if(this.mediaURL) URL.revokeObjectURL(this.mediaURL);
-    this.mediaNode=null; this.mediaURL=null; this.mediaQid=null;
-  },
-  peek(on){const b=$('#answerBox');if(b)b.classList.toggle('peeking',on)},
+  dropMedia(){dropKeep(this.mk)},
 
   /* ---- keyboard ---- */
   onKey(e){
     if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
     if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return;
-    if($('#settingsDlg').open||!Live.s||this.tab!=='run') return;
+    if($('#settingsDlg').open||!Live.s||this.tab!=='run'||this.arenaHidden) return;
     const k=e.key===' '?' ':(e.key||'').toLowerCase();
-    if(k==='a'){if(!e.repeat)this.peek(true);return}
-    if([' ','r','n','c','w','p'].includes(k)){e.preventDefault();if(!e.repeat)this.key(k)}
+    if(HOST_KEYS.includes(k)){e.preventDefault();if(!e.repeat)this.key(k)}
   },
   key(k){
     if(!Live.s) return;
-    ({' ':()=>Live.timerToggle(),r:()=>Live.reveal(),n:()=>Live.next(),c:()=>Live.mark('correct'),w:()=>Live.mark('wrong'),p:()=>Live.pass()}[k]||(()=>{}))();
+    if(k>='1'&&k<='4'){Live.pick(+k-1);return}
+    ({' ':()=>Live.timerToggle(),r:()=>Live.reveal(),n:()=>Live.next(),arrowright:()=>Live.next(),c:()=>Live.mark('correct'),w:()=>Live.mark('wrong'),p:()=>Live.pass(),u:()=>Live.undo(),f:()=>this.fs()}[k]||(()=>{}))();
+  },
+  fs(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})},
+  exitFs(){if(document.fullscreenElement&&!IS_AUD)document.exitFullscreen().catch(()=>{})},
+  /* the control bar fades out when the mouse rests, so the projected arena stays clean */
+  wake(){
+    const a=$('#arena'); if(!a) return;
+    a.classList.remove('idle'); clearTimeout(this.idleT);
+    this.idleT=setTimeout(()=>{const a=$('#arena');if(a&&!a.querySelector('.ar-ctl:hover,.ar-ctl:focus-within,details[open]'))a.classList.add('idle')},2600);
   },
 
   /* ---- actions ---- */
@@ -791,6 +952,11 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
       case 'no-genres': $$('#setupForm input[name=genre]').forEach(i=>i.checked=false); this.readSetup(); break;
       case 'begin': Live.begin(); break;
       case 'reveal': Live.reveal(); break;
+      case 'pick': Live.pick(+el.dataset.i); break;
+      case 'undo': Live.undo(); break;
+      case 'fullscreen': this.fs(); break;
+      case 'arena-hide': this.arenaHidden=true; this.exitFs(); this.renderRun(); break;
+      case 'arena-show': this.arenaHidden=false; this.renderRun(); break;
       case 'correct': Live.mark('correct'); break;
       case 'wrong': Live.mark('wrong'); break;
       case 'pass': Live.pass(); break;
@@ -816,7 +982,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
   onInput(e){
     const f=e.target.form;
     if(f&&f.id==='setupForm') this.readSetup();
-    if(f&&f.id==='qForm'&&e.target.name==='round') this.syncForm();
+    if(f&&f.id==='qForm'&&(e.target.name==='round'||e.target.name==='kind')) this.syncForm();
     if(e.target.id==='genreColor'){const g=App.g(this.genreId);if(g){g.color=e.target.value;$('.genre-page').style.setProperty('--g',g.color);this.renderGenreList()}}
   },
   async onChange(e){
@@ -859,8 +1025,14 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
             ${Object.entries(ROUNDS).map(([k,r])=>`<label><input type="radio" name="round" value="${k}"><span>${r.short}</span></label>`).join('')}
           </fieldset>
           <label class="field"><span>Question</span><textarea name="text" rows="3" maxlength="600"></textarea></label>
+          <fieldset class="seg"><legend>How players answer</legend>
+            <label><input type="radio" name="kind" value="mc"><span>Multiple choice</span></label><label><input type="radio" name="kind" value="open"><span>Out loud, no options</span></label>
+          </fieldset>
+          <fieldset class="mc-field" id="mcField"><legend>Options<small>Fill in 2 to 4 and tick the correct one</small></legend>
+            ${[0,1,2,3].map(i=>`<div class="mc-row"><span class="opt-key" style="--k:${KEY_COLORS[i]}" aria-hidden="true">${LETTERS[i]}</span><input name="opt${i}" maxlength="200" autocomplete="off" aria-label="Option ${LETTERS[i]}"><label class="check mc-correct"><input type="radio" name="correct" value="${i}"><span>Correct<span class="sr"> answer is ${LETTERS[i]}</span></span></label></div>`).join('')}
+          </fieldset>
           <div class="two">
-            <label class="field"><span>Answer</span><input name="answer" maxlength="200" autocomplete="off"><small>Only you see this until you reveal it.</small></label>
+            <label class="field" id="answerField"><span>Answer</span><input name="answer" maxlength="200" autocomplete="off"><small>Only you see this until you reveal it.</small></label>
             <label class="field" id="timeField"><span>Time for this question</span><input type="number" name="time" min="5" max="600" inputmode="numeric"><small id="timeHelp"></small></label>
           </div>
           <div class="field" id="mediaField"><span>Picture, sound clip or video</span><input type="file" name="media" accept="image/*,audio/*,video/*"><small id="mediaNow"></small></div>
@@ -889,14 +1061,19 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     this.editingId=q?q.id:null;
     f.reset();
     f.round.value=q?q.round:this.lastRound;
-    f.text.value=q?q.text:''; f.answer.value=q?q.answer:''; f.time.value=q&&q.time?q.time:'';
+    f.text.value=q?q.text:''; f.time.value=q&&q.time?q.time:'';
+    f.elements.kind.value=q?(isMC(q)?'mc':'open'):this.lastKind;
+    f.answer.value=q&&!isMC(q)?q.answer:'';
+    [0,1,2,3].forEach(i=>{f.elements['opt'+i].value=q&&isMC(q)?(q.options[i]||''):''});
+    f.elements.correct.value=q&&isMC(q)?String(q.correct):'';
     $('#formTitle').textContent=q?`Edit question in ${g.name}`:`New question for ${g.name}`;
     $('#saveBtn').textContent=q?'Save changes':'Add question';
     $('#cancelEdit').hidden=!q; $('#formError').textContent='';
     this.syncForm();
   },
   syncForm(){
-    const f=$('#qForm'); const r=f.round.value;
+    const f=$('#qForm'); const r=f.round.value, mc=f.elements.kind.value!=='open';
+    $('#mcField').hidden=!mc; $('#answerField').hidden=mc;
     $('#mediaField').hidden=r!=='av';
     $('#timeField').hidden=r==='rapid';
     f.time.placeholder=`${roundTime(r)}`;
@@ -905,11 +1082,22 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     $('#mediaNow').textContent=old&&old.media?`Current file: ${old.mediaName||KIND_LABEL[mediaKind(old.mediaType)]}. Choose a new file to replace it.`:'Required for audio-visual questions.';
   },
   async saveQuestion(f){
-    const round=f.round.value, text=f.text.value.trim(), answer=f.answer.value.trim(), file=f.media.files[0];
+    const round=f.round.value, text=f.text.value.trim(), file=f.media.files[0], kind=f.elements.kind.value==='open'?'open':'mc';
+    let answer=f.answer.value.trim(), options=null, correct=null, mcErr='';
+    if(kind==='mc'){
+      const raw=[0,1,2,3].map(i=>f.elements['opt'+i].value.trim()), ci=f.elements.correct.value===''?-1:+f.elements.correct.value;
+      const filled=raw.map((t,i)=>({t,i})).filter(o=>o.t);
+      if(filled.length<2) mcErr='Fill in at least two options.';
+      else if(ci<0) mcErr='Tick the correct option.';
+      else if(!raw[ci]) mcErr='The option ticked as correct is empty.';
+      else if(new Set(filled.map(o=>o.t.toLowerCase())).size<filled.length) mcErr='Two options are the same. Make each one different.';
+      else{options=filled.map(o=>o.t);correct=filled.findIndex(o=>o.i===ci);answer=options[correct]}
+    }
     const time=f.time.value===''?null:Math.round(+f.time.value);
     const old=this.editingId?App.q(this.editingId):null;
     let err='';
     if(!text) err='Write the question first.';
+    else if(mcErr) err=mcErr;
     else if(!answer) err='Add the answer, so you can reveal it later.';
     else if(round==='av'&&!file&&!(old&&old.media)) err='Audio-visual questions need a picture, sound clip or video.';
     else if(round==='av'&&file&&!mediaKind(file.type)) err="That file can't be shown. Choose a picture, sound or video file.";
@@ -917,12 +1105,12 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     if(err){$('#formError').textContent=err;return}
     if(old&&Live.s&&Live.s.phase!=='summary'&&Live.s.ids.includes(old.id)){$('#formError').textContent='This question is in the round that is running. Finish the round first.';return}
     const q=old?{...old}:{id:uid(),genreId:this.genreId,used:false,created:Date.now()};
-    Object.assign(q,{round,text,answer,time:round==='rapid'?null:time});
+    Object.assign(q,{round,text,answer,options,correct,time:round==='rapid'?null:time});
     if(round==='av'){if(file){q.media=file;q.mediaType=file.type;q.mediaName=file.name}}
     else{q.media=null;q.mediaType=null;q.mediaName=null}
     try{await DB.put('questions',q)}catch(e){$('#formError').textContent='The question could not be saved. The browser may be out of storage space.';return}
     const i=App.questions.findIndex(x=>x.id===q.id); if(i>=0)App.questions[i]=q; else App.questions.push(q);
-    this.lastRound=round;
+    this.lastRound=round; this.lastKind=kind;
     toast(old?'Question updated.':`Question added to ${App.g(this.genreId).name}.`);
     this.fillForm(null); this.renderQList(); this.renderGenreList();
     $('#qForm textarea').focus();
@@ -938,8 +1126,8 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
       const k=mediaKind(q.mediaType);
       return `<li class="qrow">
         <p class="qtext">${esc(q.text)}</p>
-        <p class="qans">Answer: ${esc(q.answer)}</p>
-        <div class="qmeta"><span class="tag tag-${q.round}">${ROUNDS[q.round].short}</span>${k?`<span class="tag">${KIND_LABEL[k]}</span>`:''}${q.time?`<span class="tag">${q.time} s</span>`:''}${q.used?'<span class="tag tag-used">Used</span>':''}</div>
+        ${isMC(q)?`<p class="qopts">${q.options.map((t,i)=>i===q.correct?`<strong>${LETTERS[i]}. ${esc(t)} (correct)</strong>`:`${LETTERS[i]}. ${esc(t)}`).join(' &nbsp; ')}</p>`:`<p class="qans">Answer: ${esc(q.answer)}</p>`}
+        <div class="qmeta"><span class="tag tag-${q.round}">${ROUNDS[q.round].short}</span>${isMC(q)?'':'<span class="tag">Out loud</span>'}${k?`<span class="tag">${KIND_LABEL[k]}</span>`:''}${q.time?`<span class="tag">${q.time} s</span>`:''}${q.used?'<span class="tag tag-used">Used</span>':''}</div>
         <div class="qactions"><button type="button" class="btn btn-quiet" data-action="edit-q" data-id="${q.id}">Edit</button><button type="button" class="btn btn-quiet btn-danger-text" data-action="del-q" data-id="${q.id}">Delete</button></div>
       </li>`}).join(''):`<li class="empty">${all.length?`No ${ROUNDS[this.filter].short.toLowerCase()} questions in ${esc(g.name)} yet.`:'No questions yet. Add the first one with the form above.'}</li>`;
   },
@@ -984,7 +1172,11 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
   },
 
   /* ---- run tab ---- */
-  renderRun(){Live.s?this.renderLive():this.renderSetup()},
+  renderRun(){
+    if(!Live.s){this.hideArena();this.renderSetup();return}
+    this.renderConsoleCard();
+    if(this.arenaHidden) this.hideArena(); else this.renderArena();
+  },
   renderSetup(){
     const st=this.setup;
     if(!st.genreIds){
@@ -1011,6 +1203,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
         </div>
         <p class="rules" id="rulesLine"></p>
         <div class="setup-go"><button class="btn btn-signal btn-lg" type="submit" id="startBtn">Start round</button><p class="avail" id="availLine"></p></div>
+        <p class="avail">The round opens in the quiz arena, a full screen view made for the projector. With one screen, put this window on the projector and press F. With two, open the audience screen on the projector first, and the correct option shows only on your screen.</p>
       </form></div>`;
     this.updateSetup();
   },
@@ -1044,110 +1237,66 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     const order=App.genres.map(g=>g.id).filter(id=>st.genreIds.has(id));
     Live.start({round:st.round,genreIds:order,ids:pool.map(q=>q.id),contestant:st.contestant.trim()});
   },
-  audHintHTML(){return this.connected?'':`<p class="aud-hint">The audience screen is not open. <button type="button" class="link" data-action="open-audience">Open it</button>, move it to the projector and press F for full screen. You can also run the round from this screen alone.</p>`},
-
-  renderLive(){
-    const s=Live.s, d=Settings.d, v=$('#view');
+  /* ---- quiz arena (full screen view of a running round) ---- */
+  renderArena(){
+    let el=$('#arena');
+    const fresh=!el;
+    if(fresh){el=document.createElement('div');el.id='arena';el.className='aud host';$('#host').append(el)}
+    document.body.classList.add('arena-on');
+    const s=Live.s, d=Settings.d, m=audState(), q=Live.cur();
+    const showHint=s.phase==='question'&&!s.revealed&&(this.connected||d.hostShowAnswer);
+    const o={host:true,hint:showHint&&isMC(q)?q.correct:null,hostAnswer:showHint&&!isMC(q)?q.answer:null};
+    el.dataset.theme=d.theme==='classroom'?'classroom':'stage';
+    el.innerHTML=arenaTop(m)+`<main class="ar-stage">${arenaStage(m,o)}</main>`+this.ctlHTML(m,q);
+    if(s.phase==='question'){mountArenaMedia(this.mk,m,this.connected);paintRing($('#arRing'),Timer.state())}
+    if(fresh) this.wake();
+  },
+  hideArena(){const el=$('#arena');if(el)el.remove();document.body.classList.remove('arena-on')},
+  ctlHTML(m,q){
+    const s=Live.s, d=Settings.d, rapid=s.round==='rapid', b=(a,label,cls='',extra='')=>`<button type="button" class="btn ${cls}" data-action="${a}" ${extra}>${label}</button>`;
+    const sep='<span class="sep" aria-hidden="true"></span>';
+    const tail=sep+b('fullscreen',document.fullscreenElement?'Exit full screen':'Full screen','','title="F"')+b('arena-hide','Host console');
+    let main='';
     if(s.phase==='intro'){
-      v.innerHTML=`<div class="intro-card">
-        <h1 class="intro-title">${ROUNDS[s.round].label}</h1>
-        <p class="intro-sub">${esc(s.genreIds.map(id=>App.g(id)?.name).filter(Boolean).join(', '))}${s.contestant?`. Playing: ${esc(s.contestant)}`:''}</p>
-        <ul class="intro-rules">${rulesText(s.round).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-        <p>${plural(s.ids.length,'question')} ready. The audience screen shows this round's title until you start.</p>
-        <div class="intro-actions"><button type="button" class="btn btn-signal btn-lg" data-action="begin">${s.round==='rapid'?'Start the clock':'Show question 1'}</button><button type="button" class="btn btn-quiet" data-action="cancel-round">Cancel round</button></div>
-        ${this.audHintHTML()}
-      </div>`;
-      return;
+      main=b('begin',rapid?'Start the clock':'Show question 1','btn-signal')+b('cancel-round','Cancel round','btn-danger-text');
+      return `<div class="ar-ctl" role="toolbar" aria-label="Host controls">${main}${tail}</div>`;
     }
     if(s.phase==='summary'){
-      const sm=Live.summary();
-      const rows=s.ids.slice(0,sm.asked).map(id=>{const q=App.q(id),r=s.results[id]||'none';return q?`<li class="qrow"><p class="qtext">${esc(q.text)}</p><p class="qans">Answer: ${esc(q.answer)}</p><div class="qmeta"><span class="tag tag-${r}">${{correct:'Correct',wrong:'Wrong',passed:'Passed',none:'Not marked'}[r]}</span></div></li>`:''}).join('');
-      v.innerHTML=`<div class="sum-card">
-        <h1 class="intro-title">${ROUNDS[s.round].label} finished</h1>
-        <div class="sum-score"><strong>${sm.score}</strong><span>points${s.contestant?` for ${esc(s.contestant)}`:''}</span></div>
-        <p>${sm.correct} correct, ${sm.wrong} wrong${sm.passed?`, ${sm.passed} passed`:''}${sm.none?`, ${sm.none} not marked`:''}, from ${plural(sm.asked,'question')} asked.</p>
-        ${rows?`<ol class="rows sum-rows">${rows}</ol>`:''}
-        <div class="intro-actions"><button type="button" class="btn btn-signal btn-lg" data-action="new-round">Set up the next round</button></div>
-      </div>`;
-      return;
+      return `<div class="ar-ctl" role="toolbar" aria-label="Host controls">${b('new-round','Set up the next round','btn-signal')}${tail}</div>`;
     }
-    const q=Live.cur(), g=App.g(q.genreId), res=s.results[q.id], rapid=s.round==='rapid';
-    const showAns=d.hostShowAnswer||s.revealed, last=s.idx===s.ids.length-1;
-    const kind=mediaKind(q.mediaType);
-    let controls;
-    if(rapid){
-      const dis=s.busy||!!res?'disabled':'';
-      controls=`<button type="button" class="btn btn-good btn-lg" data-action="correct" ${dis}>Correct</button>
-        <button type="button" class="btn btn-bad btn-lg" data-action="wrong" ${dis}>Wrong</button>
-        ${d.allowPass?`<button type="button" class="btn btn-lg" data-action="pass" ${dis}>Pass</button>`:''}`;
+    const mc=isMC(q), res=s.results[q.id], last=s.idx===s.ids.length-1, kind=m.media&&m.media.kind;
+    const timer=b('timer-toggle',`${Timer.t.running?'Pause':'Start'} ${rapid?'clock':'timer'}`,'','title="Space"')+(rapid?'':b('timer-add','+10 s')+b('timer-reset','Restart'));
+    const media=kind==='audio'||kind==='video'?sep+b('media-play','Play clip','btn-primary')+b('media-pause','Pause')+b('media-restart','From start'):'';
+    if(s.busy) main=`<span class="ar-hint">${res==='correct'?'Correct!':'Wrong.'} Next question coming up.</span>`;
+    else if(!s.revealed){
+      if(mc) main=`<span class="ar-hint">Click the option the players chose, or press 1 to ${q.options.length}</span>`+(rapid?b('wrong','No answer','','title="W"'):b('reveal','Reveal answer','btn-signal','title="R"'));
+      else main=b('correct','Correct','btn-good','title="C"')+b('wrong','Wrong','btn-bad','title="W"')+(rapid?'':b('reveal','Reveal answer','btn-signal','title="R"'));
+      if(d.allowPass) main+=b('pass','Pass','','title="P"');
     }else{
-      controls=`<button type="button" class="btn btn-signal btn-lg" data-action="reveal" ${s.revealed?'disabled':''}>Reveal answer</button>
-        <button type="button" class="btn btn-good" data-action="correct" aria-pressed="${res==='correct'}">Correct</button>
-        <button type="button" class="btn btn-bad" data-action="wrong" aria-pressed="${res==='wrong'}">Wrong</button>
-        ${d.allowPass&&!s.revealed?'<button type="button" class="btn" data-action="pass">Pass</button>':''}
-        <span class="grow"></span>
-        <button type="button" class="btn btn-primary btn-lg" data-action="next" ${s.revealed?'':'disabled'}>${last?'Finish round':'Next question'}</button>`;
+      if(!mc&&!rapid) main+=b('correct','Correct','btn-good',`aria-pressed="${res==='correct'}" title="C"`)+b('wrong','Wrong','btn-bad',`aria-pressed="${res==='wrong'}" title="W"`);
+      if(!rapid) main+=b('undo',mc?'Undo pick':'Hide answer','','title="U"');
+      main+=b('next',last?'Finish round':'Next question','btn-signal','title="N"');
     }
-    let status;
-    if(rapid) status=s.timeUp?"<strong>Time's up.</strong> The round is ending.":(s.flash?`Marked ${s.flash}. Next question coming up.`:`The clock keeps running. Mark each answer to move on${d.allowPass?', or pass':''}.`);
-    else if(s.revealed) status=res?`Marked <strong>${res}</strong>. ${last?'Finish the round when you are ready.':'Move on when you are ready.'}`:'The answer is on the audience screen. Mark it correct or wrong, or move on.';
-    else if(s.timeUp) status=`<strong>Time's up.</strong> Mark the answer or reveal it.`;
-    else status=d.allowPass?'Mark the answer to reveal it, or pass.':'Passing is off. Mark or reveal the answer before the next question.';
-    const ansLabel=s.revealed?'Answer, now on the audience screen':'Answer, only on this screen';
-    v.innerHTML=`<div class="live">
-      <section class="live-main" style="--g:${g?.color||'#1B2A6B'}">
-        <div class="live-head"><span class="live-genre"><span class="dot"></span>${esc(g?.name||'')}, ${ROUNDS[s.round].short.toLowerCase()}</span><span>Question ${s.idx+1} of ${s.ids.length}</span></div>
-        <p class="live-q">${esc(q.text)}</p>
-        <div class="live-media" id="liveMedia"></div>
-        <div class="media-ctl" id="mediaCtl"></div>
-        <div class="answer-box ${showAns?'open':''} ${s.revealed?'is-revealed':''}" id="answerBox">
-          <div class="ans-label">${ansLabel}</div>
-          <div class="ans-text">${esc(q.answer)}</div>
-          ${showAns?'':'<button type="button" class="peek" data-peek>Press and hold here, or hold A, to see the answer</button>'}
-        </div>
-        <div class="controls">${controls}</div>
-        <p class="status">${status}</p>
-      </section>
-      <aside class="live-side" aria-label="Timer and score">
-        ${ringHTML('hostRing','host-ring')}
-        <div class="timer-ctl">
-          <button type="button" class="btn" data-action="timer-toggle">${Timer.t.running?'Pause':'Start'} ${rapid?'clock':'timer'}</button>
-          <button type="button" class="btn" data-action="timer-add">Add 10 s</button>
-          <button type="button" class="btn btn-quiet" data-action="timer-reset">Restart</button>
-        </div>
-        <div class="scorebox"><span>${s.contestant?esc(s.contestant):'Score'}</span><strong>${Live.score()}</strong></div>
-        <ol class="track" aria-label="Progress through the round">${s.ids.map((id,i)=>{const r=s.results[id];return `<li class="${r?'t-'+r:(i<s.idx?'t-none':'')} ${i===s.idx?'now':''}" title="Question ${i+1}${r?': '+r:''}"></li>`}).join('')}</ol>
-        <details class="keys"><summary>Keyboard shortcuts</summary><dl>
-          <dt><kbd>R</kbd></dt><dd>Reveal answer</dd>
-          <dt><kbd>C</kbd> <kbd>W</kbd></dt><dd>Mark correct or wrong</dd>
-          <dt><kbd>N</kbd></dt><dd>Next question</dd>
-          ${d.allowPass?'<dt><kbd>P</kbd></dt><dd>Pass</dd>':''}
-          <dt><kbd>Space</kbd></dt><dd>Pause or start the timer</dd>
-          <dt><kbd>A</kbd></dt><dd>Hold to see the answer</dd>
-        </dl><p class="note" style="margin-top:8px">These keys also work on the audience screen, except A.</p></details>
-        <button type="button" class="btn btn-quiet btn-danger-text" data-action="end-round">End round early</button>
-      </aside>
-    </div>`;
-    this.mountMedia(q,kind);
-    paintRing($('#hostRing'),Timer.state());
+    const keys=`<details class="ar-keys"><summary>Keys</summary><dl>
+      <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>The option the players chose</dd>
+      <dt><kbd>R</kbd></dt><dd>${rapid?'No answer':'Reveal the answer'}</dd>
+      <dt><kbd>C</kbd> <kbd>W</kbd></dt><dd>Correct or wrong (answer aloud questions)</dd>
+      <dt><kbd>N</kbd> or <kbd>→</kbd></dt><dd>Next question</dd>
+      ${rapid?'':'<dt><kbd>U</kbd></dt><dd>Undo the pick</dd>'}
+      ${d.allowPass?'<dt><kbd>P</kbd></dt><dd>Pass</dd>':''}
+      <dt><kbd>Space</kbd></dt><dd>Pause or start the timer</dd>
+      <dt><kbd>F</kbd></dt><dd>Full screen</dd>
+    </dl></details>`;
+    return `<div class="ar-ctl" role="toolbar" aria-label="Host controls">${main}${sep}${timer}${media}${sep}${b('end-round','End round','btn-danger-text')}${tail}${keys}</div>`;
   },
-  mountMedia(q,kind){
-    const box=$('#liveMedia'), ctl=$('#mediaCtl');
-    if(!q.media){this.dropMedia();return}
-    if(this.mediaQid!==q.id||!this.mediaNode){
-      this.dropMedia();
-      this.mediaURL=URL.createObjectURL(q.media); this.mediaQid=q.id;
-      const el=document.createElement(kind==='image'?'img':kind==='audio'?'audio':'video');
-      el.src=this.mediaURL;
-      if(kind==='image') el.alt='Picture for this question';
-      else{el.controls=true;el.preload='auto';el.playsInline=true}
-      this.mediaNode=el;
-    }
-    if(kind!=='image') this.mediaNode.muted=this.connected;
-    box.append(this.mediaNode);
-    if(kind==='image') ctl.innerHTML='';
-    else if(this.connected) ctl.innerHTML=`<button type="button" class="btn btn-primary" data-action="media-play">Play on audience screen</button><button type="button" class="btn" data-action="media-pause">Pause</button><button type="button" class="btn btn-quiet" data-action="media-restart">Play from the start</button><p class="note" style="width:100%">The preview here is muted. Sound plays from the audience screen.</p>`;
-    else ctl.innerHTML=`<p class="note">The audience screen is not open, so the clip plays from the player above.</p>`;
+  renderConsoleCard(){
+    const s=Live.s;
+    $('#view').innerHTML=`<div class="intro-card">
+      <h1 class="intro-title">${ROUNDS[s.round].label} in progress</h1>
+      <p class="intro-sub">${s.phase==='summary'?'The round has finished.':s.phase==='intro'?'The round has not started yet.':`Question ${s.idx+1} of ${s.ids.length}. Score ${Live.score()}.`}</p>
+      <div class="intro-actions"><button type="button" class="btn btn-signal btn-lg" data-action="arena-show">Back to the quiz arena</button>${s.phase==='summary'?'<button type="button" class="btn btn-quiet" data-action="new-round">Set up the next round</button>':'<button type="button" class="btn btn-quiet btn-danger-text" data-action="end-round">End round</button>'}</div>
+      ${this.connected?'':'<p class="intro-sub" style="font-size:1rem">Tip: with two screens, open the audience screen on the projector and keep this window on your laptop. The correct option then shows only on your screen.</p>'}
+    </div>`;
   }
 };
 
@@ -1202,11 +1351,14 @@ async function importBank(file){
   }
   const newQ=[];
   for(const q of data.questions){
-    const gid=map[q.genreId]; if(!gid||!q.text||!q.answer||!ROUNDS[q.round]) continue;
+    const gid=map[q.genreId]; if(!gid||!q.text||!ROUNDS[q.round]) continue;
+    let options=null, correct=null;
+    if(Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4&&q.options.every(t=>typeof t==='string'&&t.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length){options=q.options.map(t=>t.trim().slice(0,200));correct=q.correct}
+    const answer=options?options[correct]:String(q.answer||'').trim(); if(!answer) continue;
     let media=null;
     if(typeof q.media==='string'&&q.media.startsWith('data:')){try{media=dataToBlob(q.media)}catch(e){}}
     if(q.round==='av'&&!media) continue;
-    newQ.push({id:uid(),genreId:gid,round:q.round,text:String(q.text).slice(0,600),answer:String(q.answer).slice(0,200),media,
+    newQ.push({id:uid(),genreId:gid,round:q.round,text:String(q.text).slice(0,600),answer:answer.slice(0,200),options,correct,media,
       mediaType:media?(q.mediaType||media.type):null,mediaName:media?String(q.mediaName||'media'):null,
       time:Number.isFinite(q.time)?q.time:null,used:false,created:Date.now()+newQ.length});
   }
@@ -1216,10 +1368,10 @@ async function importBank(file){
 }
 
 /* ================= audience screen ================= */
-const A={st:null,lastAt:0,qid:null,el:null,url:null,activated:false,retry:null,
+const A={st:null,lastAt:0,mk:{},activated:false,retry:null,
   init(){
-    const root=$('#audience'); root.hidden=false; document.body.classList.add('is-aud');
-    document.title='Audience screen';
+    const root=$('#audience'); root.hidden=false; document.body.classList.add('is-aud','arena-on');
+    document.title='Quiz arena';
     this.render({phase:'idle',title:Settings.d.title,theme:Settings.d.theme});
     window.addEventListener('message',e=>this.onMsg(e));
     this.hello(); setInterval(()=>this.hello(),2000); setInterval(()=>this.watch(),1000);
@@ -1231,7 +1383,7 @@ const A={st:null,lastAt:0,qid:null,el:null,url:null,activated:false,retry:null,
       if(this.retry){const r=this.retry;this.retry=null;this.media(r)}
     });
     document.addEventListener('dblclick',()=>this.fs());
-    const loop=()=>{if(this.st&&this.st.phase==='question')paintRing($('#aRing'),this.st.timer);requestAnimationFrame(loop)};
+    const loop=()=>{if(this.st&&this.st.phase==='question')paintRing($('#arRing'),this.st.timer);requestAnimationFrame(loop)};
     loop();
   },
   hello(){const o=window.opener;if(o&&!o.closed){try{o.postMessage({app:APP,type:'hello'},'*')}catch(e){}}},
@@ -1250,60 +1402,21 @@ const A={st:null,lastAt:0,qid:null,el:null,url:null,activated:false,retry:null,
     if(e.ctrlKey||e.metaKey||e.altKey) return;
     const k=e.key===' '?' ':(e.key||'').toLowerCase();
     if(k==='f'){this.fs();return}
-    if([' ','r','n','c','w','p'].includes(k)){
+    if(HOST_KEYS.includes(k)){
       e.preventDefault();
       if(!e.repeat&&window.opener){try{window.opener.postMessage({app:APP,type:'key',key:k},'*')}catch(x){}}
     }
   },
-  fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})},
+  fs(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})},
   render(m){
     this.st=m;
-    const root=$('#audience'); root.dataset.theme=m.theme==='classroom'?'classroom':'stage';
-    $('#aTitle').textContent=m.title||'';
-    $('#aScore').innerHTML=(m.phase==='question'||m.phase==='intro')?`${esc(m.contestant||'Score')}<strong>${m.score}</strong>`:'';
-    const stage=$('#aStage'), band=$('#aAnswer');
-    if(m.phase!=='question'){this.qid=null;this.clearMedia();band.classList.remove('show')}
-    if(m.phase==='idle'){
-      stage.innerHTML=`<div><h1 class="a-big">${esc(m.title)}</h1><p class="a-sub">${window.opener?'Waiting for the host to start a round.':'Open this screen from the host console.'}</p><p class="a-tip" id="aTip">${this.activated?'Press F for full screen.':'Click this screen once so sound and video can play. Press F for full screen.'}</p></div>`;
-      return;
-    }
-    if(m.phase==='intro'){
-      stage.innerHTML=`<div><h1 class="a-big">${esc(m.roundLabel)}</h1><p class="a-sub">${esc(m.genres.join(', '))}${m.contestant?`<br>${esc(m.contestant)}`:''}</p><ul class="a-rules">${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
-      return;
-    }
-    if(m.phase==='summary'){
-      const s=m.summary;
-      stage.innerHTML=`<div><p class="a-sub" style="margin:0">${esc(m.roundLabel)} finished${m.contestant?`, ${esc(m.contestant)}`:''}</p><div class="a-score"><strong>${s.score}</strong><span>points</span></div><p class="a-sub">${s.correct} correct from ${plural(s.asked,'question')}</p></div>`;
-      return;
-    }
-    if(this.qid!==m.qid){
-      this.qid=m.qid; band.classList.remove('show');
-      stage.innerHTML=`<div class="a-q"><div><div class="a-meta" style="--g:${esc(m.color)}"><span class="a-genre"><span class="dot"></span>${esc(m.genre)}</span><span>Question ${m.index} of ${m.total}</span></div><p class="a-text ${m.text.length>140?'long':''}">${esc(m.text)}</p><div class="a-media" id="aMedia"></div></div>${ringHTML('aRing','a-ring')}</div>`;
-      this.setMedia(m.media);
-    }
-    const show=m.revealed&&m.answer!=null;
-    if(show){
-      $('#aaText').textContent=m.answer;
-      const lab=$('#aaLabel');
-      lab.textContent=m.mark==='correct'?'Correct':m.mark==='wrong'?'Wrong':'Answer';
-      lab.className='aa-label'+(m.mark==='correct'||m.mark==='wrong'?' '+m.mark:'');
-    }
-    band.classList.toggle('show',show);
-  },
-  clearMedia(){if(this.el&&this.el.pause)this.el.pause();if(this.url)URL.revokeObjectURL(this.url);this.el=null;this.url=null},
-  setMedia(media){
-    this.clearMedia();
-    const box=$('#aMedia'); if(!media||!box) return;
-    this.url=URL.createObjectURL(media.blob);
-    if(media.kind==='image'){const i=document.createElement('img');i.src=this.url;i.alt='';box.append(i);return}
-    if(media.kind==='video'){const v=document.createElement('video');v.src=this.url;v.preload='auto';v.playsInline=true;box.append(v);this.el=v;return}
-    const a=new Audio(this.url); a.preload='auto'; this.el=a;
-    box.innerHTML='<div class="a-audio" id="aAudio"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="aAudioState">Listen to the clip</span></div>';
-    const upd=t=>{const w=$('#aAudio');if(!w)return;w.classList.toggle('playing',!a.paused&&!a.ended);$('#aAudioState').textContent=t};
-    a.onplay=()=>upd('Playing'); a.onpause=()=>upd(a.ended?'Finished':'Paused'); a.onended=()=>upd('Finished');
+    $('#audience').dataset.theme=m.theme==='classroom'?'classroom':'stage';
+    const o=m.phase==='idle'?{waiting:window.opener?'Waiting for the host to start a round.':'Open this screen from the host console.',tip:this.activated?'Press F for full screen.':'Click this screen once so sound and video can play. Press F for full screen.'}:{};
+    $('#aRoot').innerHTML=arenaTop(m)+`<main class="ar-stage">${arenaStage(m,o)}</main>`;
+    if(m.phase==='question') mountArenaMedia(this.mk,m,false); else dropKeep(this.mk);
   },
   media(cmd){
-    const el=this.el; if(!el) return;
+    const el=this.mk.node; if(!el||!el.play) return;
     const go=()=>el.play().catch(()=>{this.retry='play';this.needClick()});
     if(cmd==='play') go();
     else if(cmd==='pause') el.pause();
@@ -1327,6 +1440,7 @@ const A={st:null,lastAt:0,qid:null,el:null,url:null,activated:false,retry:null,
     if(!g.length){await seed();g=await DB.all('genres')}
     App.genres=g.sort((a,b)=>a.order-b.order);
     App.questions=await DB.all('questions');
+    await upgradeSeed().catch(()=>{});
   }catch(e){
     $('#host').hidden=false;
     $('#view').innerHTML='<div class="fatal"><h1 class="form-h">This browser cannot store questions here</h1><p style="margin-top:8px">Quiz Host saves questions in the browser. Private or incognito windows sometimes block that. Open the page in a normal window of Chrome, Edge or Firefox.</p></div>';
