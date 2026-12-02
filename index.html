@@ -34,6 +34,24 @@ p{margin:0}
 .tabs{display:flex;gap:20px}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0 5px;color:#C5CDF2;font-weight:700;cursor:pointer}
 .tabs button[aria-current=page]{color:#fff;border-bottom-color:var(--signal)}
+.ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ov-lead{color:var(--ink-2);margin:6px 0 20px;max-width:640px}
+.ov-sum{padding:8px 16px;overflow-x:auto;margin-bottom:20px}
+.ov-grid{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.ov-grid th,.ov-grid td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.ov-grid th:first-child{text-align:left}
+.ov-grid thead th{font-size:.85rem;color:var(--ink-2)}
+.ov-grid .ov-total th,.ov-grid .ov-total td{border-bottom:0;font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:8px}
+.ov-filters{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end;padding:18px 20px;margin-bottom:12px}
+.ov-filters .field{margin:0;min-width:160px}
+.ov-search{flex:1 1 220px}
+.ov-count{color:var(--ink-2);margin:4px 0 12px}
+.ov-genre{margin-bottom:16px}
+.ov-genre h2{font-size:1.2rem;padding:16px 24px;border-bottom:1px solid var(--line);border-left:5px solid var(--g);border-radius:inherit}
+.ov-genre h2 small{color:var(--ink-2);font-weight:400;font-size:.9rem;margin-left:6px}
+.qrow.ov-row{grid-template-columns:minmax(0,1fr)}
+@media print{.topbar,.ov-filters,[data-action=print-list],#toast{display:none!important}body{background:#fff}.panel{box-shadow:none;border:1px solid #ccc;break-inside:auto}.ov-row{break-inside:avoid}}
 .tabs .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-left:6px;vertical-align:.1em}
 .top-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
 
@@ -484,6 +502,7 @@ button.opt:hover:not(:disabled){transform:none;border-color:var(--a-muted);backg
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-action="tab" data-tab="run">Run quiz</button>
       <button type="button" data-action="tab" data-tab="bank">Question bank</button>
+      <button type="button" data-action="tab" data-tab="list">Our questions</button>
     </nav>
     <div class="top-actions">
       <button type="button" class="btn btn-ghost-light" data-action="open-settings">Settings</button>
@@ -1067,7 +1086,7 @@ function mountArenaMedia(k,m,muted){
 }
 
 /* ================= host console ================= */
-const H={tab:'run',genreId:null,filter:'all',level:'all',lastLevel:'',editingId:null,lastRound:'standard',
+const H={tab:'run',list:{level:'all',genre:'all',round:'all',q:'',answers:false},genreId:null,filter:'all',level:'all',lastLevel:'',editingId:null,lastRound:'standard',
   mk:{},arenaHidden:false,idleT:null,lastKind:'mc',board:null,blank:false,
   setup:{round:'standard',level:'all',genreIds:null,teamIds:null,count:'',shuffle:true,includeUsed:false},
 
@@ -1088,7 +1107,7 @@ const H={tab:'run',genreId:null,filter:'all',level:'all',lastLevel:'',editingId:
     this.setTab(this.tab);
   },
   applyTitle(){$('#brandTitle').textContent=Settings.d.title;document.title=Settings.d.title+' | Host console'},
-  setTab(t){this.tab=t;this.updateTabs();if(t==='bank')this.renderBank();else this.renderRun();window.scrollTo(0,0)},
+  setTab(t){this.tab=t;this.updateTabs();if(t==='bank')this.renderBank();else if(t==='list')this.renderList();else this.renderRun();window.scrollTo(0,0)},
   updateTabs(){
     $$('.tabs button').forEach(b=>{
       const on=b.dataset.tab===this.tab;
@@ -1148,6 +1167,7 @@ const H={tab:'run',genreId:null,filter:'all',level:'all',lastLevel:'',editingId:
       case 'export': await exportBank(); break;
       case 'import': $('#importFile').click(); break;
       case 'add-pack': await addPackByHand(); break;
+      case 'print-list': window.print(); break;
       case 'filter-level': this.level=el.dataset.l; this.renderQList(); break;
       case 'reset-used': await this.resetUsed(); break;
       case 'all-genres': $$('#setupForm input[name=genre]').forEach(i=>i.checked=true); this.readSetup(); break;
@@ -1195,6 +1215,7 @@ const H={tab:'run',genreId:null,filter:'all',level:'all',lastLevel:'',editingId:
     const f=e.target.form;
     if(e.target.dataset&&e.target.dataset.team){const t=Game.team(e.target.dataset.team);if(t){t.name=e.target.value.trim().slice(0,30)||t.name;Game.save()}return}
     if(f&&f.id==='setupForm') this.readSetup();
+    if(f&&f.id==='listForm') this.readList();
     if(f&&f.id==='qForm'&&(e.target.name==='round'||e.target.name==='kind')) this.syncForm();
     if(e.target.id==='genreColor'){const g=App.g(this.genreId);if(g){g.color=e.target.value;$('.genre-page').style.setProperty('--g',g.color);this.renderGenreList()}}
   },
@@ -1202,6 +1223,57 @@ const H={tab:'run',genreId:null,filter:'all',level:'all',lastLevel:'',editingId:
     if(e.target.id==='genreColor'){const g=App.g(this.genreId);if(g)await DB.put('genres',g)}
     if(e.target.matches&&e.target.matches('[data-team-pick]')) Live.setTeam(e.target.value);
     if(e.target.id==='importFile'&&e.target.files[0]){await importBank(e.target.files[0]);e.target.value=''}
+  },
+
+  /* ---- our questions: a read-only overview of the whole bank ---- */
+  renderList(){
+    const L=this.list, v=$('#view');
+    const lvls=[['all','All classes'],...Object.entries(LEVELS),...(App.questions.some(q=>!q.level)?[['any','Any class']]:[])];
+    const byLv=(q,k)=>k==='all'||(k==='any'?!q.level:q.level===k);
+    const anyN=App.questions.filter(q=>!q.level).length;
+    const grid=`<table class="ov-grid"><thead><tr><th scope="col">Genre</th>${Object.values(LEVELS).map(l=>`<th scope="col">${l}</th>`).join('')}${anyN?'<th scope="col">Any class</th>':''}<th scope="col">Total</th></tr></thead><tbody>${App.genres.map(g=>{
+        const qs=App.inGenre(g.id);
+        return `<tr><th scope="row"><span class="dot" style="--g:${g.color}"></span>${esc(g.name)}</th>${Object.keys(LEVELS).map(k=>`<td>${qs.filter(q=>q.level===k).length}</td>`).join('')}${anyN?`<td>${qs.filter(q=>!q.level).length}</td>`:''}<td><strong>${qs.length}</strong></td></tr>`}).join('')}
+      <tr class="ov-total"><th scope="row">All genres</th>${Object.keys(LEVELS).map(k=>`<td>${App.questions.filter(q=>q.level===k).length}</td>`).join('')}${anyN?`<td>${anyN}</td>`:''}<td><strong>${App.questions.length}</strong></td></tr></tbody></table>`;
+    v.innerHTML=`<div class="ov">
+      <div class="ov-head"><div><h1 class="page-h">Our questions</h1>
+        <p class="ov-lead">Every question in the bank, by class group and genre, with where it comes from. The Nepal CDC pack follows the CDC textbooks for grades 4 to 9.</p></div>
+        <button type="button" class="btn btn-quiet" data-action="print-list">Print this list</button></div>
+      <div class="panel ov-sum">${grid}</div>
+      <form class="panel ov-filters" id="listForm" onsubmit="return false">
+        <fieldset class="seg"><legend>Class group</legend>${lvls.map(([k,l])=>`<label><input type="radio" name="level" value="${k}" ${L.level===k?'checked':''}><span>${l}</span></label>`).join('')}</fieldset>
+        <label class="field"><span>Genre</span><select name="genre"><option value="all">All genres</option>${App.genres.map(g=>`<option value="${g.id}" ${L.genre===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
+        <label class="field"><span>Round</span><select name="round"><option value="all">All rounds</option>${Object.entries(ROUNDS).map(([k,r])=>`<option value="${k}" ${L.round===k?'selected':''}>${r.short}</option>`).join('')}</select></label>
+        <label class="field ov-search"><span>Search</span><input name="q" type="search" value="${esc(L.q)}" placeholder="Words in a question or source" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="answers" ${L.answers?'checked':''}><span>Show answers</span></label>
+      </form>
+      <div id="ovList"></div></div>`;
+    this.renderListBody();
+  },
+  renderListBody(){
+    const L=this.list, box=$('#ovList'); if(!box) return;
+    const needle=L.q.trim().toLowerCase();
+    const keep=q=>(L.level==='all'||(L.level==='any'?!q.level:q.level===L.level))&&(L.genre==='all'||q.genreId===L.genre)&&(L.round==='all'||q.round===L.round)
+      &&(!needle||(q.text+' '+(q.ref||'')+' '+(q.options||[]).join(' ')+' '+q.answer).toLowerCase().includes(needle));
+    const lvOrder=k=>k==='4-6'?0:k==='7-9'?1:2, rOrder={standard:0,av:1,rapid:2};
+    let shown=0;
+    const parts=App.genres.map(g=>{
+      const qs=App.inGenre(g.id).filter(keep).sort((a,b)=>lvOrder(a.level)-lvOrder(b.level)||rOrder[a.round]-rOrder[b.round]||a.created-b.created);
+      if(!qs.length) return '';
+      shown+=qs.length;
+      return `<section class="panel ov-genre" style="--g:${g.color}"><h2><span class="dot"></span>${esc(g.name)} <small>${plural(qs.length,'question')}</small></h2><ol class="rows">${qs.map(q=>{
+        const k=mediaKind(q.mediaType), mc=isMC(q);
+        return `<li class="qrow ov-row"><p class="qtext">${esc(q.text)}</p>
+          ${mc?`<p class="qopts">${q.options.map((t,i)=>L.answers&&i===q.correct?`<strong>${LETTERS[i]}. ${esc(t)} (correct)</strong>`:`${LETTERS[i]}. ${esc(t)}`).join(' &nbsp; ')}</p>`:L.answers?`<p class="qans">Answer: ${esc(q.answer)}</p>`:''}
+          ${q.ref?`<p class="qref">Source: ${esc(q.ref)}</p>`:''}
+          <div class="qmeta">${q.level?`<span class="tag tag-level">${LEVELS[q.level]}</span>`:'<span class="tag">Any class</span>'}<span class="tag tag-${q.round}">${ROUNDS[q.round].short}</span>${k?`<span class="tag">${KIND_LABEL[k]}</span>`:''}${mc?'':'<span class="tag">Out loud</span>'}</div></li>`}).join('')}</ol></section>`;
+    }).join('');
+    box.innerHTML=`<p class="ov-count" role="status">${shown===App.questions.length?`Showing all ${plural(shown,'question')}.`:`Showing ${shown} of ${plural(App.questions.length,'question')}.`}</p>`+(parts||'<div class="panel empty">No questions match. Try another class group, genre or search.</div>');
+  },
+  readList(){
+    const f=$('#listForm'); if(!f) return; const L=this.list;
+    L.level=f.elements.level.value||'all'; L.genre=f.genre.value; L.round=f.round.value; L.q=f.q.value; L.answers=f.answers.checked;
+    this.renderListBody();
   },
 
   /* ---- bank ---- */

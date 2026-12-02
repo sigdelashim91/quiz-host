@@ -7,6 +7,7 @@ It's one `index.html` file plus `cdc-pack.js`, the built-in question pack. You d
 ## Features
 
 - **Nepal CDC question pack.** 240 ready-made questions: 12 in every genre for **Class 4–6** and another 12 for **Class 7–9**. Each set has standard, rapid fire and audio-visual questions with pictures, sound clips and short videos. Every question names the CDC textbook, grade and topic it comes from. See [The CDC question pack](#the-cdc-question-pack).
+- **Our questions.** A page that lists every question by class group and genre, with its source, a count table and search. Answers stay hidden unless you tick Show answers, and you can print the list.
 - **Class groups.** Choose Class 4–6, Class 7–9 or all classes when you set up a round. Your own questions can have a class group too, or suit any class.
 - **Genres.** Math, Science, General knowledge, History, Geography, Literature, Sports, Technology, Art and music and Current affairs come built in. You can add, rename, recolour or delete genres.
 - **Multiple choice questions.** Each question has 2 to 4 options (A to D) with one ticked as correct. A question can also be answered out loud with no options.
