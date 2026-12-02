@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz Host</title>
-<meta name="description" content="Run a host-led quiz competition: genres, standard, audio-visual and rapid fire rounds, timers, and a separate audience screen.">
+<meta name="description" content="Run a host-led quiz competition on a projector: Class 4–6 and Class 7–9 question packs from the CDC curriculum, teams, timers, and standard, audio-visual and rapid fire rounds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:var(--text);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-body.is-aud{background:#1B2A6B;overflow:hidden}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -37,10 +36,6 @@ p{margin:0}
 .tabs button[aria-current=page]{color:#fff;border-bottom-color:var(--signal)}
 .tabs .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-left:6px;vertical-align:.1em}
 .top-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
-.aud-status{display:inline-flex;align-items:center;gap:8px;color:#C5CDF2;font-size:.92rem}
-.aud-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7480B5}
-.aud-status.on{color:#fff}
-.aud-status.on::before{background:#3DDC97}
 
 /* ---------- buttons & inputs ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2}
@@ -123,6 +118,8 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .qrow:first-child{border-top:0}
 .qtext{font-weight:700;max-width:72ch;overflow-wrap:anywhere}
 .qans{color:var(--ink-2);overflow-wrap:anywhere}
+.qref{color:var(--ink-2);font-size:.85rem;margin-top:4px;overflow-wrap:anywhere}
+.tag-level{background:var(--ink);color:#fff}
 .qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .qactions{grid-column:2;grid-row:1 / span 3;display:flex;align-items:flex-start;gap:2px}
 .tag{font-size:.8rem;padding:2px 9px;border-radius:999px;background:var(--paper);color:var(--ink-2);font-weight:700}
@@ -209,7 +206,7 @@ kbd{font-family:inherit;font-weight:700;border:1px solid var(--line-strong);bord
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fatal{max-width:640px;margin:60px auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}
 
-/* ---------- quiz arena (projected view, shared by host and audience screen) ---------- */
+/* ---------- quiz arena (the full screen view the host puts on the projector) ---------- */
 .aud{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;font-family:var(--text);
   --a-bg:#0F1530;--a-fg:#F4F6FB;--a-muted:#9AA4C7;--a-line:#252E55;--a-accent:#FFC93C;--a-accent-ink:#151B3A;--a-danger:#E5484D;--a-good:#1E9E66;--a-track:#252E55;
   --a-tile:#171F42;--a-tile-line:#2A3460;--a-key:#252E55;
@@ -258,6 +255,7 @@ body.arena-on{overflow:hidden}
 .verdict.wrong{background:var(--a-danger)}
 .verdict.answer{background:var(--a-accent);color:var(--a-accent-ink)}
 .ar-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(8vh,17vh);align-content:center;gap:2.4vh 1.6vw;min-height:0}
+.ar-ref{margin:1.6vh 0 0;color:var(--a-muted);font-size:clamp(13px,1.35vw,22px)}
 .opt{position:relative;display:flex;align-items:center;gap:1.1vw;min-width:0;padding:1.4vh 1.4vw;border:2px solid var(--a-tile-line);border-radius:clamp(12px,1.1vw,22px);background:var(--a-tile);color:var(--a-fg);font:inherit;font-weight:700;font-size:clamp(1.15rem,.55rem + 1.6vw,2.6rem);line-height:1.15;text-align:left;transition:background .25s,border-color .25s,opacity .3s,transform .15s}
 button.opt{cursor:pointer}
 button.opt:hover:not(:disabled){border-color:var(--a-fg);transform:translateY(-2px)}
@@ -300,8 +298,6 @@ button.opt:disabled{cursor:default}
 @keyframes eq{to{height:100%}}
 @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
-.aud-lost{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--a-danger);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;max-width:calc(100vw - 32px);text-align:center;z-index:2}
-.a-need{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 30px;border:0;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.3rem;cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:3}
 
 
 /* teams, lock-in, scoreboard, winner, blank screen */
@@ -490,8 +486,6 @@ button.opt:hover:not(:disabled){transform:none;border-color:var(--a-muted);backg
       <button type="button" data-action="tab" data-tab="bank">Question bank</button>
     </nav>
     <div class="top-actions">
-      <span class="aud-status" id="audStatus">Audience screen not open</span>
-      <button type="button" class="btn btn-signal" data-action="open-audience" id="audBtn">Open audience screen</button>
       <button type="button" class="btn btn-ghost-light" data-action="open-settings">Settings</button>
     </div>
   </header>
@@ -527,8 +521,6 @@ button.opt:hover:not(:disabled){transform:none;border-color:var(--a-muted);backg
           <p class="help">On: clicking an option locks it in, then you reveal the answer when you're ready. Off: the answer shows as soon as you click. Rapid fire always reveals at once.</p>
           <label class="check"><input type="checkbox" name="allowPass"><span>Allow passing</span></label>
           <p class="help">On: a team can pass. With several teams the question goes to the next team, and it's skipped once every team has passed. Off: every question has to be answered or revealed.</p>
-          <label class="check"><input type="checkbox" name="hostShowAnswer"><span>Mark the correct option on the host's screen</span></label>
-          <p class="help">Leave this off when your screen is the one on the projector. When a separate audience screen is open, the correct option is always marked on your screen, and never on the audience screen.</p>
         </section>
         <section>
           <h3>Points</h3>
@@ -554,12 +546,7 @@ button.opt:hover:not(:disabled){transform:none;border-color:var(--a-muted);backg
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<!-- ================= AUDIENCE SCREEN ================= -->
-<div id="audience" class="aud" hidden>
-  <div class="ar-root" id="aRoot"></div>
-  <p class="aud-lost" id="audLost" hidden></p>
-</div>
-
+<script src="cdc-pack.js"></script>
 <script>
 'use strict';
 /* ================= helpers ================= */
@@ -568,7 +555,6 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const APP='quizhost';
-const IS_AUD=location.hash==='#audience';
 const HOST_KEYS=[' ','r','n','arrowright','arrowleft','pagedown','pageup','c','w','p','u','f','s','b','.','1','2','3','4'];
 window.addEventListener('hashchange',()=>location.reload());
 
@@ -578,7 +564,7 @@ const ROUNDS={
   rapid:{label:'Rapid fire round',short:'Rapid fire',desc:'One clock for the whole round. Answer as many as you can.'}
 };
 const PALETTE=['#3D6DF2','#12A39A','#8A5CF6','#B7632B','#2E9D4F','#C2417A','#E0761C','#0E8FC7','#D14B4B','#6B7A20','#5B5FC7','#A0522D'];
-const DEFAULTS={title:'Quiz competition',theme:'stage',timeStandard:30,timeAV:45,timeRapid:60,autoStart:true,allowPass:false,lockIn:true,hostShowAnswer:false,ptsStandard:10,ptsAV:10,ptsRapid:5,deduct:0,sound:true};
+const DEFAULTS={title:'Quiz competition',theme:'stage',timeStandard:30,timeAV:45,timeRapid:60,autoStart:true,allowPass:false,lockIn:true,ptsStandard:10,ptsAV:10,ptsRapid:5,deduct:0,sound:true};
 const Settings={d:{...DEFAULTS},
   load(){try{Object.assign(this.d,JSON.parse(localStorage.getItem(APP+'.settings')||'{}'))}catch(e){}},
   save(){try{localStorage.setItem(APP+'.settings',JSON.stringify(this.d))}catch(e){}}
@@ -589,6 +575,8 @@ const fmtClock=sec=>{sec=Math.max(0,Math.ceil(sec));return sec<60?String(sec):Ma
 const fmtLong=sec=>sec<60?`${sec} seconds`:(sec%60?`${Math.floor(sec/60)} min ${sec%60} s`:`${sec/60} minute${sec===60?'':'s'}`);
 const mediaKind=t=>!t?null:t.startsWith('image/')?'image':t.startsWith('audio/')?'audio':t.startsWith('video/')?'video':null;
 const KIND_LABEL={image:'Picture',audio:'Sound clip',video:'Video'};
+const LEVELS={'4-6':'Class 4–6','7-9':'Class 7–9'};
+const levelOf=v=>{v=String(v||'');return /[456]/.test(v)&&!/[789]/.test(v)?'4-6':/[789]/.test(v)&&!/[456]/.test(v)?'7-9':LEVELS[v]?v:null};
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const LETTERS='ABCD', KEY_COLORS=['#3D6DF2','#0F9488','#8A5CF6','#D9661A'];
 const isMC=q=>!!q&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length;
@@ -672,7 +660,8 @@ const App={genres:[],questions:[],
   q(id){return this.questions.find(x=>x.id===id)},
   inGenre(gid){return this.questions.filter(q=>q.genreId===gid)}
 };
-const eligible=(q,round,includeUsed)=>q.round===round&&(includeUsed||!q.used)&&(round!=='av'||!!q.media);
+/* a question with no class group suits every class */
+const eligible=(q,round,includeUsed,level)=>q.round===round&&(includeUsed||!q.used)&&(round!=='av'||!!q.media)&&(!LEVELS[level]||!q.level||q.level===level);
 
 /* built-in questions: [genre, round, question, options, index of the correct option, picture] */
 const SVG_HEX='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="24" fill="#fff"/><polygon points="200,40 295,95 295,205 200,260 105,205 105,95" fill="#FFC93C" stroke="#1B2A6B" stroke-width="8" stroke-linejoin="round"/></svg>';
@@ -760,13 +749,13 @@ const Game={d:{teams:[],turn:0},
 };
 
 /* ================= live round ================= */
-function refresh(){if(H.tab==='run')H.renderRun();H.updateTabs();push()}
+function refresh(){if(H.tab==='run')H.renderRun();H.updateTabs()}
 const Live={s:null,
   start(o){
     const n=o.teamIds.length, first=o.round==='rapid'?0:(Game.d.turn||0)%n;
-    this.s={round:o.round,genreIds:o.genreIds,ids:o.ids,teamIds:o.teamIds,first,idx:-1,phase:'intro',revealed:false,
+    this.s={round:o.round,level:LEVELS[o.level]?o.level:null,genreIds:o.genreIds,ids:o.ids,teamIds:o.teamIds,first,idx:-1,phase:'intro',revealed:false,
       results:{},picks:{},locks:{},who:{},passes:{},timeUp:false,busy:false,asked:0,committed:false};
-    Timer.set(0); H.dropMedia(); H.arenaHidden=false; H.board=null; H.blank=false; H.setTab('run'); push();
+    Timer.set(0); H.dropMedia(); H.arenaHidden=false; H.board=null; H.blank=false; H.setTab('run');
   },
   cur(){const s=this.s;return s&&s.idx>=0?App.q(s.ids[s.idx]):null},
   multi(){return !!this.s&&this.s.teamIds.length>1},
@@ -935,7 +924,7 @@ const Live={s:null,
   }
 };
 
-/* ================= arena state (sent to the audience screen) ================= */
+/* ================= arena state (what the arena shows) ================= */
 function boardState(kind){
   const teams=Game.d.teams.map(t=>({name:t.name,color:Game.color(t.id),score:Live.total(t.id)})).sort((a,b)=>b.score-a.score);
   return {kind,teams};
@@ -943,7 +932,7 @@ function boardState(kind){
 function audState(){
   const d=Settings.d, base={app:APP,type:'state',title:d.title,theme:d.theme,blank:H.blank,board:H.board?boardState(H.board):null}, s=Live.s;
   if(!s) return {...base,phase:'idle'};
-  const st={...base,phase:s.phase,round:s.round,roundLabel:ROUNDS[s.round].label,
+  const st={...base,phase:s.phase,round:s.round,roundLabel:ROUNDS[s.round].label,level:s.level?LEVELS[s.level]:'',
     genres:s.genreIds.map(id=>App.g(id)?.name).filter(Boolean),
     teams:s.teamIds.map(id=>({id,name:Game.name(id),color:Game.color(id),score:Live.total(id)})),
     total:s.ids.length,rules:rulesText(s.round,s.teamIds.length),timer:Timer.state()};
@@ -952,7 +941,7 @@ function audState(){
     Object.assign(st,{qid:q.id,index:s.idx+1,text:q.text,genre:g?.name||'',color:g?.color||'#888888',
       media:q.media?{blob:q.media,kind:mediaKind(q.mediaType)}:null,
       kind:mc?'mc':'open',options:mc?q.options:null,picked:s.picks[q.id]??null,locked:s.revealed?null:(s.locks[q.id]??null),
-      correct:s.revealed&&mc?q.correct:null,answer:s.revealed?q.answer:null,
+      correct:s.revealed&&mc?q.correct:null,answer:s.revealed?q.answer:null,ref:s.revealed?(q.ref||''):'',
       revealed:s.revealed,mark:s.results[q.id]||null,timeUp:s.timeUp,busy:s.busy,
       who:s.who[q.id],passed:!!s.passes[q.id],
       track:s.ids.map((id,i)=>s.results[id]||(i<s.idx?'none':''))});
@@ -960,9 +949,8 @@ function audState(){
   if(s.phase==='summary') st.summary=Live.summary();
   return st;
 }
-function push(){if(!H.aud||H.aud.closed)return;try{H.aud.postMessage(audState(),'*')}catch(e){}}
 
-/* ================= arena rendering (host and audience screen share it) ================= */
+/* ================= arena rendering ================= */
 const ICON={
   correct:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   wrong:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -974,7 +962,7 @@ function arenaTop(m){
   const pips=m.track&&m.track.length<=60?`<ol class="ar-pips" aria-hidden="true">${m.track.map((r,i)=>`<li class="${r?'p-'+r:''}${i===m.index-1?' now':''}"></li>`).join('')}</ol>`:'';
   const scores=live&&!m.board?`<ul class="ar-teams${m.teams.length>2?' many':''}" aria-label="Scores">${m.teams.map(t=>`<li class="${m.who===t.id?'on':''}" style="--t:${t.color}"><span>${esc(t.name)}</span><strong>${t.score}</strong></li>`).join('')}</ul>`:'<span></span>';
   return `<header class="ar-top">
-    <div class="ar-brand"><span class="ar-title">${esc(m.title)}</span>${live?`<span class="ar-round">${esc(m.roundLabel)}</span>`:''}</div>
+    <div class="ar-brand"><span class="ar-title">${esc(m.title)}</span>${live?`<span class="ar-round">${esc(m.roundLabel)}${m.level?' · '+esc(m.level):''}</span>`:''}</div>
     <div class="ar-progress">${m.phase==='question'&&!m.board?`<span class="ar-count">Question ${m.index} of ${m.total}</span>${pips}`:''}</div>
     ${scores}
   </header>`;
@@ -1000,7 +988,7 @@ function arenaStage(m,o={}){
   if(m.board) return boardHTML(m.board);
   if(m.phase==='idle') return `<div class="ar-center"><h1 class="a-big">${esc(m.title)}</h1><p class="a-sub">${o.waiting||'Waiting for the host to start a round.'}</p>${o.tip?`<p class="a-tip" id="aTip">${o.tip}</p>`:''}</div>`;
   if(m.phase==='intro') return `<div class="ar-center">
-      <p class="ar-kicker">${esc(m.genres.join(', '))}</p>
+      <p class="ar-kicker">${m.level?esc(m.level)+': ':''}${esc(m.genres.join(', '))}</p>
       <h1 class="a-big">${esc(m.roundLabel)}</h1>
       <p class="a-sub">${m.teams.length>1?'Teams: ':'Playing: '}${esc(m.teams.map(t=>t.name).join(', '))}</p>
       <ul class="a-rules">${m.rules.map(r=>`<li>${esc(r)}</li>`).join('')}<li>${plural(m.total,'question')} in this round.</li></ul>
@@ -1034,8 +1022,7 @@ function arenaStage(m,o={}){
         else cls='is-dim';
       }else if(locked!=null){
         if(i===locked){cls='is-locked';tag='Final answer'}else cls='is-faded';
-        if(o.hint===i) cls+=' is-hint';
-      }else if(o.hint===i){cls='is-hint';tag='<span class="sr">Correct, </span>Only on your screen'}
+      }
       const inner=`<span class="opt-key">${LETTERS[i]}</span><span class="opt-txt">${esc(t)}</span>${tag?`<span class="opt-tag${cls==='is-hint'?' hint':''}">${tag}</span>`:''}`;
       return o.host
         ?`<button type="button" role="listitem" class="opt ${cls}" style="--k:${KEY_COLORS[i]}" data-action="pick" data-i="${i}" ${rev||m.busy?'disabled':''} aria-label="Option ${LETTERS[i]}: ${esc(t)}${rev?'':locked===i?'. Locked in. Click again to reveal.':'. Click if the players chose this.'}">${inner}</button>`
@@ -1043,13 +1030,13 @@ function arenaStage(m,o={}){
     }).join('')}</div>`;
   }else{
     body=rev?`<div class="ar-open shown"><span>${vk==='wrong'?'The answer was':'The answer is'}</span><span class="ans">${esc(m.answer)}</span></div>`
-      :`<div class="ar-open"><span>Say your answer out loud</span>${o.hostAnswer!=null?`<span class="opt-tag hint" style="position:static;transform:none">Only on your screen: ${esc(o.hostAnswer)}</span>`:''}</div>`;
+      :`<div class="ar-open"><span>Say your answer out loud</span></div>`;
   }
   return `<div class="ar-q"><div>
       <div class="ar-chips"><span class="ar-genre" style="--g:${esc(m.color)}"><span class="dot"></span>${esc(m.genre)}</span>${forChip}</div>
       <p class="ar-text ${m.text.length>140?'long':''}">${esc(m.text)}</p>
       <div class="ar-media" id="arMedia"></div>
-    </div><div class="ar-side">${side}</div></div>${body}`;
+    </div><div class="ar-side">${side}</div></div>${body}${m.ref?`<p class="ar-ref">Source: ${esc(m.ref)}</p>`:''}`;
 }
 function arenaHTML(m,o){return arenaTop(m)+`<main class="ar-stage">${arenaStage(m,o)}</main>`+(m.blank?'<div class="ar-blank" aria-label="Screen blanked"></div>':'')}
 /* media elements live across re-renders, so a clip keeps playing while the arena redraws */
@@ -1080,9 +1067,9 @@ function mountArenaMedia(k,m,muted){
 }
 
 /* ================= host console ================= */
-const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard',
-  aud:null,lastHello:0,connected:false,mk:{},arenaHidden:false,idleT:null,lastKind:'mc',board:null,blank:false,
-  setup:{round:'standard',genreIds:null,teamIds:null,count:'',shuffle:true,includeUsed:false},
+const H={tab:'run',genreId:null,filter:'all',level:'all',lastLevel:'',editingId:null,lastRound:'standard',
+  mk:{},arenaHidden:false,idleT:null,lastKind:'mc',board:null,blank:false,
+  setup:{round:'standard',level:'all',genreIds:null,teamIds:null,count:'',shuffle:true,includeUsed:false},
 
   init(){
     $('#host').hidden=false; this.applyTitle();
@@ -1094,10 +1081,8 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     document.addEventListener('pointerdown',()=>Sound.ensure());
     document.addEventListener('pointermove',()=>this.wake());
     document.addEventListener('fullscreenchange',()=>{if(Live.s&&!this.arenaHidden&&this.tab==='run')this.renderArena()});
-    window.addEventListener('message',e=>this.onMsg(e));
     window.addEventListener('beforeunload',e=>{if(Live.s&&Live.s.phase!=='summary'){e.preventDefault();e.returnValue=''}});
     setInterval(()=>Timer.tick(),100);
-    setInterval(()=>this.checkAud(),1000);
     const loop=()=>{if(Live.s&&Live.s.phase==='question')paintRing($('#arRing'),Timer.state());requestAnimationFrame(loop)};
     loop();
     this.setTab(this.tab);
@@ -1112,30 +1097,8 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     });
   },
 
-  /* ---- audience window ---- */
-  openAud(){
-    if(this.connected){try{this.aud.focus()}catch(e){}toast('The audience screen is already open. Drag it onto the projector and press F for full screen.');return}
-    const w=window.open(location.href.split('#')[0]+'#audience','quizhost-audience','popup=yes,width=1280,height=760');
-    if(!w){toast('The browser blocked the audience window. Allow pop-ups for this page, then try again.');return}
-    this.aud=w;
-  },
-  onMsg(e){
-    const m=e.data; if(!m||m.app!==APP) return;
-    if(m.type==='hello'){this.aud=e.source;this.lastHello=Date.now();this.checkAud();push()}
-    else if(m.type==='key') this.key(m.key);
-  },
-  checkAud(){
-    const c=!!(this.aud&&!this.aud.closed&&Date.now()-this.lastHello<5000);
-    if(c===this.connected) return;
-    this.connected=c;
-    const st=$('#audStatus'); st.textContent=c?'Audience screen connected':'Audience screen not open'; st.classList.toggle('on',c);
-    $('#audBtn').textContent=c?'Show audience screen':'Open audience screen';
-    if(this.tab==='run'&&Live.s) this.renderRun();
-  },
   sendMedia(cmd){
-    if(this.connected){try{this.aud.postMessage({app:APP,type:'media',cmd},'*')}catch(e){}}
     const n=this.mk.node; if(!n||!n.play) return;
-    if(this.connected&&this.mk.kind!=='video') return;
     if(cmd==='pause') n.pause();
     else{if(cmd==='restart')n.currentTime=0;n.play().catch(()=>{})}
   },
@@ -1161,7 +1124,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
   toggleBlank(){this.blank=!this.blank;refresh()},
   toggleBoard(){this.board=this.board==='scores'?null:'scores';refresh()},
   fs(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})},
-  exitFs(){if(document.fullscreenElement&&!IS_AUD)document.exitFullscreen().catch(()=>{})},
+  exitFs(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
   /* the control bar fades out when the mouse rests, so the projected arena stays clean */
   wake(){
     const a=$('#arena'); if(!a) return;
@@ -1173,7 +1136,6 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
   async act(a,el){
     switch(a){
       case 'tab': this.setTab(el.dataset.tab); break;
-      case 'open-audience': this.openAud(); break;
       case 'open-settings': openSettings(); break;
       case 'close-settings': $('#settingsDlg').close(); break;
       case 'pick-genre': this.genreId=el.dataset.id; this.editingId=null; this.filter='all'; this.renderBank(); break;
@@ -1185,6 +1147,8 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
       case 'cancel-edit': this.fillForm(null); break;
       case 'export': await exportBank(); break;
       case 'import': $('#importFile').click(); break;
+      case 'add-pack': await addPackByHand(); break;
+      case 'filter-level': this.level=el.dataset.l; this.renderQList(); break;
       case 'reset-used': await this.resetUsed(); break;
       case 'all-genres': $$('#setupForm input[name=genre]').forEach(i=>i.checked=true); this.readSetup(); break;
       case 'no-genres': $$('#setupForm input[name=genre]').forEach(i=>i.checked=false); this.readSetup(); break;
@@ -1255,6 +1219,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
         <ul class="genre-list" id="genreList"></ul>
         ${this.addGenreHTML()}
         <div class="bank-tools">
+          ${window.CDC_PACK?'<button type="button" class="btn btn-quiet" data-action="add-pack">Add the Nepal CDC question pack</button>':''}
           <button type="button" class="btn btn-quiet" data-action="import">Import questions (spreadsheet or backup)</button>
           <button type="button" class="btn btn-quiet" data-action="export-csv">Export as a spreadsheet (CSV)</button>
           <button type="button" class="btn btn-quiet" data-action="csv-template">Download a spreadsheet template</button>
@@ -1276,6 +1241,9 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
           <fieldset class="seg"><legend>Round</legend>
             ${Object.entries(ROUNDS).map(([k,r])=>`<label><input type="radio" name="round" value="${k}"><span>${r.short}</span></label>`).join('')}
           </fieldset>
+          <fieldset class="seg"><legend>Class group</legend>
+            <label><input type="radio" name="level" value=""><span>Any class</span></label>${Object.entries(LEVELS).map(([k,l])=>`<label><input type="radio" name="level" value="${k}"><span>${l}</span></label>`).join('')}
+          </fieldset>
           <label class="field"><span>Question</span><textarea name="text" rows="3" maxlength="600"></textarea></label>
           <fieldset class="seg"><legend>How players answer</legend>
             <label><input type="radio" name="kind" value="mc"><span>Multiple choice</span></label><label><input type="radio" name="kind" value="open"><span>Out loud, no options</span></label>
@@ -1287,6 +1255,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
             <label class="field" id="answerField"><span>Answer</span><input name="answer" maxlength="200" autocomplete="off"><small>Only you see this until you reveal it.</small></label>
             <label class="field" id="timeField"><span>Time for this question</span><input type="number" name="time" min="5" max="600" inputmode="numeric"><small id="timeHelp"></small></label>
           </div>
+          <label class="field"><span>Source</span><input name="ref" maxlength="200" autocomplete="off" placeholder="For example: CDC Science and Technology, Grade 8: Electricity"><small>Where the question comes from. The arena shows it after the answer is revealed.</small></label>
           <div class="field" id="mediaField"><span>Picture, sound clip or video</span><input type="file" name="media" accept="image/*,audio/*,video/*"><small id="mediaNow"></small><label class="check" id="mediaDrop" hidden><input type="checkbox" name="dropMedia"><span>Remove the current file</span></label></div>
           <p class="form-error" id="formError" role="alert"></p>
           <div class="form-actions">
@@ -1295,7 +1264,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
           </div>
         </form>
         <div class="panel">
-          <div class="qlist-head"><h2 id="qlistTitle"></h2><div class="filters" id="filters"></div></div>
+          <div class="qlist-head"><h2 id="qlistTitle"></h2><div class="filters" id="lvFilters" aria-label="Class group"></div><div class="filters" id="filters" aria-label="Round"></div></div>
           <ol class="rows" id="qList"></ol>
         </div>
       </section>
@@ -1314,6 +1283,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     f.reset();
     f.round.value=q?q.round:this.lastRound;
     f.text.value=q?q.text:''; f.time.value=q&&q.time?q.time:'';
+    f.elements.level.value=q?(q.level||''):(LEVELS[this.level]?this.level:this.lastLevel); f.elements.ref.value=q&&q.ref?q.ref:'';
     f.elements.kind.value=q?(isMC(q)?'mc':'open'):this.lastKind;
     f.answer.value=q&&!isMC(q)?q.answer:'';
     [0,1,2,3].forEach(i=>{f.elements['opt'+i].value=q&&isMC(q)?(q.options[i]||''):''});
@@ -1358,19 +1328,23 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     if(err){$('#formError').textContent=err;return}
     if(old&&Live.s&&Live.s.phase!=='summary'&&Live.s.ids.includes(old.id)){$('#formError').textContent='This question is in the round that is running. Finish the round first.';return}
     const q=old?{...old}:{id:uid(),genreId:this.genreId,used:false,created:Date.now()};
-    Object.assign(q,{round,text,answer,options,correct,time:round==='rapid'?null:time});
+    const level=LEVELS[f.elements.level.value]?f.elements.level.value:null, ref=f.elements.ref.value.trim().slice(0,200);
+    Object.assign(q,{round,level,ref,text,answer,options,correct,time:round==='rapid'?null:time});
     if(file){q.media=file;q.mediaType=file.type;q.mediaName=file.name}
     else if(round!=='av'&&f.elements.dropMedia.checked){q.media=null;q.mediaType=null;q.mediaName=null}
     try{await DB.put('questions',q)}catch(e){$('#formError').textContent='The question could not be saved. The browser may be out of storage space.';return}
     const i=App.questions.findIndex(x=>x.id===q.id); if(i>=0)App.questions[i]=q; else App.questions.push(q);
-    this.lastRound=round; this.lastKind=kind;
+    this.lastRound=round; this.lastKind=kind; this.lastLevel=level||'';
     toast(old?'Question updated.':`Question added to ${App.g(this.genreId).name}.`);
     this.fillForm(null); this.renderQList(); this.renderGenreList();
     $('#qForm textarea').focus();
   },
   renderQList(){
     const g=App.g(this.genreId); if(!g||!$('#qList')) return;
-    const all=App.inGenre(g.id).sort((a,b)=>a.created-b.created);
+    const inG=App.inGenre(g.id), lv=k=>k==='all'?inG:inG.filter(q=>q.level===k||(k==='any'&&!q.level));
+    const all=lv(this.level).sort((a,b)=>a.created-b.created);
+    const lvls=[['all','All classes'],...Object.entries(LEVELS),...(inG.some(q=>!q.level)?[['any','Any class']]:[])];
+    $('#lvFilters').innerHTML=lvls.map(([k,l])=>`<button type="button" data-action="filter-level" data-l="${k}" aria-pressed="${this.level===k}">${l} ${lv(k).length}</button>`).join('');
     const cnt=k=>k==='all'?all.length:all.filter(q=>q.round===k).length;
     $('#qlistTitle').textContent=`Questions in ${g.name}`;
     $('#filters').innerHTML=[['all','All'],...Object.entries(ROUNDS).map(([k,r])=>[k,r.short])].map(([k,l])=>`<button type="button" data-action="filter" data-f="${k}" aria-pressed="${this.filter===k}">${l} ${cnt(k)}</button>`).join('');
@@ -1380,9 +1354,10 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
       return `<li class="qrow">
         <p class="qtext">${esc(q.text)}</p>
         ${isMC(q)?`<p class="qopts">${q.options.map((t,i)=>i===q.correct?`<strong>${LETTERS[i]}. ${esc(t)} (correct)</strong>`:`${LETTERS[i]}. ${esc(t)}`).join(' &nbsp; ')}</p>`:`<p class="qans">Answer: ${esc(q.answer)}</p>`}
-        <div class="qmeta"><span class="tag tag-${q.round}">${ROUNDS[q.round].short}</span>${isMC(q)?'':'<span class="tag">Out loud</span>'}${k?`<span class="tag">${KIND_LABEL[k]}</span>`:''}${q.time?`<span class="tag">${q.time} s</span>`:''}${q.round==='av'&&!q.media?'<span class="tag tag-wrong">Needs a file</span>':''}${q.used?'<span class="tag tag-used">Used</span>':''}</div>
+        ${q.ref?`<p class="qref">Source: ${esc(q.ref)}</p>`:''}
+        <div class="qmeta">${q.level?`<span class="tag tag-level">${LEVELS[q.level]}</span>`:''}<span class="tag tag-${q.round}">${ROUNDS[q.round].short}</span>${isMC(q)?'':'<span class="tag">Out loud</span>'}${k?`<span class="tag">${KIND_LABEL[k]}</span>`:''}${q.time?`<span class="tag">${q.time} s</span>`:''}${q.round==='av'&&!q.media?'<span class="tag tag-wrong">Needs a file</span>':''}${q.used?'<span class="tag tag-used">Used</span>':''}</div>
         <div class="qactions"><button type="button" class="btn btn-quiet" data-action="edit-q" data-id="${q.id}">Edit</button><button type="button" class="btn btn-quiet btn-danger-text" data-action="del-q" data-id="${q.id}">Delete</button></div>
-      </li>`}).join(''):`<li class="empty">${all.length?`No ${ROUNDS[this.filter].short.toLowerCase()} questions in ${esc(g.name)} yet.`:'No questions yet. Add the first one with the form above.'}</li>`;
+      </li>`}).join(''):`<li class="empty">${all.length?`No ${ROUNDS[this.filter].short.toLowerCase()} questions here yet.`:'No questions yet. Add the first one with the form above.'}</li>`;
   },
   async addGenre(f){
     const name=f.name.value.trim().slice(0,40);
@@ -1433,7 +1408,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
   renderSetup(){
     const st=this.setup, rapid=st.round==='rapid';
     if(!st.genreIds){
-      const first=App.genres.find(g=>App.questions.some(q=>q.genreId===g.id&&eligible(q,st.round,st.includeUsed)));
+      const first=App.genres.find(g=>App.questions.some(q=>q.genreId===g.id&&eligible(q,st.round,st.includeUsed,st.level)));
       st.genreIds=new Set(first?[first.id]:[]);
     }
     const ids=Game.d.teams.map(t=>t.id);
@@ -1446,6 +1421,9 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
         <fieldset><legend>Round</legend><div class="round-opts">
           ${Object.entries(ROUNDS).map(([k,r])=>`<label class="round-opt"><input type="radio" name="round" value="${k}" ${st.round===k?'checked':''}><span class="ro-name">${r.label}</span><span class="ro-desc">${r.desc}</span><span class="ro-time">${k==='rapid'?fmtLong(roundTime(k))+' in total':fmtLong(roundTime(k))+' per question'}</span></label>`).join('')}
         </div></fieldset>
+        <fieldset><legend>Class group <small class="legend-note">Questions with no class group are used for every class.</small></legend>
+          <div class="seg">${[['all','All classes'],...Object.entries(LEVELS)].map(([k,l])=>`<label><input type="radio" name="level" value="${k}" ${st.level===k?'checked':''}><span>${l}</span></label>`).join('')}</div>
+        </fieldset>
         <fieldset><legend>Genres</legend>
           <div class="chips">${App.genres.map(g=>`<label class="chip" style="--g:${g.color}" data-chip="${g.id}"><input type="checkbox" name="genre" value="${g.id}" ${st.genreIds.has(g.id)?'checked':''}><span class="chip-dot"></span><span>${esc(g.name)}</span><span class="chip-n"></span></label>`).join('')||'<p class="avail">No genres yet. Add one in the question bank.</p>'}</div>
           <div class="chip-tools"><button type="button" class="btn btn-quiet" data-action="all-genres">Select all</button><button type="button" class="btn btn-quiet" data-action="no-genres">Clear</button></div>
@@ -1474,24 +1452,24 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
         </div>
         <p class="rules" id="rulesLine"></p>
         <div class="setup-go"><button class="btn btn-signal btn-lg" type="submit" id="startBtn">Start round</button><p class="avail" id="availLine"></p></div>
-        <p class="avail">The round opens in the quiz arena, a full screen view made for the projector. With one screen, put this window on the projector and press F. With two, open the audience screen on the projector first, and the correct option shows only on your screen.</p>
+        <p class="avail">The round opens in the quiz arena, a full screen view made for the projector. Put this window on the projector and press F for full screen. Answers stay hidden until you reveal them.</p>
       </form></div>`;
     this.updateSetup();
   },
   readSetup(){
     const f=$('#setupForm'); if(!f) return; const st=this.setup;
     const was=st.round;
-    st.round=f.round.value; st.genreIds=new Set($$('input[name=genre]:checked',f).map(i=>i.value));
+    st.round=f.round.value; st.level=f.elements.level.value||'all'; st.genreIds=new Set($$('input[name=genre]:checked',f).map(i=>i.value));
     st.teamIds=new Set($$('input[name=play]:checked',f).map(i=>i.value));
     st.count=f.count.value; st.shuffle=f.shuffle.checked; st.includeUsed=f.includeUsed.checked;
     if((was==='rapid')!==(st.round==='rapid')){this.renderSetup();return}
     this.updateSetup();
   },
-  pool(){const st=this.setup;return App.questions.filter(q=>st.genreIds.has(q.genreId)&&eligible(q,st.round,st.includeUsed))},
+  pool(){const st=this.setup;return App.questions.filter(q=>st.genreIds.has(q.genreId)&&eligible(q,st.round,st.includeUsed,st.level))},
   updateSetup(){
     const st=this.setup;
     App.genres.forEach(g=>{
-      const n=App.questions.filter(q=>q.genreId===g.id&&eligible(q,st.round,st.includeUsed)).length;
+      const n=App.questions.filter(q=>q.genreId===g.id&&eligible(q,st.round,st.includeUsed,st.level)).length;
       const chip=$(`[data-chip="${g.id}"]`); if(!chip) return;
       chip.querySelector('.chip-n').textContent=n; chip.classList.toggle('zero',n===0);
     });
@@ -1511,7 +1489,7 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     const n=parseInt(st.count,10); if(n>0) pool=pool.slice(0,n);
     const order=App.genres.map(g=>g.id).filter(id=>st.genreIds.has(id));
     const teams=Game.d.teams.map(t=>t.id).filter(id=>st.teamIds.has(id));
-    Live.start({round:st.round,genreIds:order,ids:pool.map(q=>q.id),teamIds:teams});
+    Live.start({round:st.round,level:st.level,genreIds:order,ids:pool.map(q=>q.id),teamIds:teams});
   },
   addTeam(){
     if(Game.d.teams.length>=MAX_TEAMS) return;
@@ -1546,11 +1524,10 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
     if(fresh){el=document.createElement('div');el.id='arena';el.className='aud host';$('#host').append(el)}
     document.body.classList.add('arena-on');
     const s=Live.s, d=Settings.d, m=audState(), q=Live.cur();
-    const showHint=!!s&&s.phase==='question'&&!s.revealed&&!this.board&&(this.connected||d.hostShowAnswer);
-    const o={host:true,hint:showHint&&isMC(q)?q.correct:null,hostAnswer:showHint&&!isMC(q)?q.answer:null};
+    const o={host:true};
     el.dataset.theme=d.theme==='classroom'?'classroom':'stage';
     el.innerHTML=arenaHTML(m,o)+this.ctlHTML(m,q);
-    if(s&&s.phase==='question'&&!this.board){mountArenaMedia(this.mk,m,this.connected);paintRing($('#arRing'),Timer.state())}
+    if(s&&s.phase==='question'&&!this.board){mountArenaMedia(this.mk,m,false);paintRing($('#arRing'),Timer.state())}
     if(fresh) this.wake();
   },
   hideArena(){const el=$('#arena');if(el)el.remove();document.body.classList.remove('arena-on')},
@@ -1608,7 +1585,6 @@ const H={tab:'run',genreId:null,filter:'all',editingId:null,lastRound:'standard'
       <h1 class="intro-title">${ROUNDS[s.round].label} in progress</h1>
       <p class="intro-sub">${s.phase==='summary'?'The round has finished.':s.phase==='intro'?'The round has not started yet.':`Question ${s.idx+1} of ${s.ids.length}.`} ${s.teamIds.map(id=>`${esc(Game.name(id))} ${Live.total(id)}`).join(', ')}.</p>
       <div class="intro-actions"><button type="button" class="btn btn-signal btn-lg" data-action="arena-show">Back to the quiz arena</button>${s.phase==='summary'?'<button type="button" class="btn btn-quiet" data-action="new-round">Set up the next round</button>':'<button type="button" class="btn btn-quiet btn-danger-text" data-action="end-round">End round</button>'}</div>
-      ${this.connected?'':'<p class="intro-sub" style="font-size:1rem">Tip: with two screens, open the audience screen on the projector and keep this window on your laptop. The correct option then shows only on your screen.</p>'}
     </div>`;
   }
 };
@@ -1625,13 +1601,13 @@ function saveSettings(f){
   Object.assign(Settings.d,{
     title:f.elements.title.value.trim()||DEFAULTS.title, theme:f.elements.theme.value==='classroom'?'classroom':'stage',
     timeStandard:n('timeStandard',5,600), timeAV:n('timeAV',5,600), timeRapid:n('timeRapid',10,1200),
-    autoStart:c('autoStart'), allowPass:c('allowPass'), lockIn:c('lockIn'), hostShowAnswer:c('hostShowAnswer'),
+    autoStart:c('autoStart'), allowPass:c('allowPass'), lockIn:c('lockIn'),
     ptsStandard:n('ptsStandard',0,1000), ptsAV:n('ptsAV',0,1000), ptsRapid:n('ptsRapid',0,1000), deduct:n('deduct',0,1000),
     sound:c('sound')
   });
   Settings.save(); $('#settingsDlg').close(); H.applyTitle();
   if(H.tab==='run') H.renderRun(); else if($('#qForm')) H.syncForm();
-  push(); toast('Settings saved. New timer lengths apply from the next question.');
+  toast('Settings saved. New timer lengths apply from the next question.');
 }
 
 /* ================= import / export ================= */
@@ -1673,7 +1649,7 @@ async function importBank(file){
     let media=null;
     if(typeof q.media==='string'&&q.media.startsWith('data:')){try{media=dataToBlob(q.media)}catch(e){}}
     if(q.round==='av'&&!media) continue;
-    newQ.push({id:uid(),genreId:gid,round:q.round,text:String(q.text).slice(0,600),answer:answer.slice(0,200),options,correct,media,
+    newQ.push({id:uid(),genreId:gid,round:q.round,level:LEVELS[q.level]?q.level:null,ref:typeof q.ref==='string'?q.ref.slice(0,200):'',text:String(q.text).slice(0,600),answer:answer.slice(0,200),options,correct,media,
       mediaType:media?(q.mediaType||media.type):null,mediaName:media?String(q.mediaName||'media'):null,
       time:Number.isFinite(q.time)?q.time:null,used:false,created:Date.now()+newQ.length});
   }
@@ -1683,7 +1659,7 @@ async function importBank(file){
 }
 
 /* ================= spreadsheet (CSV) import / export ================= */
-const CSV_HEAD=['Genre','Round','Question','Option A','Option B','Option C','Option D','Correct','Answer','Seconds'];
+const CSV_HEAD=['Genre','Class','Round','Question','Option A','Option B','Option C','Option D','Correct','Answer','Seconds','Source'];
 const ROUND_CSV={standard:'Standard',av:'Audio-visual',rapid:'Rapid fire'};
 function csvCell(v){v=String(v??'');return /[",\n\r]/.test(v)||/^[=+@]/.test(v)?'"'+(/^[=+@]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"':v}
 function csvDownload(rows,name){
@@ -1696,17 +1672,17 @@ function exportCSV(){
   const order=new Map(App.genres.map((g,i)=>[g.id,i]));
   [...App.questions].sort((a,b)=>(order.get(a.genreId)-order.get(b.genreId))||a.created-b.created).forEach(q=>{
     const mc=isMC(q), o=mc?q.options:[];
-    rows.push([App.g(q.genreId)?.name||'',ROUND_CSV[q.round],q.text,o[0]||'',o[1]||'',o[2]||'',o[3]||'',mc?LETTERS[q.correct]:'',mc?'':q.answer,q.time||'']);
+    rows.push([App.g(q.genreId)?.name||'',LEVELS[q.level]||'',ROUND_CSV[q.round],q.text,o[0]||'',o[1]||'',o[2]||'',o[3]||'',mc?LETTERS[q.correct]:'',mc?'':q.answer,q.time||'',q.ref||'']);
   });
   csvDownload(rows,`quiz-questions-${new Date().toISOString().slice(0,10)}.csv`);
   const av=App.questions.filter(q=>q.media).length;
-  toast(`Exported ${plural(App.questions.length,'question')} for a spreadsheet.${av?` Pictures and clips aren't in a spreadsheet: use Export all questions to keep them.`:''}`);
+  toast(`Exported ${plural(App.questions.length,'question')} for a spreadsheet.${av?` Pictures and clips aren't in a spreadsheet: use Back up everything, with media, to keep them.`:''}`);
 }
 function csvTemplate(){
   csvDownload([CSV_HEAD,
-    ['Geography','Standard','What is the capital of Nepal?','Pokhara','Kathmandu','Lalitpur','Biratnagar','B','',''],
-    ['Science','Rapid fire','How many legs does a spider have?','6','8','10','','B','',''],
-    ['History','Standard','Name the first person to walk on the Moon.','','','','','','Neil Armstrong','45']
+    ['Geography','Class 4–6','Standard','What is the capital of Nepal?','Pokhara','Kathmandu','Lalitpur','Biratnagar','B','','','CDC Social Studies, Grade 4: Our country'],
+    ['Science','Class 7–9','Rapid fire','How many legs does a spider have?','6','8','10','','B','','','CDC Science and Technology, Grade 7: Living beings'],
+    ['History','','Standard','Name the first person to walk on the Moon.','','','','','','Neil Armstrong','45','']
   ],'quiz-questions-template.csv');
   toast('Template downloaded. Fill it in with Excel, Google Sheets or Numbers, save as CSV, then import it.');
 }
@@ -1730,7 +1706,7 @@ async function importCSV(text){
   if(rows.length<2){toast('That spreadsheet has no questions in it.');return}
   const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
   const head=rows[0].map(norm), col=k=>head.indexOf(norm(k));
-  const ix={genre:col('Genre'),round:col('Round'),text:col('Question'),a:col('Option A'),b:col('Option B'),c:col('Option C'),d:col('Option D'),correct:col('Correct'),answer:col('Answer'),time:col('Seconds')};
+  const ix={genre:col('Genre'),round:col('Round'),text:col('Question'),a:col('Option A'),b:col('Option B'),c:col('Option C'),d:col('Option D'),correct:col('Correct'),answer:col('Answer'),time:col('Seconds'),level:col('Class')>=0?col('Class'):col('Level'),ref:col('Source')};
   if(ix.text<0){toast('The first row needs a Question column. Download the template to see the layout.');return}
   const get=(r,k)=>ix[k]>=0?String(r[ix[k]]??'').trim().replace(/^'(?=[=+@])/,''):'';
   const newG=[], newQ=[]; let skipped=0, needFile=0;
@@ -1757,7 +1733,7 @@ async function importCSV(text){
     if(!answer){skipped++;continue}
     const sec=parseInt(get(r,'time'),10), time=round!=='rapid'&&sec>=5&&sec<=600?sec:null;
     if(round==='av') needFile++;
-    newQ.push({id:uid(),genreId:genreFor(get(r,'genre')).id,round,text,answer,options,correct,media:null,mediaType:null,mediaName:null,time,used:false,created:Date.now()+newQ.length});
+    newQ.push({id:uid(),genreId:genreFor(get(r,'genre')).id,round,level:levelOf(get(r,'level')),ref:get(r,'ref').slice(0,200),text,answer,options,correct,media:null,mediaType:null,mediaName:null,time,used:false,created:Date.now()+newQ.length});
   }
   await DB.putMany('genres',newG); await DB.putMany('questions',newQ);
   App.genres.push(...newG); App.questions.push(...newQ); H.setup.genreIds=null;
@@ -1765,81 +1741,62 @@ async function importCSV(text){
   toast(`Imported ${plural(newQ.length,'question')}${newG.length?` and ${plural(newG.length,'new genre')}`:''}.${skipped?` Skipped ${plural(skipped,'row')} with no question, answer or correct option.`:''}${needFile?` ${plural(needFile,'audio-visual question')} ${needFile===1?'still needs':'still need'} a picture or clip: open each one and add the file.`:''}`);
 }
 
-/* ================= audience screen ================= */
-const A={st:null,lastAt:0,mk:{},activated:false,retry:null,
-  init(){
-    const root=$('#audience'); root.hidden=false; document.body.classList.add('is-aud','arena-on');
-    document.title='Quiz arena';
-    this.render({phase:'idle',title:Settings.d.title,theme:Settings.d.theme});
-    window.addEventListener('message',e=>this.onMsg(e));
-    this.hello(); setInterval(()=>this.hello(),2000); setInterval(()=>this.watch(),1000);
-    document.addEventListener('keydown',e=>this.onKey(e));
-    document.addEventListener('pointerdown',()=>{
-      this.activated=true;
-      const t=$('#aTip'); if(t) t.textContent='Press F for full screen.';
-      const n=$('#aNeed'); if(n) n.remove();
-      if(this.retry){const r=this.retry;this.retry=null;this.media(r)}
-    });
-    document.addEventListener('dblclick',()=>this.fs());
-    const loop=()=>{if(this.st&&this.st.phase==='question')paintRing($('#arRing'),this.st.timer);requestAnimationFrame(loop)};
-    loop();
-  },
-  hello(){const o=window.opener;if(o&&!o.closed){try{o.postMessage({app:APP,type:'hello'},'*')}catch(e){}}},
-  watch(){
-    const lost=$('#audLost');
-    if(!window.opener){lost.hidden=false;lost.textContent='This screen is not linked to a host console. Open it with the Open audience screen button.';return}
-    const gone=window.opener.closed||(this.lastAt&&Date.now()-this.lastAt>6000);
-    lost.hidden=!gone; if(gone) lost.textContent='Lost contact with the host console. Keep it open in the other window.';
-  },
-  onMsg(e){
-    const m=e.data; if(!m||m.app!==APP) return;
-    if(m.type==='state'){this.lastAt=Date.now();this.render(m)}
-    else if(m.type==='media') this.media(m.cmd);
-  },
-  onKey(e){
-    if(e.ctrlKey||e.metaKey||e.altKey) return;
-    const k=e.key===' '?' ':(e.key||'').toLowerCase();
-    if(k==='f'){this.fs();return}
-    if(HOST_KEYS.includes(k)){
-      e.preventDefault();
-      if(!e.repeat&&window.opener){try{window.opener.postMessage({app:APP,type:'key',key:k},'*')}catch(x){}}
-    }
-  },
-  fs(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})},
-  render(m){
-    this.st=m;
-    $('#audience').dataset.theme=m.theme==='classroom'?'classroom':'stage';
-    const o=m.phase==='idle'?{waiting:window.opener?'Waiting for the host to start a round.':'Open this screen from the host console.',tip:this.activated?'Press F for full screen.':'Click this screen once so sound and video can play. Press F for full screen.'}:{};
-    $('#aRoot').innerHTML=arenaHTML(m,o);
-    if(m.phase==='question'){if(!m.board)mountArenaMedia(this.mk,m,false)} else dropKeep(this.mk);
-  },
-  media(cmd){
-    const el=this.mk.node; if(!el||!el.play) return;
-    const go=()=>el.play().catch(()=>{this.retry='play';this.needClick()});
-    if(cmd==='play') go();
-    else if(cmd==='pause') el.pause();
-    else if(cmd==='restart'){el.currentTime=0;go()}
-  },
-  needClick(){
-    if($('#aNeed')) return;
-    const b=document.createElement('button'); b.id='aNeed'; b.className='a-need'; b.type='button';
-    b.textContent='Click to allow sound and video on this screen';
-    $('#audience').append(b);
+/* ================= Nepal CDC question pack (cdc-pack.js) ================= */
+const PACK_KEY=APP+'.pack';
+function b64ToBlob(b64,type){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type})}
+/* adds the pack's genres and any of its questions not already in the bank; the first time, also clears the old sample questions */
+async function installPack(firstTime){
+  const P=window.CDC_PACK; if(!P) return null;
+  const newG=[], gid={};
+  for(const name of P.genres){
+    let g=App.genres.find(x=>x.name.toLowerCase()===name.toLowerCase())||newG.find(x=>x.name===name);
+    if(!g){const used=new Set([...App.genres,...newG].map(x=>x.color));g={id:uid(),name,color:PALETTE.find(c=>!used.has(c))||PALETTE[(App.genres.length+newG.length)%PALETTE.length],order:App.genres.length+newG.length};newG.push(g)}
+    gid[name]=g.id;
   }
-};
+  const key=q=>q.text.trim().toLowerCase()+'|'+(q.level||'');
+  const have=new Set(App.questions.map(key)), blobs={}, now=Date.now(), newQ=[];
+  P.questions.forEach(([genre,level,round,text,options,correct,ref,mk],i)=>{
+    if(have.has(key({text,level}))) return;
+    const m=mk&&P.media[mk]; if(round==='av'&&!m) return;
+    newQ.push({id:uid(),genreId:gid[genre],level,ref,round,text,answer:options[correct],options,correct,
+      media:m?(blobs[mk]||(blobs[mk]=b64ToBlob(m.data,m.type))):null,mediaType:m?m.type:null,mediaName:m?m.name:null,
+      time:null,used:false,created:now+i});
+  });
+  let old=[];
+  if(firstTime){
+    const sample=new Map(SEED.map(r=>[r[2],r[3].join('|')]));
+    old=App.questions.filter(q=>!q.level&&isMC(q)&&sample.get(q.text)===q.options.join('|'));
+  }
+  await DB.putMany('genres',newG); await DB.putMany('questions',newQ);
+  if(old.length) await DB.delMany('questions',old.map(q=>q.id));
+  const gone=new Set(old.map(q=>q.id));
+  App.genres.push(...newG); App.questions=App.questions.filter(q=>!gone.has(q.id)).concat(newQ);
+  try{localStorage.setItem(PACK_KEY,String(P.version))}catch(e){}
+  return {added:newQ.length,removed:old.length};
+}
+async function addPackByHand(){
+  const r=await installPack(false); if(!r) return;
+  H.setup.genreIds=null; H.renderBank();
+  toast(r.added?`Added ${plural(r.added,'question')} from the Nepal CDC pack.`:'Every question from the Nepal CDC pack is already in your bank.');
+}
 
 /* ================= boot ================= */
 (async function boot(){
   Settings.load();
-  if(IS_AUD){A.init();return}
   Game.load();
   try{
     await DB.open();
     let g=await DB.all('genres');
-    if(!g.length){await seed();g=await DB.all('genres')}
+    if(!g.length&&!window.CDC_PACK){await seed();g=await DB.all('genres')}
     App.genres=g.sort((a,b)=>a.order-b.order);
     App.questions=await DB.all('questions');
     await upgradeSeed().catch(()=>{});
+    let packNote=null;
+    if(window.CDC_PACK&&!(()=>{try{return localStorage.getItem(PACK_KEY)}catch(e){return null}})()){
+      const fresh=!g.length, r=await installPack(true);
+      if(r&&!fresh) packNote=`Added the Nepal CDC question pack: ${plural(r.added,'question')} for Class 4–6 and Class 7–9.${r.removed?` The old sample questions were removed.`:''}`;
+    }
+    if(packNote) setTimeout(()=>toast(packNote),400);
   }catch(e){
     $('#host').hidden=false;
     $('#view').innerHTML='<div class="fatal"><h1 class="form-h">This browser cannot store questions here</h1><p style="margin-top:8px">Quiz Host saves questions in the browser. Private or incognito windows sometimes block that. Open the page in a normal window of Chrome, Edge or Firefox.</p></div>';
